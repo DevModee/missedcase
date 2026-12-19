@@ -169,7 +169,7 @@ export function working(root: string, commit: string): Snapshot {
   let omitted = 0,
     bytes = 0;
   for (const file of names) {
-    if (!file) continue;
+    if (!file || file.startsWith(".missedcase/")) continue;
     if (excluded(file)) {
       omitted++;
       continue;
