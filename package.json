@@ -1,0 +1,59 @@
+{
+  "name": "missedcase",
+  "version": "0.1.0-alpha.1",
+  "description": "Verify which tests catch a regression across Git revisions and replay the evidence locally.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DevModee/missedcase.git"
+  },
+  "homepage": "https://github.com/DevModee/missedcase#readme",
+  "bugs": {
+    "url": "https://github.com/DevModee/missedcase/issues"
+  },
+  "keywords": [
+    "regression-testing",
+    "mutation-testing",
+    "property-based-testing",
+    "agent-skills",
+    "vitest",
+    "git"
+  ],
+  "type": "module",
+  "bin": {
+    "missedcase": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "skills/missedcase",
+    "docs/cli.md",
+    "docs/configuration.md",
+    "docs/limitations.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "lint": "biome check src tests",
+    "format": "biome check --write src tests",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "verify": "npm run lint && npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "fast-check": "5.0.1",
+    "typescript": "6.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "24.19.5",
+    "ajv": "8.20.0",
+    "playwright": "1.66.1",
+    "vitest": "5.1.2"
+  }
+}
