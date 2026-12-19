@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workshop booking fixture</title>
+    <style>
+      * { box-sizing: border-box }
+      body { margin: 0; padding: 32px 16px; background: #e9edeb; color: #1d302d; font: 16px/1.4 Arial, sans-serif }
+      main { max-width: 640px; margin: auto; padding: 24px; border-radius: 12px; background: white }
+      h1 { margin: 6px 0; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere }
+      p { margin: 4px 0 }
+      form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; margin: 22px 0; align-items: end }
+      input, button { width: 100%; padding: 10px 12px; font-size: inherit; border: 1px solid #81948e; border-radius: 6px }
+      input { display: block; margin-top: 6px }
+      button { border-color: #155a4d; background: #155a4d; color: white; cursor: pointer }
+      :focus-visible { outline: 3px solid #804b13; outline-offset: 3px }
+      @media (max-width: 520px) { form { grid-template-columns: 1fr } }
+    </style>
+  </head>
+  <body>
+    <main data-testid="booking" data-missedcase-safe>
+      <header data-testid="item">
+        <p>Community workshop</p>
+        <h1 data-testid="heading">Build a birdhouse</h1>
+        <p>Saturday, 14:00 · Room 6</p>
+      </header>
+      <form data-testid="form">
+        <label>First name <input data-testid="name" name="guest" required></label>
+        <button data-testid="save" type="submit">Reserve a seat</button>
+      </form>
+      <p aria-live="polite">Seats reserved <strong data-testid="count">0</strong></p>
+    </main>
+    <script>
+      const guests = new Set();
+      const count = document.querySelector("[data-testid=count]");
+      document.querySelector("form").addEventListener("submit", event => {
+        event.preventDefault();
+        const guest = new FormData(event.currentTarget).get("guest").trim();
+        if (guest) guests.add(guest);
+        count.textContent = String(guests.size);
+      });
+    </script>
+  </body>
+</html>
