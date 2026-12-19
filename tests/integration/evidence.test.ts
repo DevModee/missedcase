@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, it } from "vitest";
 import { Budget, limitsFor } from "../../src/budget.js";
 import { configSchema } from "../../src/config.js";
@@ -136,3 +138,15 @@ test('${id}',()=>assert.equal(valid(${n}),${expected}));`;
     ).toBe(1);
   },
 );
+it("prevents pure export probes from overwriting a file outside their copy", async () => {
+  const r = repo();
+  const marker = join(r.root, "marker");
+  r.put("marker", "original");
+  r.commit({
+    "coupon.ts": `import { writeFileSync } from "node:fs";
+ export const valid=()=>{ writeFileSync(${JSON.stringify(marker)},"bad"); return true; };`,
+  });
+  const out = await verifyCase(session(r.root), expiry);
+  expect(out.verdict).toBe("inconclusive");
+  expect(readFileSync(marker, "utf8")).toBe("original");
+});

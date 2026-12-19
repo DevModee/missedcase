@@ -1,4 +1,4 @@
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { runSuite, type SuiteOutcome } from "./adapters/suite.js";
@@ -42,6 +42,27 @@ const workerPath = fileURLToPath(
   new URL(import.meta.url.endsWith(".ts") ? "../dist/worker.js" : "./worker.js", import.meta.url),
 );
 
+// The built-in permission model limits accidental writes in pure probes. It is not a sandbox.
+function workerArgs(cwd: string, root: string, deps: string, coverage: boolean) {
+  const libs = ["fast-check", "zod"].map((name) => {
+    const path = fileURLToPath(import.meta.resolve(name));
+    const end = path.lastIndexOf("node_modules");
+    return end < 0 ? dirname(path) : path.slice(0, end + "node_modules".length);
+  });
+  const allowed = new Set([
+    cwd,
+    dirname(workerPath),
+    ...libs,
+    ...(deps === "local" ? [join(root, "node_modules")] : []),
+  ]);
+  return [
+    "--permission",
+    ...Array.from(allowed, (p) => `--allow-fs-read=${p}`),
+    `--allow-fs-write=${join(cwd, ".missedcase-runtime")}`,
+    ...(coverage ? ["--allow-inspector"] : []),
+    workerPath,
+  ];
+}
 export class Session {
   attempts: Attempt[] = [];
   constructor(
@@ -83,17 +104,19 @@ export class Session {
     task: Request,
     phase: string,
     overlay: Overlay = new Map(),
+    inspect?: (cwd: string, dir: string) => void,
   ): Promise<Response> {
     if (!this.budget.canRun(phase))
       return { kind: "timeout", reason: "Budget exhausted. Narrow the check or raise the limit." };
     const start = performance.now();
     return withCopy(this.pair.root, snap, overlay, this.config.dependencies, async (cwd) => {
+      const coverage = join(cwd, ".missedcase-runtime", "coverage");
       const proc = await runNode(
         cwd,
-        [workerPath],
+        workerArgs(cwd, this.pair.root, this.config.dependencies, !!inspect),
         this.budget,
         this.config.seed,
-        {},
+        inspect ? { NODE_V8_COVERAGE: coverage } : {},
         JSON.stringify(task),
       );
       let data: Response;
@@ -124,6 +147,7 @@ export class Session {
           };
         }
       }
+      if (inspect && data.kind === "observe") inspect(cwd, coverage);
       const status =
         data.kind === "observe"
           ? "observed"
@@ -136,7 +160,16 @@ export class Session {
         snap,
         overlay,
         phase,
-        ["node", `--random-seed=${this.config.seed}`, "<missedcase>/worker.js"],
+        [
+          "node",
+          `--random-seed=${this.config.seed}`,
+          "--permission",
+          "--allow-fs-read=<snapshot>",
+          "--allow-fs-read=<runtime>",
+          "--allow-fs-write=<runtime-output>",
+          ...(inspect ? ["--allow-inspector"] : []),
+          "<missedcase>/worker.js",
+        ],
         proc.code,
         start,
         status,
@@ -147,12 +180,19 @@ export class Session {
     });
   }
 
-  observe(snap: Snapshot, calls: Call[], phase: string, overlay?: Overlay) {
+  observe(
+    snap: Snapshot,
+    calls: Call[],
+    phase: string,
+    overlay?: Overlay,
+    inspect?: (cwd: string, dir: string) => void,
+  ) {
     return this.request(
       snap,
       { kind: "observe", calls, clock: this.config.clock ?? null },
       phase,
       overlay,
+      inspect,
     );
   }
 
