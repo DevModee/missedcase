@@ -5,6 +5,7 @@ import { limitsSchema, profileSchema } from "./budget.js";
 import type { Config } from "./config.js";
 import { explorationSchema } from "./exploration.js";
 import type { Pair } from "./git.js";
+import { mutationSchema } from "./mutation/run.js";
 import { assertPublicData, digest, inside, readJson, saveLocal } from "./safety.js";
 import { attemptSchema } from "./session.js";
 import { caseResultSchema } from "./verify.js";
@@ -76,6 +77,7 @@ export const reportSchema = z.strictObject({
   accountability: z.enum(["unknown", "local-only"]),
   budget: consumption,
   baseline: baselineSchema.nullable(),
+  mutation: mutationSchema.nullable(),
   cases: z.array(caseResultSchema),
   properties: z.array(explorationSchema),
   attempts: z.array(attemptSchema),
@@ -114,8 +116,8 @@ export function environment(pair: Pair, config: Config): Report["environment"] {
 
 /** Stable inputs and observations, excluding machine cost, transient paths and wall-clock time. */
 export function identity(r: Omit<Report, "id">): string {
-  const { environment, settings, review, baseline, cases, properties } = r;
-  return `MC-${digest({ environment, settings, review, baseline, cases, properties }).slice(0, 20).toUpperCase()}`;
+  const { environment, settings, review, baseline, cases, properties, mutation } = r;
+  return `MC-${digest({ environment, settings, review, baseline, cases, properties, mutation }).slice(0, 20).toUpperCase()}`;
 }
 
 export function persist(root: string, report: Report, config: Config) {
