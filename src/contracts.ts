@@ -52,15 +52,20 @@ export const directSchema = z
       });
     }
   });
-export const namedSchema = z.strictObject({
-  id: idSchema,
-  criterion,
-  module: fileSchema,
-  runner: z.enum(["node", "vitest"]),
-  test: fileSchema,
-  assertion: z.string().trim().min(1).max(240),
-  control: z.strictObject({ test: fileSchema, assertion: z.string().trim().min(1).max(240) }),
-});
+export const namedSchema = z
+  .strictObject({
+    id: idSchema,
+    criterion,
+    module: fileSchema,
+    runner: z.enum(["node", "vitest"]),
+    test: fileSchema,
+    assertion: z.string().trim().min(1).max(240),
+    control: z.strictObject({ test: fileSchema, assertion: z.string().trim().min(1).max(240) }),
+  })
+  .refine(
+    (c) => new Set([c.module, c.test, c.control.test].map((s) => s.toLowerCase())).size === 3,
+    "Use separate module, control and assertion files.",
+  );
 export const caseSchema = z.union([directSchema, namedSchema]);
 export type Contract = z.infer<typeof caseSchema>;
 export type Direct = z.infer<typeof directSchema>;

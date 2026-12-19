@@ -119,7 +119,7 @@ export function saveLocal(root: string, file: string, value: unknown): void {
 }
 
 const sensitive =
-  /(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|npm_|sk-(?:proj-)?|AKIA)[a-zA-Z0-9_-]{16,}|\bBearer\s+\S{8,}|:\/\/[^/\s:@]+:[^/\s@]+@|(?:[A-Za-z]:[\\/]|\/(?:home|Users)\/)[^"'\s]+|\b(?:10\.(?:\d+\.){2}|192\.168\.\d+\.|172\.(?:1[6-9]|2\d|3[01])\.\d+\.)\d{1,3}\b)/i;
+  /(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|npm_|sk-(?:proj-)?|AKIA)[a-zA-Z0-9_-]{16,}|\bBearer\s+\S{8,}|:\/\/[^/\s:@]+:[^/\s@]+@|(?:\b[A-Za-z]:[\\/]|\/(?:home|Users)\/)[^"'\s]+|\b(?:10\.(?:\d+\.){2}|192\.168\.\d+\.|172\.(?:1[6-9]|2\d|3[01])\.\d+\.)\d{1,3}\b)/i;
 const sensitiveKey =
   /^(?:password|passwd|api[_-]?key|access[_-]?token|refresh[_-]?token|secret|authorization|cookie|private[_-]?key|client[_-]?secret)$/i;
 
