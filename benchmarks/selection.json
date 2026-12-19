@@ -1,0 +1,973 @@
+{
+  "schemaVersion": 1,
+  "selectedOn": "2026-12-19",
+  "cases": [
+    {
+      "id": "versions-wildcard",
+      "repo": "omichelsen/compare-versions",
+      "base": "2b5c00ad2067d2d3902ec0f88a8370974fedb99c",
+      "head": "d8ecb89937e4cc8d2705107d2288e82844d464bb",
+      "commitUrl": "https://github.com/omichelsen/compare-versions/commit/d8ecb89937e4cc8d2705107d2288e82844d464bb",
+      "issue": "https://github.com/omichelsen/compare-versions/pull/49",
+      "requirement": "The x wildcards in 3.x.x match the minor and patch segments of 3.3.3.",
+      "module": "index.mjs",
+      "args": [
+        "3.3.3",
+        "3.x.x"
+      ],
+      "expected": 0,
+      "control": {
+        "args": [
+          "2.1.0",
+          "2.0.0"
+        ],
+        "expected": 1
+      },
+      "baseline": [
+        {
+          "line": 36,
+          "args": [
+            "10.1.8",
+            "10.0.4"
+          ],
+          "expected": 1
+        },
+        {
+          "line": 37,
+          "args": [
+            "10.0.1",
+            "10.0.1"
+          ],
+          "expected": 0
+        },
+        {
+          "line": 38,
+          "args": [
+            "10.1.1",
+            "10.2.2"
+          ],
+          "expected": -1
+        }
+      ],
+      "test": "test/compare.mjs",
+      "testUrl": "https://github.com/omichelsen/compare-versions/blob/d8ecb89937e4cc8d2705107d2288e82844d464bb/test/compare.mjs#L131",
+      "baselineUrl": "https://github.com/omichelsen/compare-versions/blob/2b5c00ad2067d2d3902ec0f88a8370974fedb99c/test/compare.mjs",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/omichelsen/compare-versions/blob/d8ecb89937e4cc8d2705107d2288e82844d464bb/LICENSE",
+      "lockfile": "package-lock.json",
+      "lockBlob": "dbccd3f0582adfae86c3863574dd02550684f12b",
+      "node": null,
+      "runner": "mocha",
+      "runnerRange": "^9.0.0",
+      "export": "default"
+    },
+    {
+      "id": "versions-validator",
+      "repo": "omichelsen/compare-versions",
+      "base": "0fc547725632c4e387dc80aff49a6e2704bd4dc3",
+      "head": "bac8066d877e3d85a11dc9fc5de0432c8faeebab",
+      "commitUrl": "https://github.com/omichelsen/compare-versions/commit/bac8066d877e3d85a11dc9fc5de0432c8faeebab",
+      "issue": null,
+      "requirement": "The version validator rejects a range comparator at the start of a version number.",
+      "module": "index.mjs",
+      "args": [
+        ">1.0.0"
+      ],
+      "expected": false,
+      "control": {
+        "args": [
+          "2.0.0"
+        ],
+        "expected": true
+      },
+      "baseline": [
+        {
+          "line": 12,
+          "args": [
+            "6.3."
+          ],
+          "expected": false
+        },
+        {
+          "line": 15,
+          "args": [
+            "v1.0.0"
+          ],
+          "expected": true
+        },
+        {
+          "line": 17,
+          "args": [
+            "1.0.x"
+          ],
+          "expected": true
+        }
+      ],
+      "test": "test/validate.mjs",
+      "testUrl": "https://github.com/omichelsen/compare-versions/blob/bac8066d877e3d85a11dc9fc5de0432c8faeebab/test/validate.mjs#L26",
+      "baselineUrl": "https://github.com/omichelsen/compare-versions/blob/0fc547725632c4e387dc80aff49a6e2704bd4dc3/test/validate.mjs",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/omichelsen/compare-versions/blob/bac8066d877e3d85a11dc9fc5de0432c8faeebab/LICENSE",
+      "lockfile": "package-lock.json",
+      "lockBlob": "3c1bc52c5821438923d028d8c0c375fec1a70d44",
+      "node": null,
+      "runner": "mocha",
+      "runnerRange": "^9.0.0",
+      "export": "validate"
+    },
+    {
+      "id": "array-index",
+      "repo": "d3/d3-array",
+      "base": "c62f825a4d52e0d55c843381b7e7fdb4e232e941",
+      "head": "f005cf8581fd23b1e98be69a84f6535873df10c4",
+      "commitUrl": "https://github.com/d3/d3-array/commit/f005cf8581fd23b1e98be69a84f6535873df10c4",
+      "issue": "https://github.com/d3/d3-array/issues/275",
+      "requirement": "For this sample with a missing value, the median index must refer to the original array position of 2.",
+      "module": "src/quantile.js",
+      "args": [
+        [
+          1,
+          1,
+          1,
+          null,
+          2,
+          3,
+          3,
+          3
+        ],
+        0.5
+      ],
+      "expected": 4,
+      "control": {
+        "args": [
+          [
+            11
+          ],
+          0.5
+        ],
+        "expected": 0
+      },
+      "baseline": [
+        {
+          "line": 97,
+          "args": [
+            [
+              2,
+              3,
+              1
+            ],
+            0.2
+          ],
+          "expected": 2
+        },
+        {
+          "line": 106,
+          "args": [
+            [
+              2,
+              3,
+              1
+            ],
+            0
+          ],
+          "expected": 2
+        },
+        {
+          "line": 115,
+          "args": [
+            [
+              2,
+              3,
+              1
+            ],
+            1
+          ],
+          "expected": 1
+        }
+      ],
+      "test": "test/quantile-test.js",
+      "testUrl": "https://github.com/d3/d3-array/blob/f005cf8581fd23b1e98be69a84f6535873df10c4/test/quantile-test.js#L121",
+      "baselineUrl": "https://github.com/d3/d3-array/blob/c62f825a4d52e0d55c843381b7e7fdb4e232e941/test/quantile-test.js",
+      "license": "ISC",
+      "licenseUrl": "https://github.com/d3/d3-array/blob/f005cf8581fd23b1e98be69a84f6535873df10c4/LICENSE",
+      "lockfile": "yarn.lock",
+      "lockBlob": "1ac67cdf44c9c2680078808874e34989b3c2abeb",
+      "node": ">=12",
+      "runner": "mocha",
+      "runnerRange": "10",
+      "export": "quantileIndex"
+    },
+    {
+      "id": "array-step",
+      "repo": "d3/d3-array",
+      "base": "f7ab4cb256300306e3ac93a218dfcf6da67a3722",
+      "head": "24c015e4d894ee44af6cf6a2cc9e300b1885b0d9",
+      "commitUrl": "https://github.com/d3/d3-array/commit/24c015e4d894ee44af6cf6a2cc9e300b1885b0d9",
+      "issue": "https://github.com/d3/d3-array/issues/282",
+      "requirement": "An outward tick boundary must include the first value even when the start is just below 0.93.",
+      "module": "src/nice.js",
+      "args": [
+        0.9299999999999999,
+        1.07,
+        5000
+      ],
+      "expected": [
+        0.92998,
+        1.07
+      ],
+      "control": {
+        "args": [
+          0,
+          1,
+          10
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      "baseline": [
+        {
+          "line": 34,
+          "args": [
+            0.132,
+            0.876,
+            100
+          ],
+          "expected": [
+            0.13,
+            0.88
+          ]
+        },
+        {
+          "line": 35,
+          "args": [
+            0.132,
+            0.876,
+            30
+          ],
+          "expected": [
+            0.12,
+            0.88
+          ]
+        },
+        {
+          "line": 36,
+          "args": [
+            0.132,
+            0.876,
+            10
+          ],
+          "expected": [
+            0.1,
+            0.9
+          ]
+        }
+      ],
+      "test": "test/nice-test.js",
+      "testUrl": "https://github.com/d3/d3-array/blob/24c015e4d894ee44af6cf6a2cc9e300b1885b0d9/test/nice-test.js#L50",
+      "baselineUrl": "https://github.com/d3/d3-array/blob/f7ab4cb256300306e3ac93a218dfcf6da67a3722/test/nice-test.js",
+      "license": "ISC",
+      "licenseUrl": "https://github.com/d3/d3-array/blob/24c015e4d894ee44af6cf6a2cc9e300b1885b0d9/LICENSE",
+      "lockfile": "pnpm-lock.yaml",
+      "lockBlob": "a42d70ae3d460967fc0791bd2af26dabdd767e94",
+      "node": ">=12",
+      "runner": "vitest",
+      "runnerRange": "^5.1.0",
+      "export": "default"
+    },
+    {
+      "id": "url-directory",
+      "repo": "sindresorhus/normalize-url",
+      "base": "ed415bc677fc64e6ec1cd344d341a3777d3116e4",
+      "head": "320d9b3134ab2b3ef75cb8da49ec1b48c602b5d0",
+      "commitUrl": "https://github.com/sindresorhus/normalize-url/commit/320d9b3134ab2b3ef75cb8da49ec1b48c602b5d0",
+      "issue": "https://github.com/sindresorhus/normalize-url/issues/190",
+      "requirement": "A trailing slash must not prevent removal of a listed directory index.",
+      "module": "index.js",
+      "args": [
+        "http://example.com/fr/",
+        {
+          "removeDirectoryIndex": [
+            "fr"
+          ]
+        }
+      ],
+      "expected": "http://example.com",
+      "control": {
+        "args": [
+          "https://example.org"
+        ],
+        "expected": "https://example.org"
+      },
+      "baseline": [
+        {
+          "line": 243,
+          "args": [
+            "http://sindresorhus.com/index.html",
+            {
+              "removeDirectoryIndex": [
+                "index.html",
+                "index.php"
+              ]
+            }
+          ],
+          "expected": "http://sindresorhus.com"
+        },
+        {
+          "line": 245,
+          "args": [
+            "http://sindresorhus.com/index.php",
+            {
+              "removeDirectoryIndex": [
+                "index.html",
+                "index.php"
+              ]
+            }
+          ],
+          "expected": "http://sindresorhus.com"
+        },
+        {
+          "line": 247,
+          "args": [
+            "http://sindresorhus.com/path/index.html",
+            {
+              "removeDirectoryIndex": [
+                "index.html",
+                "index.php"
+              ]
+            }
+          ],
+          "expected": "http://sindresorhus.com/path"
+        }
+      ],
+      "test": "test.js",
+      "testUrl": "https://github.com/sindresorhus/normalize-url/blob/320d9b3134ab2b3ef75cb8da49ec1b48c602b5d0/test.js#L269",
+      "baselineUrl": "https://github.com/sindresorhus/normalize-url/blob/ed415bc677fc64e6ec1cd344d341a3777d3116e4/test.js",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/sindresorhus/normalize-url/blob/320d9b3134ab2b3ef75cb8da49ec1b48c602b5d0/license",
+      "lockfile": null,
+      "lockBlob": null,
+      "node": ">=14.16",
+      "runner": "ava",
+      "runnerRange": "^5.0.1",
+      "export": "default"
+    },
+    {
+      "id": "url-port",
+      "repo": "sindresorhus/normalize-url",
+      "base": "ed3264484b95cd59161487ed61b60219de458053",
+      "head": "ef8df19efb52c353f539ec899e2a5f989d3c6726",
+      "commitUrl": "https://github.com/sindresorhus/normalize-url/commit/ef8df19efb52c353f539ec899e2a5f989d3c6726",
+      "issue": "https://github.com/sindresorhus/normalize-url/issues/195",
+      "requirement": "Removing the explicit port and protocol from localhost:9802 must leave localhost.",
+      "module": "index.js",
+      "args": [
+        "localhost:9802",
+        {
+          "removeExplicitPort": true,
+          "stripProtocol": true
+        }
+      ],
+      "expected": "localhost",
+      "control": {
+        "args": [
+          "https://example.org"
+        ],
+        "expected": "https://example.org"
+      },
+      "baseline": [
+        {
+          "line": 246,
+          "args": [
+            "http://sindresorhus.com:123",
+            {
+              "removeExplicitPort": true
+            }
+          ],
+          "expected": "http://sindresorhus.com"
+        },
+        {
+          "line": 247,
+          "args": [
+            "https://sindresorhus.com:123",
+            {
+              "removeExplicitPort": true
+            }
+          ],
+          "expected": "https://sindresorhus.com"
+        },
+        {
+          "line": 248,
+          "args": [
+            "http://sindresorhus.com:443",
+            {
+              "removeExplicitPort": true
+            }
+          ],
+          "expected": "http://sindresorhus.com"
+        }
+      ],
+      "test": "test.js",
+      "testUrl": "https://github.com/sindresorhus/normalize-url/blob/ef8df19efb52c353f539ec899e2a5f989d3c6726/test.js#L251",
+      "baselineUrl": "https://github.com/sindresorhus/normalize-url/blob/ed3264484b95cd59161487ed61b60219de458053/test.js",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/sindresorhus/normalize-url/blob/ef8df19efb52c353f539ec899e2a5f989d3c6726/license",
+      "lockfile": null,
+      "lockBlob": null,
+      "node": ">=20",
+      "runner": "ava",
+      "runnerRange": "^6.4.1",
+      "export": "default"
+    },
+    {
+      "id": "bytes-subunit",
+      "repo": "sindresorhus/pretty-bytes",
+      "base": "b7849f7632461fe2b08a81a3a0e1eae3113dbe36",
+      "head": "af55eb9728246bd279719f4c103c4fe320b0430f",
+      "commitUrl": "https://github.com/sindresorhus/pretty-bytes/commit/af55eb9728246bd279719f4c103c4fe320b0430f",
+      "issue": "https://github.com/sindresorhus/pretty-bytes/issues/89",
+      "requirement": "Default precision also applies to a fractional byte below one.",
+      "module": "index.js",
+      "args": [
+        0.123456
+      ],
+      "expected": "0.123 B",
+      "control": {
+        "args": [
+          2
+        ],
+        "expected": "2 B"
+      },
+      "baseline": [
+        {
+          "line": 46,
+          "args": [
+            0.4
+          ],
+          "expected": "0.4 B"
+        },
+        {
+          "line": 47,
+          "args": [
+            0.7
+          ],
+          "expected": "0.7 B"
+        },
+        {
+          "line": 48,
+          "args": [
+            10
+          ],
+          "expected": "10 B"
+        }
+      ],
+      "test": "test.js",
+      "testUrl": "https://github.com/sindresorhus/pretty-bytes/blob/af55eb9728246bd279719f4c103c4fe320b0430f/test.js#L51",
+      "baselineUrl": "https://github.com/sindresorhus/pretty-bytes/blob/b7849f7632461fe2b08a81a3a0e1eae3113dbe36/test.js",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/sindresorhus/pretty-bytes/blob/af55eb9728246bd279719f4c103c4fe320b0430f/license",
+      "lockfile": null,
+      "lockBlob": null,
+      "node": ">=20",
+      "runner": "ava",
+      "runnerRange": "^6.2.0",
+      "export": "default"
+    },
+    {
+      "id": "bytes-carry",
+      "repo": "sindresorhus/pretty-bytes",
+      "base": "fd7eb38e1051b3da24a83ff3bde48ba15bcbbdf9",
+      "head": "059c979e92cd24fa5836ef8eb8a07006700ab53a",
+      "commitUrl": "https://github.com/sindresorhus/pretty-bytes/commit/059c979e92cd24fa5836ef8eb8a07006700ab53a",
+      "issue": "https://github.com/sindresorhus/pretty-bytes/pull/91",
+      "requirement": "When the rounded byte count reaches the decimal base, carry into kilobytes.",
+      "module": "index.js",
+      "args": [
+        999.5
+      ],
+      "expected": "1 kB",
+      "control": {
+        "args": [
+          2
+        ],
+        "expected": "2 B"
+      },
+      "baseline": [
+        {
+          "line": 52,
+          "args": [
+            10
+          ],
+          "expected": "10 B"
+        },
+        {
+          "line": 55,
+          "args": [
+            999
+          ],
+          "expected": "999 B"
+        },
+        {
+          "line": 57,
+          "args": [
+            1001
+          ],
+          "expected": "1 kB"
+        }
+      ],
+      "test": "test.js",
+      "testUrl": "https://github.com/sindresorhus/pretty-bytes/blob/059c979e92cd24fa5836ef8eb8a07006700ab53a/test.js#L73",
+      "baselineUrl": "https://github.com/sindresorhus/pretty-bytes/blob/fd7eb38e1051b3da24a83ff3bde48ba15bcbbdf9/test.js",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/sindresorhus/pretty-bytes/blob/059c979e92cd24fa5836ef8eb8a07006700ab53a/license",
+      "lockfile": null,
+      "lockBlob": null,
+      "node": ">=20",
+      "runner": "ava",
+      "runnerRange": "^6.2.0",
+      "export": "default"
+    },
+    {
+      "id": "round-floor",
+      "repo": "sindresorhus/round-to",
+      "base": "e006ef5eccc05eca28d8f250bdfb29005f6fe228",
+      "head": "1fee72851238fd9cda1bb95a73100bae4f48bb93",
+      "commitUrl": "https://github.com/sindresorhus/round-to/commit/1fee72851238fd9cda1bb95a73100bae4f48bb93",
+      "issue": "https://github.com/sindresorhus/round-to/issues/31",
+      "requirement": "Rounding down a large positive value to an integer must keep the whole part without rounding up.",
+      "module": "index.js",
+      "args": [
+        100000000000001.5,
+        0
+      ],
+      "expected": 100000000000001,
+      "control": {
+        "args": [
+          2.8,
+          0
+        ],
+        "expected": 2
+      },
+      "baseline": [
+        {
+          "line": 55,
+          "args": [
+            0.666,
+            2
+          ],
+          "expected": 0.66
+        },
+        {
+          "line": 56,
+          "args": [
+            0.666,
+            1
+          ],
+          "expected": 0.6
+        },
+        {
+          "line": 58,
+          "args": [
+            1.006,
+            0
+          ],
+          "expected": 1
+        }
+      ],
+      "test": "test.js",
+      "testUrl": "https://github.com/sindresorhus/round-to/blob/1fee72851238fd9cda1bb95a73100bae4f48bb93/test.js#L149",
+      "baselineUrl": "https://github.com/sindresorhus/round-to/blob/e006ef5eccc05eca28d8f250bdfb29005f6fe228/test.js",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/sindresorhus/round-to/blob/1fee72851238fd9cda1bb95a73100bae4f48bb93/license",
+      "lockfile": null,
+      "lockBlob": null,
+      "node": "^12.20.0 || ^14.13.1 || >=16.0.0",
+      "runner": "ava",
+      "runnerRange": "^6.4.1",
+      "export": "roundToDown"
+    },
+    {
+      "id": "round-large",
+      "repo": "sindresorhus/round-to",
+      "base": "be72d413ba5057552f9ac052e97c2739331638da",
+      "head": "8b119524fb2dd70fd547a6be3bab4a58b731b467",
+      "commitUrl": "https://github.com/sindresorhus/round-to/commit/8b119524fb2dd70fd547a6be3bab4a58b731b467",
+      "issue": "https://github.com/sindresorhus/round-to/issues/32",
+      "requirement": "An integer of magnitude 1e98 rounded to zero decimal places must return unchanged without throwing.",
+      "module": "index.js",
+      "args": [
+        1e+98,
+        0
+      ],
+      "expected": 1e+98,
+      "control": {
+        "args": [
+          2.8,
+          0
+        ],
+        "expected": 3
+      },
+      "baseline": [
+        {
+          "line": 6,
+          "args": [
+            0.129,
+            3
+          ],
+          "expected": 0.129
+        },
+        {
+          "line": 7,
+          "args": [
+            0.129,
+            2
+          ],
+          "expected": 0.13
+        },
+        {
+          "line": 8,
+          "args": [
+            0.129,
+            1
+          ],
+          "expected": 0.1
+        }
+      ],
+      "test": "test.js",
+      "testUrl": "https://github.com/sindresorhus/round-to/blob/8b119524fb2dd70fd547a6be3bab4a58b731b467/test.js#L188",
+      "baselineUrl": "https://github.com/sindresorhus/round-to/blob/be72d413ba5057552f9ac052e97c2739331638da/test.js",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/sindresorhus/round-to/blob/8b119524fb2dd70fd547a6be3bab4a58b731b467/license",
+      "lockfile": null,
+      "lockBlob": null,
+      "node": ">=22",
+      "runner": "node:test",
+      "runnerRange": null,
+      "export": "roundTo"
+    }
+  ],
+  "controls": [
+    {
+      "id": "versions-docs",
+      "repo": "omichelsen/compare-versions",
+      "base": "3bf13b08e17afbaf45564c56102cb74c2a7b5bf2",
+      "head": "0fc547725632c4e387dc80aff49a6e2704bd4dc3",
+      "commitUrl": "https://github.com/omichelsen/compare-versions/commit/0fc547725632c4e387dc80aff49a6e2704bd4dc3",
+      "issue": null,
+      "requirement": "The x wildcards in 3.x.x match the minor and patch segments of 3.3.3.",
+      "module": "index.mjs",
+      "args": [
+        "3.3.3",
+        "3.x.x"
+      ],
+      "expected": 0,
+      "control": {
+        "args": [
+          "2.1.0",
+          "2.0.0"
+        ],
+        "expected": 1
+      },
+      "baseline": [
+        {
+          "line": 40,
+          "args": [
+            "10.1.8",
+            "10.0.4"
+          ],
+          "expected": 1
+        },
+        {
+          "line": 41,
+          "args": [
+            "10.0.1",
+            "10.0.1"
+          ],
+          "expected": 0
+        },
+        {
+          "line": 42,
+          "args": [
+            "10.1.1",
+            "10.2.2"
+          ],
+          "expected": -1
+        }
+      ],
+      "test": "test/compare.mjs",
+      "testUrl": "https://github.com/omichelsen/compare-versions/blob/0fc547725632c4e387dc80aff49a6e2704bd4dc3/test/compare.mjs#L131",
+      "baselineUrl": "https://github.com/omichelsen/compare-versions/blob/3bf13b08e17afbaf45564c56102cb74c2a7b5bf2/test/compare.mjs",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/omichelsen/compare-versions/blob/0fc547725632c4e387dc80aff49a6e2704bd4dc3/LICENSE",
+      "lockfile": "package-lock.json",
+      "lockBlob": "3c1bc52c5821438923d028d8c0c375fec1a70d44",
+      "node": null,
+      "runner": "mocha",
+      "runnerRange": "^9.0.0",
+      "export": "default"
+    },
+    {
+      "id": "array-docs",
+      "repo": "d3/d3-array",
+      "base": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+      "head": "be0ae0d2b36ab91b833294ad2cfc5d5905acbd0f",
+      "commitUrl": "https://github.com/d3/d3-array/commit/be0ae0d2b36ab91b833294ad2cfc5d5905acbd0f",
+      "issue": null,
+      "requirement": "For this sample with a missing value, the median index must refer to the original array position of 2.",
+      "module": "src/quantile.js",
+      "args": [
+        [
+          1,
+          1,
+          1,
+          null,
+          2,
+          3,
+          3,
+          3
+        ],
+        0.5
+      ],
+      "expected": 4,
+      "control": {
+        "args": [
+          [
+            11
+          ],
+          0.5
+        ],
+        "expected": 0
+      },
+      "baseline": [
+        {
+          "line": 97,
+          "args": [
+            [
+              2,
+              3,
+              1
+            ],
+            0.2
+          ],
+          "expected": 2
+        },
+        {
+          "line": 106,
+          "args": [
+            [
+              2,
+              3,
+              1
+            ],
+            0
+          ],
+          "expected": 2
+        },
+        {
+          "line": 115,
+          "args": [
+            [
+              2,
+              3,
+              1
+            ],
+            1
+          ],
+          "expected": 1
+        }
+      ],
+      "test": "test/quantile-test.js",
+      "testUrl": "https://github.com/d3/d3-array/blob/be0ae0d2b36ab91b833294ad2cfc5d5905acbd0f/test/quantile-test.js#L121",
+      "baselineUrl": "https://github.com/d3/d3-array/blob/94d4541626ae3ac6c847e3d4c6e31aca1a8879b4/test/quantile-test.js",
+      "license": "ISC",
+      "licenseUrl": "https://github.com/d3/d3-array/blob/be0ae0d2b36ab91b833294ad2cfc5d5905acbd0f/LICENSE",
+      "lockfile": "yarn.lock",
+      "lockBlob": "1ac67cdf44c9c2680078808874e34989b3c2abeb",
+      "node": ">=12",
+      "runner": "mocha",
+      "runnerRange": "10",
+      "export": "quantileIndex"
+    },
+    {
+      "id": "url-version",
+      "repo": "sindresorhus/normalize-url",
+      "base": "ef8df19efb52c353f539ec899e2a5f989d3c6726",
+      "head": "9fdbec885350f815008a2e050dc86f5c7b5d60c9",
+      "commitUrl": "https://github.com/sindresorhus/normalize-url/commit/9fdbec885350f815008a2e050dc86f5c7b5d60c9",
+      "issue": null,
+      "requirement": "Removing the explicit port and protocol from localhost:9802 must leave localhost.",
+      "module": "index.js",
+      "args": [
+        "localhost:9802",
+        {
+          "removeExplicitPort": true,
+          "stripProtocol": true
+        }
+      ],
+      "expected": "localhost",
+      "control": {
+        "args": [
+          "https://example.org"
+        ],
+        "expected": "https://example.org"
+      },
+      "baseline": [
+        {
+          "line": 246,
+          "args": [
+            "http://sindresorhus.com:123",
+            {
+              "removeExplicitPort": true
+            }
+          ],
+          "expected": "http://sindresorhus.com"
+        },
+        {
+          "line": 247,
+          "args": [
+            "https://sindresorhus.com:123",
+            {
+              "removeExplicitPort": true
+            }
+          ],
+          "expected": "https://sindresorhus.com"
+        },
+        {
+          "line": 248,
+          "args": [
+            "http://sindresorhus.com:443",
+            {
+              "removeExplicitPort": true
+            }
+          ],
+          "expected": "http://sindresorhus.com"
+        }
+      ],
+      "test": "test.js",
+      "testUrl": "https://github.com/sindresorhus/normalize-url/blob/9fdbec885350f815008a2e050dc86f5c7b5d60c9/test.js#L251",
+      "baselineUrl": "https://github.com/sindresorhus/normalize-url/blob/ef8df19efb52c353f539ec899e2a5f989d3c6726/test.js",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/sindresorhus/normalize-url/blob/9fdbec885350f815008a2e050dc86f5c7b5d60c9/license",
+      "lockfile": null,
+      "lockBlob": null,
+      "node": ">=20",
+      "runner": "ava",
+      "runnerRange": "^6.4.1",
+      "export": "default"
+    },
+    {
+      "id": "bytes-version",
+      "repo": "sindresorhus/pretty-bytes",
+      "base": "059c979e92cd24fa5836ef8eb8a07006700ab53a",
+      "head": "deb9a2c6d2aaa2789e51411ebfcc7dd52446a2e9",
+      "commitUrl": "https://github.com/sindresorhus/pretty-bytes/commit/deb9a2c6d2aaa2789e51411ebfcc7dd52446a2e9",
+      "issue": null,
+      "requirement": "When the rounded byte count reaches the decimal base, carry into kilobytes.",
+      "module": "index.js",
+      "args": [
+        999.5
+      ],
+      "expected": "1 kB",
+      "control": {
+        "args": [
+          2
+        ],
+        "expected": "2 B"
+      },
+      "baseline": [
+        {
+          "line": 55,
+          "args": [
+            10
+          ],
+          "expected": "10 B"
+        },
+        {
+          "line": 58,
+          "args": [
+            999
+          ],
+          "expected": "999 B"
+        },
+        {
+          "line": 60,
+          "args": [
+            1001
+          ],
+          "expected": "1 kB"
+        }
+      ],
+      "test": "test.js",
+      "testUrl": "https://github.com/sindresorhus/pretty-bytes/blob/deb9a2c6d2aaa2789e51411ebfcc7dd52446a2e9/test.js#L73",
+      "baselineUrl": "https://github.com/sindresorhus/pretty-bytes/blob/059c979e92cd24fa5836ef8eb8a07006700ab53a/test.js",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/sindresorhus/pretty-bytes/blob/deb9a2c6d2aaa2789e51411ebfcc7dd52446a2e9/license",
+      "lockfile": null,
+      "lockBlob": null,
+      "node": ">=20",
+      "runner": "ava",
+      "runnerRange": "^6.2.0",
+      "export": "default"
+    },
+    {
+      "id": "round-version",
+      "repo": "sindresorhus/round-to",
+      "base": "67ee23861613af8cfff29a04274d3dcdab251df6",
+      "head": "be72d413ba5057552f9ac052e97c2739331638da",
+      "commitUrl": "https://github.com/sindresorhus/round-to/commit/be72d413ba5057552f9ac052e97c2739331638da",
+      "issue": null,
+      "requirement": "Rounding down a large positive value to an integer must keep the whole part without rounding up.",
+      "module": "index.js",
+      "args": [
+        100000000000001.5,
+        0
+      ],
+      "expected": 100000000000001,
+      "control": {
+        "args": [
+          2.8,
+          0
+        ],
+        "expected": 2
+      },
+      "baseline": [
+        {
+          "line": 56,
+          "args": [
+            0.666,
+            2
+          ],
+          "expected": 0.66
+        },
+        {
+          "line": 57,
+          "args": [
+            0.666,
+            1
+          ],
+          "expected": 0.6
+        },
+        {
+          "line": 59,
+          "args": [
+            1.006,
+            0
+          ],
+          "expected": 1
+        }
+      ],
+      "test": "test.js",
+      "testUrl": "https://github.com/sindresorhus/round-to/blob/be72d413ba5057552f9ac052e97c2739331638da/test.js#L151",
+      "baselineUrl": "https://github.com/sindresorhus/round-to/blob/67ee23861613af8cfff29a04274d3dcdab251df6/test.js",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/sindresorhus/round-to/blob/be72d413ba5057552f9ac052e97c2739331638da/license",
+      "lockfile": null,
+      "lockBlob": null,
+      "node": ">=22",
+      "runner": "node:test",
+      "runnerRange": null,
+      "export": "roundToDown"
+    }
+  ]
+}
