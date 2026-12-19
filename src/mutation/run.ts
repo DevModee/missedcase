@@ -2,6 +2,8 @@ import { z } from "zod";
 import { suiteOutcomeSchema } from "../adapters/suite.js";
 import { type Baseline, consistent, observeSuite } from "../baseline.js";
 import type { Profile } from "../budget.js";
+import type { Config } from "../config.js";
+import { type Origin, originSchema, rank } from "../history.js";
 import type { Session } from "../session.js";
 import { type CaseResult, type Result, runAssertion, stable } from "../verify.js";
 import { ghost, ghostSchema } from "./coverage.js";
@@ -10,6 +12,7 @@ import { type Candidate, candidateSchema, mutate, scan } from "./operators.js";
 
 const resultSchema = z.strictObject({
   candidate: candidateSchema,
+  origin: originSchema.nullable(),
   kind: z.literal("synthetic"),
   status: z.enum([
     "detected",
@@ -87,9 +90,11 @@ async function execute(
   baseline: Baseline,
   cases: CaseResult[],
   c: Candidate,
+  origin: Origin | null,
 ): Promise<MutationResult> {
   const out: MutationResult = {
     candidate: c,
+    origin,
     kind: "synthetic",
     status: "inconclusive",
     reason: "The original suite could not be run.",
@@ -203,6 +208,7 @@ export async function mutations(
   onlyDiff: boolean,
   baseline: Baseline | null,
   cases: CaseResult[],
+  strategy: Config["strategy"],
 ): Promise<MutationReport | null> {
   if (
     !s.config.suite ||
@@ -215,11 +221,11 @@ export async function mutations(
   if (scope.partial) s.budget.defer("source scan exceeded its time budget");
   if (scope.skipped.length) s.budget.defer("some sources exceeded size limits or failed to parse");
   const results: MutationResult[] = [];
-  for (const candidate of scope.list) {
+  for (const { candidate, origin } of rank(s, scope.list, strategy)) {
     if (results.length >= s.budget.limits.maxMutants) break;
     if (!s.budget.canRun(candidate.id, s.budget.limits.repetitions)) break;
     s.budget.mutants++;
-    results.push(await execute(s, baseline, cases, candidate));
+    results.push(await execute(s, baseline, cases, candidate, origin));
   }
   const unexecuted = scope.list.length - results.length;
   if (unexecuted) s.budget.defer(`${unexecuted} remaining mutation(s)`);
