@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.missedcase/
+.scratch/
+*.tgz
+*.tsbuildinfo
+*.log
+*.db
+*.db-*
+.env*
+*.pem
+*.key
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
