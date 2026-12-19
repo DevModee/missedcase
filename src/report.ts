@@ -1,0 +1,146 @@
+import { existsSync, readFileSync } from "node:fs";
+import { z } from "zod";
+import { baselineSchema } from "./baseline.js";
+import { limitsSchema, profileSchema } from "./budget.js";
+import type { Config } from "./config.js";
+import { explorationSchema } from "./exploration.js";
+import type { Pair } from "./git.js";
+import { assertPublicData, digest, inside, readJson, saveLocal } from "./safety.js";
+import { attemptSchema } from "./session.js";
+import { caseResultSchema } from "./verify.js";
+
+export const version: string = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+).version;
+export const reportFile = "missedcase-report.json";
+const sha = z.string().regex(/^[a-f0-9]{64}$/);
+const commit = z.string().regex(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/);
+const count = z.int().nonnegative();
+export const runId = z.string().regex(/^MC-[A-F0-9]{20}$/);
+export const settingsSchema = z.strictObject({
+  diff: z.boolean(),
+  profile: profileSchema,
+  strategy: z.enum(["history", "generic"]),
+  seed: z.int().positive(),
+  clock: z.string().nullable(),
+  minScore: z.number().min(0).max(100).nullable(),
+  limits: limitsSchema,
+});
+export type Settings = z.infer<typeof settingsSchema>;
+const treeSchema = z.strictObject({
+  revision: commit,
+  tree: sha,
+  locks: z.record(z.string(), sha),
+  omitted: count,
+});
+const environmentSchema = z.strictObject({
+  tool: z.string(),
+  node: z.string(),
+  platform: z.string(),
+  arch: z.string(),
+  vitest: z.string().nullable(),
+  git: z.strictObject({ worktree: z.boolean(), base: treeSchema.nullable(), head: treeSchema }),
+  configSha256: sha,
+});
+const reviewEvidence = z.strictObject({
+  isolation: z.enum(["unknown", "contract-only", "shared"]),
+  seen: z.array(z.string()),
+  source: z.string().nullable(),
+  sourceSha256: sha.nullable(),
+  planSha256: sha.nullable(),
+  frozen: z.boolean(),
+});
+const consumption = z.strictObject({
+  limits: limitsSchema,
+  processes: count,
+  iterations: count,
+  mutants: count,
+  durationMs: count,
+  controllerPeakKiB: count,
+  workerPeakKiB: count.nullable(),
+  modelCalls: count,
+  tokens: count,
+  partial: z.boolean(),
+  pending: z.array(z.string()),
+});
+export const reportSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  id: runId,
+  createdAt: z.iso.datetime(),
+  environment: environmentSchema,
+  settings: settingsSchema,
+  review: reviewEvidence,
+  status: z.enum(["completed", "failed", "incomplete"]),
+  exitCode: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  reproducibility: z.enum(["captured", "working-files-required", "incomplete", "unstable"]),
+  accountability: z.enum(["unknown", "local-only"]),
+  budget: consumption,
+  baseline: baselineSchema.nullable(),
+  cases: z.array(caseResultSchema),
+  properties: z.array(explorationSchema),
+  attempts: z.array(attemptSchema),
+  limitations: z.array(z.string()),
+});
+export type Report = z.infer<typeof reportSchema>;
+
+export function environment(pair: Pair, config: Config): Report["environment"] {
+  const vitestFile = "node_modules/vitest/package.json";
+  let vitest: string | null = null;
+  if (
+    (config.suite?.runner === "vitest" ||
+      config.cases.some((c) => "runner" in c && c.runner === "vitest")) &&
+    existsSync(inside(pair.root, vitestFile))
+  ) {
+    const data = readJson(pair.root, vitestFile);
+    vitest = z.object({ version: z.string().max(64) }).safeParse(data).data?.version ?? null;
+  }
+  function details(s: Pair["head"]) {
+    return { revision: s.revision, tree: s.tree, locks: s.locks, omitted: s.omitted };
+  }
+  return {
+    tool: version,
+    node: process.version,
+    platform: process.platform,
+    arch: process.arch,
+    vitest,
+    git: {
+      worktree: pair.worktree,
+      base: pair.base ? details(pair.base) : null,
+      head: details(pair.head),
+    },
+    configSha256: digest(config),
+  };
+}
+
+/** Stable inputs and observations, excluding machine cost, transient paths and wall-clock time. */
+export function identity(r: Omit<Report, "id">): string {
+  const { environment, settings, review, baseline, cases, properties } = r;
+  return `MC-${digest({ environment, settings, review, baseline, cases, properties }).slice(0, 20).toUpperCase()}`;
+}
+
+export function persist(root: string, report: Report, config: Config) {
+  const validated = reportSchema.parse(report);
+  assertPublicData(validated);
+  if (identity(validated) !== report.id)
+    throw new Error("Evidence identity changed. Run the check again.");
+  if (config.agents?.consent) saveLocal(root, `agents/${report.id}.json`, config.agents);
+  saveLocal(root, `runs/${report.id}/${reportFile}`, validated);
+  saveLocal(root, reportFile, validated);
+}
+
+export function readReport(root: string, id?: string): Report {
+  if (id !== undefined && !runId.safeParse(id).success)
+    throw new Error("Invalid run ID. Copy the full MC- identifier from a prior check.");
+  const path = id ? `.missedcase/runs/${id}/${reportFile}` : `.missedcase/${reportFile}`;
+  if (!existsSync(inside(root, path)))
+    throw new Error(
+      "No saved run found. Run missedcase check here first or restore the matching local artifacts.",
+    );
+  const result = reportSchema.safeParse(readJson(root, path, 32 * 1024 * 1024));
+  if (!result.success || identity(result.data) !== result.data.id || (id && id !== result.data.id))
+    throw new Error(
+      "Report data or fingerprint changed. Restore the original evidence or repeat the check.",
+    );
+  assertPublicData(result.data);
+  return result.data;
+}

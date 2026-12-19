@@ -40,7 +40,10 @@ const profiles: Record<Profile, Limits> = {
   local: { ...standard, maxMutants: 0, maxIterations: 0 },
 };
 
-export function limitsFor(profile: Profile, overrides: Partial<Limits> = {}): Limits {
+export function limitsFor(
+  profile: Profile,
+  overrides: { [K in keyof Limits]?: Limits[K] | undefined } = {},
+): Limits {
   const limits = limitsSchema.parse({ ...profiles[profile], ...overrides });
   if (profile === "local")
     return { ...limits, maxMutants: 0, maxIterations: 0, maxModelCalls: 0, maxTokens: 0 };
