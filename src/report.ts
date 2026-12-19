@@ -5,6 +5,7 @@ import { limitsSchema, profileSchema } from "./budget.js";
 import type { Config } from "./config.js";
 import { explorationSchema } from "./exploration.js";
 import type { Pair } from "./git.js";
+import { recallSchema } from "./memory.js";
 import { mutationSchema } from "./mutation/run.js";
 import { assertPublicData, digest, inside, readJson, saveLocal } from "./safety.js";
 import { attemptSchema } from "./session.js";
@@ -76,6 +77,7 @@ export const reportSchema = z.strictObject({
   reproducibility: z.enum(["captured", "working-files-required", "incomplete", "unstable"]),
   accountability: z.enum(["unknown", "local-only"]),
   budget: consumption,
+  memory: z.array(recallSchema),
   baseline: baselineSchema.nullable(),
   mutation: mutationSchema.nullable(),
   cases: z.array(caseResultSchema),

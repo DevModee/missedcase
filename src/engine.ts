@@ -3,6 +3,7 @@ import { Budget, type Limits, limitsFor, type Profile } from "./budget.js";
 import type { Config } from "./config.js";
 import { explore } from "./exploration.js";
 import { snapshots } from "./git.js";
+import { recall } from "./memory.js";
 import { mutations } from "./mutation/run.js";
 import { environment, identity, type Report, reportSchema, settingsSchema } from "./report.js";
 import { reviewPlan } from "./review.js";
@@ -61,11 +62,18 @@ export async function check(
     );
   }
   const s = new Session(pair, { ...config, seed: settings.seed }, budget);
+  const memory = recall(pair, config, review.sourceSha256);
+  const preferred = new Set(
+    memory.filter((m) => m.status === "prioritized").map((m) => m.criterion),
+  );
+  const order = [...config.cases].sort(
+    (a, b) => Number(preferred.has(b.id)) - Number(preferred.has(a.id)),
+  );
   const cases = [];
-  for (const c of config.cases) cases.push(await verifyCase(s, c));
+  for (const c of order) cases.push(await verifyCase(s, c));
   const original = await baseline(s);
   const properties = await explore(s, profile, saved?.properties);
-  const mutation = await mutations(s, profile, settings.diff, original, cases);
+  const mutation = await mutations(s, profile, settings.diff, original, cases, settings.strategy);
   const stats = mutation?.summary;
   const unstable =
     !!stats?.flaky ||
@@ -104,6 +112,7 @@ export async function check(
           ? "working-files-required"
           : "captured",
     budget: budget.summary(),
+    memory,
     baseline: original,
     mutation,
     cases,
