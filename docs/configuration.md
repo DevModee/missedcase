@@ -49,6 +49,32 @@ For `check`, select at least one of `suite`, `cases` or `properties`. IDs across
 - **Review.** Add `{"source":"SPEC.md","interface":"accept(hour: number): boolean","isolation":"contract-only","seen":["spec","interface"]}` as `review` for a reviewer with only those materials. Put `C1: Accept through hour 18.` on its own line in the specification. Match every case and property ID and criterion exactly. Run `missedcase review --freeze` before checking. Use `shared` when code, history, tests or the patch were visible, or `unknown` if unsure.
 - **Visual.** A [visual plan](https://github.com/DevModee/missedcase/blob/main/docs/visual.md) runs separately via `missedcase visual`.
 
+## Per-file mutation thresholds (unreleased)
+
+Add rules to the existing configuration. Use the [v1.2 config](../schemas/missedcase-config.v1.2.schema.json) and [report](../schemas/missedcase-report.v1.2.schema.json) schemas for this source build. The published npm 1.1.0 CLI does not read this option.
+
+```json
+{
+  "version": 1,
+  "suite": { "runner": "node" },
+  "minScore": 60,
+  "fileThresholds": [
+    { "pattern": "src/payments/**/*.ts", "minScore": 90 },
+    { "pattern": "src/payments/charge.ts", "minScore": 95, "maxSurvivors": 0 },
+    { "pattern": "src/auth/**/*.ts", "minScore": 85, "maxSurvivors": 1 }
+  ]
+}
+```
+
+Run `missedcase check --diff --base main --ci` on a trusted branch. In the composite Action set `enforce: 'true'` to block on failure or incomplete evidence. Rules apply independently to every selected source file, using repository-relative globs and forward slashes. The highest minimum and lowest survivor cap win. In the example charge.ts allows no survivors even if the global score passes. The global score still includes protected files. The CLI --min-score flag only changes that aggregate requirement.
+
+- A file passes when the original suite detects at least the required percentage of executable mutations and meets the optional survivor cap. Additional assertions are reported separately. Proven domain equivalents are excluded.
+- A missed minimum or exceeded cap returns 1. An exceeded cap is definitive even when more work remains. An incomplete file cannot pass based on a partial percentage. Missing executable results, disabled mutations and unresolved variants leave the check incomplete (2), unless a failure takes precedence.
+- Only selected files participate. Diff runs require added or modified source lines. Deleted files and unmatched patterns do not block unrelated changes. Check the file list in mutation.files to catch typos. The CLI reports when no rules matched.
+- Protected files take turns before unprotected files. Historical ranking orders candidates within each turn. Narrow the scope or raise the budget if candidates remain. Replay preserves the executed order.
+
+The design takes cues from [Jest path-specific coverage thresholds](https://jestjs.io/docs/configuration#coveragethreshold-object) and [StrykerJS mutation score thresholds](https://stryker-mutator.io/docs/stryker-js/configuration/#thresholds-object). MissedCase counts surviving mutations per file.
+
 ## Execution settings
 
 `base` names a Git reference. `include` defaults to JS, TS and their module and JSX variants. `exclude` defaults to an empty list. Both filter mutation and history sources. They do not shrink Git snapshots or select tests. `strategy` defaults to `generic`. Choose `history` to prioritize compatible learned inversions. `minScore` is optional, from 0 through 100.
