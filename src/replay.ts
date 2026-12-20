@@ -26,6 +26,7 @@ export async function replay(root: string, config: Config, id: string): Promise<
     config,
     {
       head: worktree ? undefined : head.revision,
+      scan: saved.settings.scan,
       base: base?.revision,
       worktree,
       diff,

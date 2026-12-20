@@ -28,6 +28,12 @@ export function terminal(r: Report, verbose = false, color = false) {
     `MissedCase  ${status}  ${r.id}`,
     `${base?.revision.slice(0, 8) ?? "no base"} -> ${head.revision.slice(0, 8)}${worktree ? " + working files" : ""}  ·  ${r.settings.profile}  ·  ${r.budget.durationMs} ms`,
   ];
+  if (r.settings.scan) {
+    lines.push(
+      `Scan        ${r.baseline?.runner} · ${r.settings.scan.added} new assertions`,
+      ...r.settings.scan.notes.map((note) => `  ${clean(note)}`),
+    );
+  }
   if (r.baseline) {
     const o = r.baseline.outcomes[0];
     lines.push(
@@ -101,7 +107,7 @@ export function terminal(r: Report, verbose = false, color = false) {
     );
   lines.push(
     `Evidence    .missedcase/runs/${r.id}/${reportFile}`,
-    `Replay      missedcase replay ${r.id}`,
+    `Replay      missedcase replay ${r.id}${r.settings.scan ? " --scan" : ""}`,
   );
   return lines.map((l, i) => (i === 0 ? l : clean(l))).join("\n");
 }
@@ -137,17 +143,45 @@ export function markdown(r: Report) {
     "",
   ];
   if (r.budget.partial) lines.push("**Partial scope.** Check the pending work in the report.", "");
+  if (r.settings.scan)
+    lines.push(
+      `Discovered ${r.settings.scan.added} new assertions. ${r.settings.scan.notes.length} discovery notes in the report.`,
+      "",
+    );
   for (const c of r.cases) lines.push(`- \`${html(c.id).replaceAll("`", "")}\` · ${c.verdict}`);
   lines.push(
     "",
-    `See \`${reportFile}\` in the run artifact. Replay with \`missedcase replay ${r.id}\`.`,
+    `See \`${reportFile}\` in the run artifact. Replay with \`missedcase replay ${r.id}${r.settings.scan ? " --scan" : ""}\`.`,
   );
   return lines.join("\n");
 }
 
 export function htmlReport(r: Report) {
   const body = terminal(r, true).split("\n").map(html).join("\n");
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'"><title>MissedCase ${r.id}</title><style>body{font:17px system-ui;color:#162a2b;max-width:68rem;margin:5vh auto;padding:1rem}h1{font-size:1.6rem}pre{font:14px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f6;padding:1.5rem;border-left:4px solid #17665b}</style><main><h1>Verification report</h1><pre>${body}</pre></main></html>`;
+  const cases = r.cases
+    .map(
+      (c) =>
+        `<details><summary><strong>${html(c.verdict)}</strong> ${html(c.criterion ?? c.id)}</summary><p>${html(c.reason)}</p><code>${html(c.test)}</code><pre>${html(JSON.stringify({ before: c.before, after: c.after }, null, 2))}</pre></details>`,
+    )
+    .join("");
+  const variants =
+    r.mutation?.results
+      .map(
+        ({ candidate: c, status, reason, witness }) =>
+          `<details class="${status === "detected" ? "caught" : "remaining"}"><summary><strong>${html(status)}</strong> ${html(c.file)}:${c.line} <code>${html(c.from)} → ${html(c.to)}</code></summary><p>${html(reason)}</p>${witness ? `<pre>${html(JSON.stringify(witness, null, 2))}</pre>` : ""}</details>`,
+      )
+      .join("") ?? "";
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'"><title>MissedCase ${r.id}</title>
+<style>
+body{font:16px/1.55 system-ui;color:#162a2b;max-width:64rem;margin:4vh auto;padding:1rem;overflow-wrap:anywhere}
+header{border-top:5px solid #17665b;padding:1rem 0}h1{margin:.3rem 0;font-size:2rem}h2{font-size:1.2rem;margin-top:2rem}
+code,pre{font:14px/1.7 monospace}pre{white-space:pre-wrap;background:#f3f7f6;padding:1rem}
+details{border-bottom:1px solid #c6d7d4;padding:.8rem 0}summary,label{cursor:pointer}
+strong{color:#115c53;margin-right:.6rem}#hide:checked~.caught{display:none}label{display:inline-block;padding:.6rem 0}label:hover,summary:hover{text-decoration:underline}
+</style><main><header>MissedCase · ${html(r.id)}<h1>Verification report</h1>${html(r.status)} · ${r.budget.durationMs} ms · ${r.cases.filter((c) => c.verdict === "verified-fix").length} verified fixes · ${r.mutation?.summary.survived ?? 0} surviving variants</header>
+${cases ? `<h2>Regression checks</h2>${cases}` : ""}
+${variants ? `<section><h2>Mutation results</h2><input id="hide" type="checkbox"><label for="hide">Hide detected variants</label>${variants}</section>` : ""}
+<details ${!variants && !cases ? "open" : ""}><summary>Full terminal report and replay command</summary><pre>${body}</pre></details></main></html>`;
 }
 
 export function junit(r: Report) {
