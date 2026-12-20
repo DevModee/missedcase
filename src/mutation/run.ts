@@ -2,7 +2,7 @@ import { z } from "zod";
 import { suiteOutcomeSchema } from "../adapters/suite.js";
 import { type Baseline, consistent, observeSuite } from "../baseline.js";
 import type { Profile } from "../budget.js";
-import type { Config } from "../config.js";
+import { type Config, matches } from "../config.js";
 import { type Origin, originSchema, rank } from "../history.js";
 import { digest } from "../safety.js";
 import type { Session } from "../session.js";
@@ -60,6 +60,20 @@ export const mutationSchema = z.strictObject({
   unexecuted: count,
   results: z.array(resultSchema),
   summary: summarySchema,
+  files: z
+    .array(
+      z.strictObject({
+        file: z.string(),
+        minScore: z.number().min(0).max(100),
+        maxSurvivors: count.nullable(),
+        candidates: count,
+        detected: count,
+        survived: count,
+        score: z.number().nullable(),
+        status: z.enum(["passed", "failed", "incomplete"]),
+      }),
+    )
+    .optional(),
 });
 export type MutationReport = z.infer<typeof mutationSchema>;
 
@@ -217,6 +231,40 @@ function frozenSelection(candidates: Candidate[], previous: MutationReport) {
   });
 }
 
+function thresholds(config: Config, scope: ReturnType<typeof scan>) {
+  const limits = new Map<
+    string,
+    { file: string; minScore: number; maxSurvivors: number | null; candidates: number }
+  >();
+  if (!config.fileThresholds) return limits;
+  for (const file of scope.files) {
+    const rules = config.fileThresholds.filter((r) => matches(file, [r.pattern]));
+    if (!rules.length) continue;
+    const caps = rules.flatMap((r) => (r.maxSurvivors === undefined ? [] : [r.maxSurvivors]));
+    limits.set(file, {
+      file,
+      minScore: Math.max(...rules.map((r) => r.minScore)),
+      maxSurvivors: caps.length ? Math.min(...caps) : null,
+      candidates: 0,
+    });
+  }
+  for (const c of scope.list) {
+    const rule = limits.get(c.file);
+    if (rule) rule.candidates++;
+  }
+  return limits;
+}
+
+function fileStatus(
+  row: { minScore: number; maxSurvivors: number | null; candidates: number },
+  summary: ReturnType<typeof summarize>,
+) {
+  if (row.maxSurvivors !== null && summary.survived > row.maxSurvivors) return "failed";
+  if (summary.score === null || summary.denominator + summary.excluded !== row.candidates)
+    return "incomplete";
+  return summary.score < row.minScore ? "failed" : "passed";
+}
+
 export async function mutations(
   s: Session,
   profile: Profile,
@@ -237,7 +285,23 @@ export async function mutations(
   if (scope.partial) s.budget.defer("source scan exceeded its time budget");
   if (scope.skipped.length) s.budget.defer("some sources exceeded size limits or failed to parse");
   const results: MutationResult[] = [];
+  const limits = thresholds(s.config, scope);
   const selected = previous ? frozenSelection(scope.list, previous) : rank(s, scope.list, strategy);
+  if (!previous && limits.size) {
+    // Give each protected file one turn before spending the budget on a second variant.
+    const turns = new Map<string, number>();
+    const priority = new Map<string, number>();
+    for (const { candidate: c } of selected) {
+      if (!limits.has(c.file)) continue;
+      const turn = turns.get(c.file) ?? 0;
+      priority.set(c.id, turn);
+      turns.set(c.file, turn + 1);
+    }
+    selected.sort(
+      (a, b) =>
+        (priority.get(a.candidate.id) ?? Infinity) - (priority.get(b.candidate.id) ?? Infinity),
+    );
+  }
   for (const { candidate, origin } of selected) {
     if (results.length >= s.budget.limits.maxMutants) break;
     if (!s.budget.canRun(candidate.id, s.budget.limits.repetitions)) break;
@@ -255,5 +319,14 @@ export async function mutations(
     unexecuted,
     results,
     summary: summarize(results),
+    ...(s.config.fileThresholds
+      ? {
+          files: [...limits.values()].map((row) => {
+            const summary = summarize(results.filter((r) => r.candidate.file === row.file));
+            const { score, survived, detected } = summary;
+            return { ...row, score, survived, detected, status: fileStatus(row, summary) };
+          }),
+        }
+      : {}),
   };
 }

@@ -17,6 +17,16 @@ const glob = z
     (p) => !p.startsWith("/") && !p.includes("..") && !/[\\:\p{Cc}]/u.test(p),
     "Use forward slashes and project-relative globs.",
   );
+export const fileRules = z
+  .array(
+    z.strictObject({
+      pattern: glob,
+      minScore: z.number().min(0).max(100),
+      maxSurvivors: z.int().nonnegative().optional(),
+    }),
+  )
+  .min(1)
+  .max(64);
 const patterns = z.array(glob).min(1).max(64);
 export const testGlobs = [
   "**/*.{test,spec}.{js,ts,mjs,mts,cjs,cts,jsx,tsx}",
@@ -73,6 +83,7 @@ const configBase = z.strictObject({
   domains: z.array(domain).max(32).default([]),
   visual: visualSchema.optional(),
   limits: limitsSchema.partial().optional(),
+  fileThresholds: fileRules.optional(),
   minScore: z.number().min(0).max(100).optional(),
   strategy: z.enum(["generic", "history"]).default("generic"),
   agents: agentsSchema.optional(),

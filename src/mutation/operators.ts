@@ -314,12 +314,14 @@ export function scan(
   const hunks = new Map(changes.map((row) => [row.file, row.added]));
   const list: Candidate[] = [];
   const skipped: string[] = [];
+  const files: string[] = [];
   let scanned = 0,
     partial = false;
   for (const file of [...pair.head.files.keys()].sort()) {
     if (!sourceFile(file, config)) continue;
     const ranges = hunks.get(file);
     if (onlyDiff && !ranges?.length) continue;
+    files.push(file);
     if (expired()) {
       partial = true;
       break;
@@ -345,5 +347,5 @@ export function scan(
       skipped.push(file);
     }
   }
-  return { changes, scanned, skipped, list, partial };
+  return { changes, scanned, skipped, list, partial, files };
 }

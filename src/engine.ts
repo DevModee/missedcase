@@ -46,6 +46,7 @@ export async function check(
     strategy: options.strategy ?? config.strategy,
     seed: options.seed ?? config.seed,
     clock: config.clock ?? null,
+    ...(config.fileThresholds ? { fileThresholds: config.fileThresholds } : {}),
     minScore: options.minScore ?? config.minScore ?? null,
     limits: limitsFor(profile, { ...config.limits, ...options.limits }),
   });
