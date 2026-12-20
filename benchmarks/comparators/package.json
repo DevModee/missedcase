@@ -1,0 +1,17 @@
+{
+  "name": "missedcase-comparators",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "dependencies": {
+    "@stryker-mutator/core": "10.2.0",
+    "testdelta": "0.1.1"
+  },
+  "overrides": {
+    "minimatch": "11.0.19",
+    "qs": "6.17.2"
+  }
+}
