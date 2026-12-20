@@ -1,0 +1,192 @@
+{
+  "$id": "https://raw.githubusercontent.com/DevModee/missedcase/main/schemas/missedcase-visual.v1.schema.json",
+  "title": "MissedCase visual v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "failed",
+        "inconclusive"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "browser": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "playwright": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "planSha256": {
+      "type": "string"
+    },
+    "fixtureSha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "number"
+          },
+          "height": {
+            "type": "number"
+          },
+          "latencyMs": {
+            "type": "number"
+          },
+          "settleMs": {
+            "type": "number"
+          },
+          "readyMs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "expectation": {
+                  "type": "string"
+                },
+                "observed": {
+                  "type": "number"
+                },
+                "minimum": {
+                  "type": "number"
+                },
+                "maximum": {
+                  "type": "number"
+                },
+                "passed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "step",
+                "expectation",
+                "observed",
+                "minimum",
+                "maximum",
+                "passed"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "screenshots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "step",
+                "file",
+                "sha256",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "shiftsPx": {
+            "type": "object",
+            "properties": {
+              "long": {
+                "type": "number"
+              },
+              "empty": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "long",
+              "empty"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "latencyMs",
+          "settleMs",
+          "readyMs",
+          "checks",
+          "screenshots",
+          "shiftsPx"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "steps",
+    "status",
+    "reason",
+    "browser",
+    "playwright",
+    "planSha256",
+    "fixtureSha256",
+    "views"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "enum": [
+        "initial",
+        "long",
+        "empty",
+        "form"
+      ]
+    }
+  }
+}
