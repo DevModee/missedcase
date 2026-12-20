@@ -1,0 +1,3049 @@
+{
+  "schemaVersion": 1,
+  "selectionSha256": "97633063ffe1b03fd72ffa92da01502c7b7cf02f3c71e0374064050cde344f12",
+  "policy": {
+    "repeats": 3,
+    "timeoutMs": 30000,
+    "seed": 42,
+    "timezone": "UTC",
+    "modelCalls": 0,
+    "scope": "Upstream functional JavaScript tests only",
+    "network": "Node --permission without network access",
+    "options": {
+      "mocha": [
+        "--reporter",
+        "json",
+        "--no-package",
+        "--no-config"
+      ],
+      "ava": [
+        "--serial",
+        "--tap"
+      ],
+      "vitest": [
+        "run",
+        "--reporter=json",
+        "--maxWorkers=1",
+        "--pool=threads",
+        "--no-file-parallelism",
+        "--no-cache",
+        "--no-fs-module-cache",
+        "--configLoader=native",
+        "--no-coverage",
+        "--no-watch",
+        "--update=none",
+        "--no-isolate"
+      ],
+      "node:test": [
+        "--test",
+        "--test-isolation=none",
+        "--test-reporter=tap"
+      ]
+    }
+  },
+  "concurrency": 3,
+  "environment": {
+    "node": "v26.15.1",
+    "platform": "win32",
+    "arch": "x64",
+    "versions": {
+      "ava": "8.6.0",
+      "mocha": "12.0.3",
+      "d3-dsv": "3.0.1",
+      "d3-random": "3.0.2",
+      "d3-random-old": "npm:d3-random@3.0.1",
+      "internmap": "2.0.3",
+      "vitest": "5.1.0",
+      "vite": "8.4.4"
+    },
+    "lockSha256": "b92c35af149b716d62132c7903fbd696eb1f64b24c897ff93a3da82be77ea05f"
+  },
+  "wallMs": 110801,
+  "rows": [
+    {
+      "id": "versions-wildcard",
+      "runner": "mocha",
+      "parent": {
+        "commit": "2b5c00ad2067d2d3902ec0f88a8370974fedb99c",
+        "moduleSha256": "a6a3ca37b5cacb7a4c3ee0833af8dae6e29df4c5f7aa67bb9e98af4b17b87723",
+        "testSha256": "9b25f620995695b7c5e106caee946ec1a9424098c505cc03f294c3ba22b4b899",
+        "sourceTreeSha256": "56736b17b45909f970d951245cebeb5da3bbe75232100cb1e3b6b637db2f86c2",
+        "testTreeSha256": "a3890d146b70810348ea431c206293c8004de18dc3178d8bed4f6e0f81063a16"
+      },
+      "candidate": {
+        "commit": "d8ecb89937e4cc8d2705107d2288e82844d464bb",
+        "moduleSha256": "61b8e3c732c581cf2a25de2b2cdb1c3e9d32473f24b356349ce1ff3dbfb326ba",
+        "testSha256": "a59d5a7a8c0129601334b50bdfaef9462f6a615d8ce39be4b8928ba82513eb9d",
+        "sourceTreeSha256": "39486360891c0cc85c864c40519a6c69fba1068da5c52bcc69320d9f14235b0e",
+        "testTreeSha256": "6238907ec24c05b53844e5b5627b088b3106591ee08d464fc124153b2619c0bf"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1463,
+              "peakKiB": 53492,
+              "status": "passed",
+              "tests": 153,
+              "passed": 153,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 463,
+              "peakKiB": 56296,
+              "status": "passed",
+              "tests": 153,
+              "passed": 153,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 329,
+              "peakKiB": 57048,
+              "status": "passed",
+              "tests": 153,
+              "passed": 153,
+              "skipped": 0,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 453,
+              "peakKiB": 53772,
+              "status": "passed",
+              "tests": 153,
+              "passed": 153,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 671,
+              "peakKiB": 54764,
+              "status": "passed",
+              "tests": 153,
+              "passed": 153,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 345,
+              "peakKiB": 56264,
+              "status": "passed",
+              "tests": 153,
+              "passed": 153,
+              "skipped": 0,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 11,
+              "durationMs": 505,
+              "peakKiB": 57500,
+              "status": "failed",
+              "tests": 164,
+              "passed": 153,
+              "skipped": 0,
+              "failures": [
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "4d757dfe60cd4fa1a895f51dcefe7de2adb77cd4fa2a0d7cae07223073caebb9",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "ea624c4c2884418c25af9455222abf3f91a3bc7c0fc80747d7ee4c77cbc30025",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "8f6d9ae5185c3d2e298347350393274eefcce8ddda35540cd72b2c7f06c7631f",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "c384cb8b5c8129d60b26d63fdb90a0c8bac581f563dbac0c0bfb417de847da0a",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "0b6e52d0dea71802c31a166bfea45c704f3dacd3a57377b5d37fac6d32b2cd7c",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "73f3ced2a736f4ea76bbbbe3ed8baeb8a85a73832f722e00c72f5e69e18e21cf",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "a53325efcccbc159270af1671130ed285aef5f80d838a59cf704bd7a3321434e",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "89bfb5ce2207dc763fe5942837d83b398d4cf5d71ff51f17d0455d7afcabfc55",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "b10d01fe086835df9287a255aa905f991701d3a41ecdabcbd07b70cd1ab4f3a4",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 210,
+                  "titleSha256": "35c71b740eff0ec8c8db3684e24fb1371d872aba94fc2f1ae86d1e82171fc201",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 210,
+                  "titleSha256": "34ef8c2d52de1834a3eac738a1f50c9b3261f5045e1a2b508f4a292554b4a5b2",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 11,
+              "durationMs": 369,
+              "peakKiB": 57780,
+              "status": "failed",
+              "tests": 164,
+              "passed": 153,
+              "skipped": 0,
+              "failures": [
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "4d757dfe60cd4fa1a895f51dcefe7de2adb77cd4fa2a0d7cae07223073caebb9",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "ea624c4c2884418c25af9455222abf3f91a3bc7c0fc80747d7ee4c77cbc30025",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "8f6d9ae5185c3d2e298347350393274eefcce8ddda35540cd72b2c7f06c7631f",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "c384cb8b5c8129d60b26d63fdb90a0c8bac581f563dbac0c0bfb417de847da0a",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "0b6e52d0dea71802c31a166bfea45c704f3dacd3a57377b5d37fac6d32b2cd7c",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "73f3ced2a736f4ea76bbbbe3ed8baeb8a85a73832f722e00c72f5e69e18e21cf",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "a53325efcccbc159270af1671130ed285aef5f80d838a59cf704bd7a3321434e",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "89bfb5ce2207dc763fe5942837d83b398d4cf5d71ff51f17d0455d7afcabfc55",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "b10d01fe086835df9287a255aa905f991701d3a41ecdabcbd07b70cd1ab4f3a4",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 210,
+                  "titleSha256": "35c71b740eff0ec8c8db3684e24fb1371d872aba94fc2f1ae86d1e82171fc201",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 210,
+                  "titleSha256": "34ef8c2d52de1834a3eac738a1f50c9b3261f5045e1a2b508f4a292554b4a5b2",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 11,
+              "durationMs": 324,
+              "peakKiB": 58164,
+              "status": "failed",
+              "tests": 164,
+              "passed": 153,
+              "skipped": 0,
+              "failures": [
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "4d757dfe60cd4fa1a895f51dcefe7de2adb77cd4fa2a0d7cae07223073caebb9",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "ea624c4c2884418c25af9455222abf3f91a3bc7c0fc80747d7ee4c77cbc30025",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "8f6d9ae5185c3d2e298347350393274eefcce8ddda35540cd72b2c7f06c7631f",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "c384cb8b5c8129d60b26d63fdb90a0c8bac581f563dbac0c0bfb417de847da0a",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "0b6e52d0dea71802c31a166bfea45c704f3dacd3a57377b5d37fac6d32b2cd7c",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "73f3ced2a736f4ea76bbbbe3ed8baeb8a85a73832f722e00c72f5e69e18e21cf",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "a53325efcccbc159270af1671130ed285aef5f80d838a59cf704bd7a3321434e",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "89bfb5ce2207dc763fe5942837d83b398d4cf5d71ff51f17d0455d7afcabfc55",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 14,
+                  "titleSha256": "b10d01fe086835df9287a255aa905f991701d3a41ecdabcbd07b70cd1ab4f3a4",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 210,
+                  "titleSha256": "35c71b740eff0ec8c8db3684e24fb1371d872aba94fc2f1ae86d1e82171fc201",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/compare.mjs",
+                  "line": 210,
+                  "titleSha256": "34ef8c2d52de1834a3eac738a1f50c9b3261f5045e1a2b508f4a292554b4a5b2",
+                  "type": "assertion"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 733,
+              "peakKiB": 57116,
+              "status": "passed",
+              "tests": 164,
+              "passed": 164,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 409,
+              "peakKiB": 57324,
+              "status": "passed",
+              "tests": 164,
+              "passed": 164,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 273,
+              "peakKiB": 57360,
+              "status": "passed",
+              "tests": 164,
+              "passed": 164,
+              "skipped": 0,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "versions-validator",
+      "runner": "mocha",
+      "parent": {
+        "commit": "0fc547725632c4e387dc80aff49a6e2704bd4dc3",
+        "moduleSha256": "ffe72a48f02f262c83749b25d9c36bbc702b82b3e3b8e553fdc4bfe74bf30904",
+        "testSha256": "02549ee7df96d08b1d82df02bf52aebd08201238c39d6e6285e362732ddd86e4",
+        "sourceTreeSha256": "e9dd23a7a21e77d6db93c6a5781f17828f56a440aa7dafdfc550f0fae828297a",
+        "testTreeSha256": "18a1578c6b959d23f17442f0879bb422bbee723c8dbbe8b79076c22af49e00ab"
+      },
+      "candidate": {
+        "commit": "bac8066d877e3d85a11dc9fc5de0432c8faeebab",
+        "moduleSha256": "41b684aa8b72640dfa77c86663dfceb7b9f6a5a1ccf86435410c5a31646e2065",
+        "testSha256": "29126efce2bd44bb2ceca9540af8284ca9e75d72e473d924e8e0a70fa7664e3e",
+        "sourceTreeSha256": "12728b4c7ff8b0420b1e718709d057cad2b0b8b4c94d283e67d0f96a518c5102",
+        "testTreeSha256": "89ce708dec4a2d5c175066a3772d89edacef63b5bafd3df99d4cf132805ef46f"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 942,
+              "peakKiB": 54716,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 337,
+              "peakKiB": 57512,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 460,
+              "peakKiB": 57192,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 478,
+              "peakKiB": 54856,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 899,
+              "peakKiB": 54880,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 455,
+              "peakKiB": 57004,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 2,
+              "durationMs": 554,
+              "peakKiB": 57060,
+              "status": "failed",
+              "tests": 215,
+              "passed": 213,
+              "skipped": 0,
+              "failures": [
+                {
+                  "file": "test/validate.mjs",
+                  "line": 29,
+                  "titleSha256": "68a0590ff27d28077f2899f537c8f80553fc3a406a349c459610f048aa0ee3ff",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/validate.mjs",
+                  "line": 29,
+                  "titleSha256": "a215b7dd172a1d19c658caabb03de95a7c615b6a8a736a2e243d791cf3c50ca8",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 2,
+              "durationMs": 350,
+              "peakKiB": 57408,
+              "status": "failed",
+              "tests": 215,
+              "passed": 213,
+              "skipped": 0,
+              "failures": [
+                {
+                  "file": "test/validate.mjs",
+                  "line": 29,
+                  "titleSha256": "68a0590ff27d28077f2899f537c8f80553fc3a406a349c459610f048aa0ee3ff",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/validate.mjs",
+                  "line": 29,
+                  "titleSha256": "a215b7dd172a1d19c658caabb03de95a7c615b6a8a736a2e243d791cf3c50ca8",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 2,
+              "durationMs": 293,
+              "peakKiB": 57748,
+              "status": "failed",
+              "tests": 215,
+              "passed": 213,
+              "skipped": 0,
+              "failures": [
+                {
+                  "file": "test/validate.mjs",
+                  "line": 29,
+                  "titleSha256": "68a0590ff27d28077f2899f537c8f80553fc3a406a349c459610f048aa0ee3ff",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/validate.mjs",
+                  "line": 29,
+                  "titleSha256": "a215b7dd172a1d19c658caabb03de95a7c615b6a8a736a2e243d791cf3c50ca8",
+                  "type": "assertion"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 490,
+              "peakKiB": 57868,
+              "status": "passed",
+              "tests": 215,
+              "passed": 215,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 396,
+              "peakKiB": 57472,
+              "status": "passed",
+              "tests": 215,
+              "passed": 215,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 862,
+              "peakKiB": 57756,
+              "status": "passed",
+              "tests": 215,
+              "passed": 215,
+              "skipped": 0,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "array-index",
+      "runner": "mocha",
+      "parent": {
+        "commit": "c62f825a4d52e0d55c843381b7e7fdb4e232e941",
+        "moduleSha256": "09ce6021ac5a32f688987a3fd30d8c5c175a5f1c1457b3b8b066703e77831859",
+        "testSha256": "3c6bac19ef88d58d304417b958c6b85f9e48ca7f8bd905242df4334aade72659",
+        "sourceTreeSha256": "d480b44858e5809eff3bb9e150dcbae49b58009b47be546b7ed32be10a34cfec",
+        "testTreeSha256": "30d7563c1c9d082151dee4658bf293a1ad053a7ee01932cfa8e250525fe34d3f"
+      },
+      "candidate": {
+        "commit": "f005cf8581fd23b1e98be69a84f6535873df10c4",
+        "moduleSha256": "9befb23a365d3e05d3ff6019a3a97ced470e4e487c04047e8ba4536f12dfb340",
+        "testSha256": "dfb9c8e3a779210262dd82dd2602338cbd8a477d676b896efd22b3c52adf3c77",
+        "sourceTreeSha256": "78bb52f258767bc1ae39277677de6f7c9d5609b4cff97a86e78524d62c67c146",
+        "testTreeSha256": "c03fc75f08928c7e32c238eead95af1473c61d80b1518f5623498e0a748fe165"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1247,
+              "peakKiB": 113896,
+              "status": "passed",
+              "tests": 528,
+              "passed": 527,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 904,
+              "peakKiB": 110788,
+              "status": "passed",
+              "tests": 528,
+              "passed": 527,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1664,
+              "peakKiB": 120136,
+              "status": "passed",
+              "tests": 528,
+              "passed": 527,
+              "skipped": 1,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 4,
+              "durationMs": 728,
+              "peakKiB": 121456,
+              "status": "failed",
+              "tests": 528,
+              "passed": 523,
+              "skipped": 1,
+              "failures": [
+                {
+                  "file": "test/median-test.js",
+                  "line": 107,
+                  "titleSha256": "dd3e67fcb14a3458fe28634cea57b32f03eb37f70562acbc715a3b16e8055c05",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 99,
+                  "titleSha256": "16d94d0382b5eb2e6797645431497f4cdef0e283bd0e7fff55dc90c253c0193d",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 108,
+                  "titleSha256": "c09775d6ca3a855ba5d2b206e383d708dca96237ca87ad246db5ee2d4a3af8a5",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 117,
+                  "titleSha256": "975becd6ccb92374ad97a4b390a944617d967d78c07c9bac0b50cbe0091dd8b5",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 4,
+              "durationMs": 1121,
+              "peakKiB": 119728,
+              "status": "failed",
+              "tests": 528,
+              "passed": 523,
+              "skipped": 1,
+              "failures": [
+                {
+                  "file": "test/median-test.js",
+                  "line": 107,
+                  "titleSha256": "dd3e67fcb14a3458fe28634cea57b32f03eb37f70562acbc715a3b16e8055c05",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 99,
+                  "titleSha256": "16d94d0382b5eb2e6797645431497f4cdef0e283bd0e7fff55dc90c253c0193d",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 108,
+                  "titleSha256": "c09775d6ca3a855ba5d2b206e383d708dca96237ca87ad246db5ee2d4a3af8a5",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 117,
+                  "titleSha256": "975becd6ccb92374ad97a4b390a944617d967d78c07c9bac0b50cbe0091dd8b5",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 4,
+              "durationMs": 827,
+              "peakKiB": 123104,
+              "status": "failed",
+              "tests": 528,
+              "passed": 523,
+              "skipped": 1,
+              "failures": [
+                {
+                  "file": "test/median-test.js",
+                  "line": 107,
+                  "titleSha256": "dd3e67fcb14a3458fe28634cea57b32f03eb37f70562acbc715a3b16e8055c05",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 99,
+                  "titleSha256": "16d94d0382b5eb2e6797645431497f4cdef0e283bd0e7fff55dc90c253c0193d",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 108,
+                  "titleSha256": "c09775d6ca3a855ba5d2b206e383d708dca96237ca87ad246db5ee2d4a3af8a5",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 117,
+                  "titleSha256": "975becd6ccb92374ad97a4b390a944617d967d78c07c9bac0b50cbe0091dd8b5",
+                  "type": "assertion"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 5,
+              "durationMs": 861,
+              "peakKiB": 116048,
+              "status": "failed",
+              "tests": 530,
+              "passed": 524,
+              "skipped": 1,
+              "failures": [
+                {
+                  "file": "test/median-test.js",
+                  "line": 107,
+                  "titleSha256": "dd3e67fcb14a3458fe28634cea57b32f03eb37f70562acbc715a3b16e8055c05",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 99,
+                  "titleSha256": "16d94d0382b5eb2e6797645431497f4cdef0e283bd0e7fff55dc90c253c0193d",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 108,
+                  "titleSha256": "c09775d6ca3a855ba5d2b206e383d708dca96237ca87ad246db5ee2d4a3af8a5",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 117,
+                  "titleSha256": "7e8e43a94489e4b1394f1c9e1c82186443db4c11a10fee7f483e80cbbea64476",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 121,
+                  "titleSha256": "787c81838bad853f51680d76e6fcf68f40860257a5616ced745a6c28a3276abb",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 5,
+              "durationMs": 909,
+              "peakKiB": 122988,
+              "status": "failed",
+              "tests": 530,
+              "passed": 524,
+              "skipped": 1,
+              "failures": [
+                {
+                  "file": "test/median-test.js",
+                  "line": 107,
+                  "titleSha256": "dd3e67fcb14a3458fe28634cea57b32f03eb37f70562acbc715a3b16e8055c05",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 99,
+                  "titleSha256": "16d94d0382b5eb2e6797645431497f4cdef0e283bd0e7fff55dc90c253c0193d",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 108,
+                  "titleSha256": "c09775d6ca3a855ba5d2b206e383d708dca96237ca87ad246db5ee2d4a3af8a5",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 117,
+                  "titleSha256": "7e8e43a94489e4b1394f1c9e1c82186443db4c11a10fee7f483e80cbbea64476",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 121,
+                  "titleSha256": "787c81838bad853f51680d76e6fcf68f40860257a5616ced745a6c28a3276abb",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 5,
+              "durationMs": 989,
+              "peakKiB": 126832,
+              "status": "failed",
+              "tests": 530,
+              "passed": 524,
+              "skipped": 1,
+              "failures": [
+                {
+                  "file": "test/median-test.js",
+                  "line": 107,
+                  "titleSha256": "dd3e67fcb14a3458fe28634cea57b32f03eb37f70562acbc715a3b16e8055c05",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 99,
+                  "titleSha256": "16d94d0382b5eb2e6797645431497f4cdef0e283bd0e7fff55dc90c253c0193d",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 108,
+                  "titleSha256": "c09775d6ca3a855ba5d2b206e383d708dca96237ca87ad246db5ee2d4a3af8a5",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 117,
+                  "titleSha256": "7e8e43a94489e4b1394f1c9e1c82186443db4c11a10fee7f483e80cbbea64476",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test/quantile-test.js",
+                  "line": 121,
+                  "titleSha256": "787c81838bad853f51680d76e6fcf68f40860257a5616ced745a6c28a3276abb",
+                  "type": "assertion"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 791,
+              "peakKiB": 126296,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1119,
+              "peakKiB": 118868,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1023,
+              "peakKiB": 125268,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "array-step",
+      "runner": "vitest",
+      "parent": {
+        "commit": "f7ab4cb256300306e3ac93a218dfcf6da67a3722",
+        "moduleSha256": "4e541dbb6222cac88cb7a9290164cf13b254855a589f824b3447e633d3be24b6",
+        "testSha256": "faff947a6a076dd4b31edfc384221f59d3aeb623fe4a9229f6707c9f28831704",
+        "sourceTreeSha256": "1c6dce1ceb6bc026ac5c9a3f4b6d3c05e326473b1819979fcbe3974f35eefff7",
+        "testTreeSha256": "addbf6016669de0ef4e580352ba83b5d0bf4f50cec7336627ad4bf970dc60dfd"
+      },
+      "candidate": {
+        "commit": "24c015e4d894ee44af6cf6a2cc9e300b1885b0d9",
+        "moduleSha256": "a196d41fa2c9abbe017f41534218c5438f56f1fcd5766c665262fbbcc9c25b99",
+        "testSha256": "1c2b1572e4282081a4bb593cc3286a8f8e01c5fe9e310f1d89047d4012288b2c",
+        "sourceTreeSha256": "0e7222c9a0034e2d1d159c99f80534db50b78c3aa143b01fb137b3797c7811c2",
+        "testTreeSha256": "02f723f65761cc952478993867c33d00d1792be84eab83754695d5a9b814d1f6"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 3501,
+              "peakKiB": 199636,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 5160,
+              "peakKiB": 194696,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 5511,
+              "peakKiB": 191664,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 3954,
+              "peakKiB": 194992,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 4447,
+              "peakKiB": 193512,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 5458,
+              "peakKiB": 193824,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 1,
+              "durationMs": 5337,
+              "peakKiB": 196172,
+              "status": "failed",
+              "tests": 532,
+              "passed": 530,
+              "skipped": 1,
+              "failures": [
+                {
+                  "file": "test/nice-test.js",
+                  "line": 50,
+                  "titleSha256": "2a018219a53e73ae78d224e88b3a85f927fe310776c1721d86ccae60fedf8f00",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 13091,
+              "peakKiB": 195660,
+              "status": "failed",
+              "tests": 532,
+              "passed": 530,
+              "skipped": 1,
+              "failures": [
+                {
+                  "file": "test/nice-test.js",
+                  "line": 50,
+                  "titleSha256": "2a018219a53e73ae78d224e88b3a85f927fe310776c1721d86ccae60fedf8f00",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 13683,
+              "peakKiB": 206648,
+              "status": "failed",
+              "tests": 532,
+              "passed": 530,
+              "skipped": 1,
+              "failures": [
+                {
+                  "file": "test/nice-test.js",
+                  "line": 50,
+                  "titleSha256": "2a018219a53e73ae78d224e88b3a85f927fe310776c1721d86ccae60fedf8f00",
+                  "type": "assertion"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 9525,
+              "peakKiB": 194992,
+              "status": "passed",
+              "tests": 532,
+              "passed": 531,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 10321,
+              "peakKiB": 195656,
+              "status": "passed",
+              "tests": 532,
+              "passed": 531,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 14584,
+              "peakKiB": 193816,
+              "status": "passed",
+              "tests": 532,
+              "passed": 531,
+              "skipped": 1,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "url-directory",
+      "runner": "ava",
+      "parent": {
+        "commit": "ed415bc677fc64e6ec1cd344d341a3777d3116e4",
+        "moduleSha256": "e68fe52ae6775b7e211a88025be3f926fc57304fbb57cd8a30694440a3de0767",
+        "testSha256": "4fa435f209b6ff6287f9574f12897faab136d001ee86bbd3810f789bef570ca3",
+        "sourceTreeSha256": "b083387aae7e023059e015394e2635efe0819ebcc80cef88664ef08d31dd5a5d",
+        "testTreeSha256": "cd95416a225abac2d302e304fb82cc9e2d09ff5c57c083d6eac226ceb581f3b3"
+      },
+      "candidate": {
+        "commit": "320d9b3134ab2b3ef75cb8da49ec1b48c602b5d0",
+        "moduleSha256": "cfda3d979c4bd0f230df0e1d7ca9e0be7a4eb27f5864c28b382f797879c3b43e",
+        "testSha256": "523a37e0e79650818a22da62b6e4d6b964aa11677097c836e3b72364d1087de7",
+        "sourceTreeSha256": "06c2bf6799f87dd523a8a35ae1c504850d4e972a7ffd47a54ffaecde65260fd6",
+        "testTreeSha256": "d5e056b7b45a4623738d709093a954f868b7cb6c0204f36623823237d2ef60ca"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1525,
+              "peakKiB": 104812,
+              "status": "passed",
+              "tests": 30,
+              "passed": 30,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1246,
+              "peakKiB": 107504,
+              "status": "passed",
+              "tests": 30,
+              "passed": 30,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1270,
+              "peakKiB": 107496,
+              "status": "passed",
+              "tests": 30,
+              "passed": 30,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 986,
+              "peakKiB": 107436,
+              "status": "passed",
+              "tests": 30,
+              "passed": 30,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1194,
+              "peakKiB": 107280,
+              "status": "passed",
+              "tests": 30,
+              "passed": 30,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1734,
+              "peakKiB": 106968,
+              "status": "passed",
+              "tests": 30,
+              "passed": 30,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 1,
+              "durationMs": 2041,
+              "peakKiB": 114284,
+              "status": "failed",
+              "tests": 30,
+              "passed": 29,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 269,
+                  "titleSha256": "c9c2e861b73020fad78696edd7d7790ea911df00fb43ee9b98068f905fccc137",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 1637,
+              "peakKiB": 114016,
+              "status": "failed",
+              "tests": 30,
+              "passed": 29,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 269,
+                  "titleSha256": "c9c2e861b73020fad78696edd7d7790ea911df00fb43ee9b98068f905fccc137",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 1481,
+              "peakKiB": 114476,
+              "status": "failed",
+              "tests": 30,
+              "passed": 29,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 269,
+                  "titleSha256": "c9c2e861b73020fad78696edd7d7790ea911df00fb43ee9b98068f905fccc137",
+                  "type": "assertion"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1189,
+              "peakKiB": 107944,
+              "status": "passed",
+              "tests": 30,
+              "passed": 30,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 997,
+              "peakKiB": 107644,
+              "status": "passed",
+              "tests": 30,
+              "passed": 30,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1896,
+              "peakKiB": 107684,
+              "status": "passed",
+              "tests": 30,
+              "passed": 30,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "url-port",
+      "runner": "ava",
+      "parent": {
+        "commit": "ed3264484b95cd59161487ed61b60219de458053",
+        "moduleSha256": "31b56537ccccdbc289a10c82e60ef7abd9d09a04a21c6c93de9ff0d10659ca18",
+        "testSha256": "dc4c3ea8236bc27e6c7f3aa33ff9bd0dd8461009869153819dd763f8fe11d801",
+        "sourceTreeSha256": "323600cfb0c5069c7bbcb8c4be9ade128d4bd036f27c3868fbeac48979a869b5",
+        "testTreeSha256": "e19bf246d6e5ba62a979b4d45a194d142db1ceffc0481a7d922dca96ad485e19"
+      },
+      "candidate": {
+        "commit": "ef8df19efb52c353f539ec899e2a5f989d3c6726",
+        "moduleSha256": "02beb408599c10a233b90117c60253f76be7d7316dbf27a3f50858032ab5fd51",
+        "testSha256": "83823f21440f35b4d482a9a4de5f58a4598fa8559f90e195818e6b9a32c613f4",
+        "sourceTreeSha256": "3fbc6fb849838b4e60ea496aff12afca1a63c896ad92bead7888cb268485d6d6",
+        "testTreeSha256": "9c1f04f6ff77b42c5313eef57468aba21d5aba1e7463fd1a91526be76dacf700"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1524,
+              "peakKiB": 109524,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1255,
+              "peakKiB": 109020,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1372,
+              "peakKiB": 108224,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1215,
+              "peakKiB": 109576,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1126,
+              "peakKiB": 109560,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1414,
+              "peakKiB": 108520,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 1,
+              "durationMs": 2098,
+              "peakKiB": 114444,
+              "status": "failed",
+              "tests": 33,
+              "passed": 32,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 250,
+                  "titleSha256": "81e9d788d9177152a35026d09faf8a2b27cf9293566d5d9a822d911a1d25eee7",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 1519,
+              "peakKiB": 114716,
+              "status": "failed",
+              "tests": 33,
+              "passed": 32,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 250,
+                  "titleSha256": "81e9d788d9177152a35026d09faf8a2b27cf9293566d5d9a822d911a1d25eee7",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 1370,
+              "peakKiB": 114736,
+              "status": "failed",
+              "tests": 33,
+              "passed": 32,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 250,
+                  "titleSha256": "81e9d788d9177152a35026d09faf8a2b27cf9293566d5d9a822d911a1d25eee7",
+                  "type": "assertion"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1923,
+              "peakKiB": 108636,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1419,
+              "peakKiB": 109104,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 2029,
+              "peakKiB": 109020,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bytes-subunit",
+      "runner": "ava",
+      "parent": {
+        "commit": "b7849f7632461fe2b08a81a3a0e1eae3113dbe36",
+        "moduleSha256": "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+        "testSha256": "ec471fa061987cb692cf9f0f47014b3e78de2692f65e143f6033c3f6dc0a2798",
+        "sourceTreeSha256": "cf43104c4e426e62a70eb2806f6b54a5681244bf395927d547a89dd531b8ec63",
+        "testTreeSha256": "801cbeb807e142d0d2cf7a12d75edd873677ba2ff9223ae1167bcfae21336c2d"
+      },
+      "candidate": {
+        "commit": "af55eb9728246bd279719f4c103c4fe320b0430f",
+        "moduleSha256": "3a53b5a17500c751a9a9f8c44ad758aa4518eee79f506ad50fd517b770a6ba51",
+        "testSha256": "5b7c149cb7afcf5dce02a119cdfa51beebd6d10bc2a0a25dac732b1b8e0c1709",
+        "sourceTreeSha256": "c89c0aff40cae74877eaf702604e4c90223175bd05bd8de31c99cf9cf8c49204",
+        "testTreeSha256": "9fcaebbb3bd738852a64f235e808a5e3e11048aa8b86c7855beaf54a5dbe379e"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1922,
+              "peakKiB": 109428,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1106,
+              "peakKiB": 108460,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1282,
+              "peakKiB": 108672,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1421,
+              "peakKiB": 108448,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1101,
+              "peakKiB": 108888,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 2101,
+              "peakKiB": 108416,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 1,
+              "durationMs": 1520,
+              "peakKiB": 114120,
+              "status": "failed",
+              "tests": 12,
+              "passed": 11,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 50,
+                  "titleSha256": "58d0838d8c61e0b46ca0c3e7d0827422467729b04eff10e89a2691d8fe35520a",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 2013,
+              "peakKiB": 113428,
+              "status": "failed",
+              "tests": 12,
+              "passed": 11,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 50,
+                  "titleSha256": "58d0838d8c61e0b46ca0c3e7d0827422467729b04eff10e89a2691d8fe35520a",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 1771,
+              "peakKiB": 113872,
+              "status": "failed",
+              "tests": 12,
+              "passed": 11,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 50,
+                  "titleSha256": "58d0838d8c61e0b46ca0c3e7d0827422467729b04eff10e89a2691d8fe35520a",
+                  "type": "assertion"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1135,
+              "peakKiB": 109124,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1317,
+              "peakKiB": 109152,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1517,
+              "peakKiB": 108880,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bytes-carry",
+      "runner": "ava",
+      "parent": {
+        "commit": "fd7eb38e1051b3da24a83ff3bde48ba15bcbbdf9",
+        "moduleSha256": "3a53b5a17500c751a9a9f8c44ad758aa4518eee79f506ad50fd517b770a6ba51",
+        "testSha256": "5b7c149cb7afcf5dce02a119cdfa51beebd6d10bc2a0a25dac732b1b8e0c1709",
+        "sourceTreeSha256": "6c6ccc72f13b9cbfd92d5bca0c67b735845f9d292cfd8678a721a65392a3c425",
+        "testTreeSha256": "9fcaebbb3bd738852a64f235e808a5e3e11048aa8b86c7855beaf54a5dbe379e"
+      },
+      "candidate": {
+        "commit": "059c979e92cd24fa5836ef8eb8a07006700ab53a",
+        "moduleSha256": "5373a195e61aa867aab26b344f947de69302336492c607467135432761656c11",
+        "testSha256": "9e75e7bbf24d92cb1c64088c82c439f1abb395c1df01a36bcb2968bc0f3b1615",
+        "sourceTreeSha256": "891ab958039a7b43465144a47f03ccb8d2d1958c88deb3bdb7f84d5445f6663f",
+        "testTreeSha256": "b2bc08753fc3b873a02a5fc462b89ed30027a9e123ba237c6a5a5717ff195799"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1227,
+              "peakKiB": 109184,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1673,
+              "peakKiB": 108444,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1472,
+              "peakKiB": 108972,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1014,
+              "peakKiB": 109048,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1292,
+              "peakKiB": 108868,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1426,
+              "peakKiB": 108504,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 1,
+              "durationMs": 2551,
+              "peakKiB": 114096,
+              "status": "failed",
+              "tests": 19,
+              "passed": 14,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 73,
+                  "titleSha256": "011f7df9c6968f65ebc202ff075d2e499f48a7cc76f52096b8c2f83a6b09ad75",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 81,
+                  "titleSha256": "3913271718ec031dad8a92713d59cbe804cb3a5d332cc237eefb806a4a3018a8",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 86,
+                  "titleSha256": "6aa4c3ac18bb65795700b9ac9ab3944f32aa0914b80d643d7ccc580fd9fda46f",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 112,
+                  "titleSha256": "ceb4d02f5b14306210d8a67f40a8e7e95a3ecffa81ae8e7af252eb4c8434c0a9",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 118,
+                  "titleSha256": "5b6019fae1015cb3772b5c8a1d2c839945f0b288d6cac8e3622d91c32ce9da38",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 1815,
+              "peakKiB": 113500,
+              "status": "failed",
+              "tests": 19,
+              "passed": 14,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 73,
+                  "titleSha256": "011f7df9c6968f65ebc202ff075d2e499f48a7cc76f52096b8c2f83a6b09ad75",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 81,
+                  "titleSha256": "3913271718ec031dad8a92713d59cbe804cb3a5d332cc237eefb806a4a3018a8",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 86,
+                  "titleSha256": "6aa4c3ac18bb65795700b9ac9ab3944f32aa0914b80d643d7ccc580fd9fda46f",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 112,
+                  "titleSha256": "ceb4d02f5b14306210d8a67f40a8e7e95a3ecffa81ae8e7af252eb4c8434c0a9",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 118,
+                  "titleSha256": "5b6019fae1015cb3772b5c8a1d2c839945f0b288d6cac8e3622d91c32ce9da38",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 1619,
+              "peakKiB": 114668,
+              "status": "failed",
+              "tests": 19,
+              "passed": 14,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 73,
+                  "titleSha256": "011f7df9c6968f65ebc202ff075d2e499f48a7cc76f52096b8c2f83a6b09ad75",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 81,
+                  "titleSha256": "3913271718ec031dad8a92713d59cbe804cb3a5d332cc237eefb806a4a3018a8",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 86,
+                  "titleSha256": "6aa4c3ac18bb65795700b9ac9ab3944f32aa0914b80d643d7ccc580fd9fda46f",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 112,
+                  "titleSha256": "ceb4d02f5b14306210d8a67f40a8e7e95a3ecffa81ae8e7af252eb4c8434c0a9",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 118,
+                  "titleSha256": "5b6019fae1015cb3772b5c8a1d2c839945f0b288d6cac8e3622d91c32ce9da38",
+                  "type": "assertion"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1501,
+              "peakKiB": 108688,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1622,
+              "peakKiB": 109264,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1336,
+              "peakKiB": 109792,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "round-floor",
+      "runner": "ava",
+      "parent": {
+        "commit": "e006ef5eccc05eca28d8f250bdfb29005f6fe228",
+        "moduleSha256": "5bff8b382f6d794f3dcc48edc40e2f03a1783fda5098d300601dbca045e69f94",
+        "testSha256": "02c288e3c27eeef678b2f56a263d2a29b56444eb8099b2630f95f81b5ad0a336",
+        "sourceTreeSha256": "bc4361f7d6e1a7d3c432604c93b7ca093eafd027b08323078dbbd2895a17e84c",
+        "testTreeSha256": "05156570ff6106a4bc2c74bf4eaebfb0c6b0a47fa7790daefdff52bc25571756"
+      },
+      "candidate": {
+        "commit": "1fee72851238fd9cda1bb95a73100bae4f48bb93",
+        "moduleSha256": "4bef3d591212f909d2b5774c7d00f3acd0d3857d17aca4d8c3bfcaca144fef18",
+        "testSha256": "d052aa8dc1a8f9b8f45815e2eebd0c615b8de0d8149148488a3440800351cb21",
+        "sourceTreeSha256": "d99da5b802bcfc37f06e14039689ad7ef4c6bced3647008e0c6cb70e85ae5cdc",
+        "testTreeSha256": "26d87f251c8818c639d36e7d927a3dddc2f70be204d72ff54663dc50a1fc5df3"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1476,
+              "peakKiB": 105956,
+              "status": "passed",
+              "tests": 6,
+              "passed": 6,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1451,
+              "peakKiB": 105904,
+              "status": "passed",
+              "tests": 6,
+              "passed": 6,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1421,
+              "peakKiB": 107324,
+              "status": "passed",
+              "tests": 6,
+              "passed": 6,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1640,
+              "peakKiB": 107656,
+              "status": "passed",
+              "tests": 6,
+              "passed": 6,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1487,
+              "peakKiB": 106028,
+              "status": "passed",
+              "tests": 6,
+              "passed": 6,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1812,
+              "peakKiB": 106752,
+              "status": "passed",
+              "tests": 6,
+              "passed": 6,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 1,
+              "durationMs": 2066,
+              "peakKiB": 113732,
+              "status": "failed",
+              "tests": 9,
+              "passed": 6,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 149,
+                  "titleSha256": "3131f4c395c9fff3b80a2e635702a31cd19548d60536fa76e032323a050b866a",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 157,
+                  "titleSha256": "33bcce03648ef5485d5a6c959770b6b7a8cb274cebb17986dacc3ac3033224e6",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 169,
+                  "titleSha256": "11c79d6dbe2cfb6ccbf24fcdd93dea0499c67fdb6f8bbcfdaf9b83315c044fa2",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 2117,
+              "peakKiB": 113616,
+              "status": "failed",
+              "tests": 9,
+              "passed": 6,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 149,
+                  "titleSha256": "3131f4c395c9fff3b80a2e635702a31cd19548d60536fa76e032323a050b866a",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 157,
+                  "titleSha256": "33bcce03648ef5485d5a6c959770b6b7a8cb274cebb17986dacc3ac3033224e6",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 169,
+                  "titleSha256": "11c79d6dbe2cfb6ccbf24fcdd93dea0499c67fdb6f8bbcfdaf9b83315c044fa2",
+                  "type": "assertion"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 1795,
+              "peakKiB": 113976,
+              "status": "failed",
+              "tests": 9,
+              "passed": 6,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 149,
+                  "titleSha256": "3131f4c395c9fff3b80a2e635702a31cd19548d60536fa76e032323a050b866a",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 157,
+                  "titleSha256": "33bcce03648ef5485d5a6c959770b6b7a8cb274cebb17986dacc3ac3033224e6",
+                  "type": "assertion"
+                },
+                {
+                  "file": "test.js",
+                  "line": 169,
+                  "titleSha256": "11c79d6dbe2cfb6ccbf24fcdd93dea0499c67fdb6f8bbcfdaf9b83315c044fa2",
+                  "type": "assertion"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1477,
+              "peakKiB": 108352,
+              "status": "passed",
+              "tests": 9,
+              "passed": 9,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1827,
+              "peakKiB": 108468,
+              "status": "passed",
+              "tests": 9,
+              "passed": 9,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 2975,
+              "peakKiB": 108528,
+              "status": "passed",
+              "tests": 9,
+              "passed": 9,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "round-large",
+      "runner": "node:test",
+      "parent": {
+        "commit": "be72d413ba5057552f9ac052e97c2739331638da",
+        "moduleSha256": "ed12d10cd6a1471fca680a505e6d076e4e88793ce56ee9e49a1444b3d5fd1284",
+        "testSha256": "a4ebcc965d1a73f8c6c1d5e0cefdcfc161cebec21ddb87579a81cb303f8ad78a",
+        "sourceTreeSha256": "4e67766ed11fd3018b09e73e0ac9018d98c28751c4475afcbcf02aeaef44b2bd",
+        "testTreeSha256": "5b400f60328b91d80ecdbc67e381abbe0ef4abae2d608f4393c115b7b7bae0b5"
+      },
+      "candidate": {
+        "commit": "8b119524fb2dd70fd547a6be3bab4a58b731b467",
+        "moduleSha256": "e445c83632f8f0aa61fc9cd7eaf59a0da0729773187f4f26c5a110ed87878ef0",
+        "testSha256": "35eabedb005b3a8cee1e23a149f8a370af351d6bf3e9ca7f7b335a0521a6a54a",
+        "sourceTreeSha256": "cf8e9ce2ccc88958f385e0381cba3331cbd0c0f96669bb51995216dd0014ae28",
+        "testTreeSha256": "08fb173edb9ba67eccf653b86011d7ab9343631ad9f9585d10fc19b4592f3fa7"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 434,
+              "peakKiB": 58596,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 386,
+              "peakKiB": 58640,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 429,
+              "peakKiB": 58500,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 295,
+              "peakKiB": 58528,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 422,
+              "peakKiB": 58672,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 382,
+              "peakKiB": 58460,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "failed",
+          "attempts": [
+            {
+              "code": 1,
+              "durationMs": 285,
+              "peakKiB": 58656,
+              "status": "failed",
+              "tests": 12,
+              "passed": 11,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 188,
+                  "titleSha256": "2f833fa87c825bb6beb165747cc1356e122ae4ac6fe9997eafc86b587466158e",
+                  "type": "RangeError"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 382,
+              "peakKiB": 58880,
+              "status": "failed",
+              "tests": 12,
+              "passed": 11,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 188,
+                  "titleSha256": "2f833fa87c825bb6beb165747cc1356e122ae4ac6fe9997eafc86b587466158e",
+                  "type": "RangeError"
+                }
+              ]
+            },
+            {
+              "code": 1,
+              "durationMs": 341,
+              "peakKiB": 58904,
+              "status": "failed",
+              "tests": 12,
+              "passed": 11,
+              "failures": [
+                {
+                  "file": "test.js",
+                  "line": 188,
+                  "titleSha256": "2f833fa87c825bb6beb165747cc1356e122ae4ac6fe9997eafc86b587466158e",
+                  "type": "RangeError"
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 326,
+              "peakKiB": 58616,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 305,
+              "peakKiB": 58644,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 432,
+              "peakKiB": 58604,
+              "status": "passed",
+              "tests": 12,
+              "passed": 12,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "versions-docs",
+      "runner": "mocha",
+      "parent": {
+        "commit": "3bf13b08e17afbaf45564c56102cb74c2a7b5bf2",
+        "moduleSha256": "ffe72a48f02f262c83749b25d9c36bbc702b82b3e3b8e553fdc4bfe74bf30904",
+        "testSha256": "a59d5a7a8c0129601334b50bdfaef9462f6a615d8ce39be4b8928ba82513eb9d",
+        "sourceTreeSha256": "e9dd23a7a21e77d6db93c6a5781f17828f56a440aa7dafdfc550f0fae828297a",
+        "testTreeSha256": "18a1578c6b959d23f17442f0879bb422bbee723c8dbbe8b79076c22af49e00ab"
+      },
+      "candidate": {
+        "commit": "0fc547725632c4e387dc80aff49a6e2704bd4dc3",
+        "moduleSha256": "ffe72a48f02f262c83749b25d9c36bbc702b82b3e3b8e553fdc4bfe74bf30904",
+        "testSha256": "a59d5a7a8c0129601334b50bdfaef9462f6a615d8ce39be4b8928ba82513eb9d",
+        "sourceTreeSha256": "e9dd23a7a21e77d6db93c6a5781f17828f56a440aa7dafdfc550f0fae828297a",
+        "testTreeSha256": "18a1578c6b959d23f17442f0879bb422bbee723c8dbbe8b79076c22af49e00ab"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 588,
+              "peakKiB": 66336,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 623,
+              "peakKiB": 67468,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 732,
+              "peakKiB": 67192,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1352,
+              "peakKiB": 66496,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 630,
+              "peakKiB": 67008,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1615,
+              "peakKiB": 67488,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1071,
+              "peakKiB": 67360,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1047,
+              "peakKiB": 66780,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 705,
+              "peakKiB": 67400,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 2324,
+              "peakKiB": 67260,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 523,
+              "peakKiB": 67304,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 946,
+              "peakKiB": 67128,
+              "status": "passed",
+              "tests": 212,
+              "passed": 212,
+              "skipped": 0,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "array-docs",
+      "runner": "mocha",
+      "parent": {
+        "commit": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+        "moduleSha256": "9befb23a365d3e05d3ff6019a3a97ced470e4e487c04047e8ba4536f12dfb340",
+        "testSha256": "dfb9c8e3a779210262dd82dd2602338cbd8a477d676b896efd22b3c52adf3c77",
+        "sourceTreeSha256": "6ffea01ba1e0ed96a601ff852c9e9bce22c851d8bb65cb9e441d098731e0edc5",
+        "testTreeSha256": "c03fc75f08928c7e32c238eead95af1473c61d80b1518f5623498e0a748fe165"
+      },
+      "candidate": {
+        "commit": "be0ae0d2b36ab91b833294ad2cfc5d5905acbd0f",
+        "moduleSha256": "9befb23a365d3e05d3ff6019a3a97ced470e4e487c04047e8ba4536f12dfb340",
+        "testSha256": "dfb9c8e3a779210262dd82dd2602338cbd8a477d676b896efd22b3c52adf3c77",
+        "sourceTreeSha256": "6ffea01ba1e0ed96a601ff852c9e9bce22c851d8bb65cb9e441d098731e0edc5",
+        "testTreeSha256": "c03fc75f08928c7e32c238eead95af1473c61d80b1518f5623498e0a748fe165"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1257,
+              "peakKiB": 127460,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1352,
+              "peakKiB": 116656,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1683,
+              "peakKiB": 118224,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1397,
+              "peakKiB": 128860,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1462,
+              "peakKiB": 122836,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1551,
+              "peakKiB": 129052,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1515,
+              "peakKiB": 123500,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1275,
+              "peakKiB": 129116,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1291,
+              "peakKiB": 126584,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1316,
+              "peakKiB": 130604,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1269,
+              "peakKiB": 122768,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1773,
+              "peakKiB": 120068,
+              "status": "passed",
+              "tests": 530,
+              "passed": 529,
+              "skipped": 1,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "url-version",
+      "runner": "ava",
+      "parent": {
+        "commit": "ef8df19efb52c353f539ec899e2a5f989d3c6726",
+        "moduleSha256": "02beb408599c10a233b90117c60253f76be7d7316dbf27a3f50858032ab5fd51",
+        "testSha256": "83823f21440f35b4d482a9a4de5f58a4598fa8559f90e195818e6b9a32c613f4",
+        "sourceTreeSha256": "3fbc6fb849838b4e60ea496aff12afca1a63c896ad92bead7888cb268485d6d6",
+        "testTreeSha256": "9c1f04f6ff77b42c5313eef57468aba21d5aba1e7463fd1a91526be76dacf700"
+      },
+      "candidate": {
+        "commit": "9fdbec885350f815008a2e050dc86f5c7b5d60c9",
+        "moduleSha256": "02beb408599c10a233b90117c60253f76be7d7316dbf27a3f50858032ab5fd51",
+        "testSha256": "83823f21440f35b4d482a9a4de5f58a4598fa8559f90e195818e6b9a32c613f4",
+        "sourceTreeSha256": "a1751522ba23c6f4dd8643d6a62acf796553c408c3fa3d7561a82e19f178b91e",
+        "testTreeSha256": "9c1f04f6ff77b42c5313eef57468aba21d5aba1e7463fd1a91526be76dacf700"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1909,
+              "peakKiB": 112776,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1783,
+              "peakKiB": 112708,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1853,
+              "peakKiB": 111984,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 2457,
+              "peakKiB": 112016,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1999,
+              "peakKiB": 112108,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1810,
+              "peakKiB": 112160,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1522,
+              "peakKiB": 112128,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1977,
+              "peakKiB": 112268,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1823,
+              "peakKiB": 112200,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1594,
+              "peakKiB": 112144,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1898,
+              "peakKiB": 112676,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 2300,
+              "peakKiB": 112076,
+              "status": "passed",
+              "tests": 33,
+              "passed": 33,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bytes-version",
+      "runner": "ava",
+      "parent": {
+        "commit": "059c979e92cd24fa5836ef8eb8a07006700ab53a",
+        "moduleSha256": "5373a195e61aa867aab26b344f947de69302336492c607467135432761656c11",
+        "testSha256": "9e75e7bbf24d92cb1c64088c82c439f1abb395c1df01a36bcb2968bc0f3b1615",
+        "sourceTreeSha256": "891ab958039a7b43465144a47f03ccb8d2d1958c88deb3bdb7f84d5445f6663f",
+        "testTreeSha256": "b2bc08753fc3b873a02a5fc462b89ed30027a9e123ba237c6a5a5717ff195799"
+      },
+      "candidate": {
+        "commit": "deb9a2c6d2aaa2789e51411ebfcc7dd52446a2e9",
+        "moduleSha256": "5373a195e61aa867aab26b344f947de69302336492c607467135432761656c11",
+        "testSha256": "9e75e7bbf24d92cb1c64088c82c439f1abb395c1df01a36bcb2968bc0f3b1615",
+        "sourceTreeSha256": "0e7bec6e0b9be4441dfa9305e717ba7430a1d26c1d81253791453a13bceeedaf",
+        "testTreeSha256": "b2bc08753fc3b873a02a5fc462b89ed30027a9e123ba237c6a5a5717ff195799"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1749,
+              "peakKiB": 110660,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1973,
+              "peakKiB": 110376,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1502,
+              "peakKiB": 111104,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1862,
+              "peakKiB": 110880,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 2139,
+              "peakKiB": 110968,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1807,
+              "peakKiB": 110352,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1459,
+              "peakKiB": 110952,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1360,
+              "peakKiB": 111256,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1336,
+              "peakKiB": 110696,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 1874,
+              "peakKiB": 110868,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1576,
+              "peakKiB": 110672,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 1095,
+              "peakKiB": 110896,
+              "status": "passed",
+              "tests": 19,
+              "passed": 19,
+              "failures": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "round-version",
+      "runner": "node:test",
+      "parent": {
+        "commit": "67ee23861613af8cfff29a04274d3dcdab251df6",
+        "moduleSha256": "ed12d10cd6a1471fca680a505e6d076e4e88793ce56ee9e49a1444b3d5fd1284",
+        "testSha256": "a4ebcc965d1a73f8c6c1d5e0cefdcfc161cebec21ddb87579a81cb303f8ad78a",
+        "sourceTreeSha256": "d783314f651370cad926a5a3ade4ad6dce6ed458ad7d8d80557dbf2e7bcdf600",
+        "testTreeSha256": "5b400f60328b91d80ecdbc67e381abbe0ef4abae2d608f4393c115b7b7bae0b5"
+      },
+      "candidate": {
+        "commit": "be72d413ba5057552f9ac052e97c2739331638da",
+        "moduleSha256": "ed12d10cd6a1471fca680a505e6d076e4e88793ce56ee9e49a1444b3d5fd1284",
+        "testSha256": "a4ebcc965d1a73f8c6c1d5e0cefdcfc161cebec21ddb87579a81cb303f8ad78a",
+        "sourceTreeSha256": "4e67766ed11fd3018b09e73e0ac9018d98c28751c4475afcbcf02aeaef44b2bd",
+        "testTreeSha256": "5b400f60328b91d80ecdbc67e381abbe0ef4abae2d608f4393c115b7b7bae0b5"
+      },
+      "old": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 252,
+              "peakKiB": 59500,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 320,
+              "peakKiB": 59440,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 318,
+              "peakKiB": 59304,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 438,
+              "peakKiB": 59320,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 320,
+              "peakKiB": 59296,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 218,
+              "peakKiB": 59360,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "new": {
+        "before": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 342,
+              "peakKiB": 59192,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 448,
+              "peakKiB": 59684,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 324,
+              "peakKiB": 59504,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            }
+          ]
+        },
+        "after": {
+          "status": "passed",
+          "attempts": [
+            {
+              "code": 0,
+              "durationMs": 453,
+              "peakKiB": 59272,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 468,
+              "peakKiB": 59464,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            },
+            {
+              "code": 0,
+              "durationMs": 406,
+              "peakKiB": 59348,
+              "status": "passed",
+              "tests": 11,
+              "passed": 11,
+              "failures": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
