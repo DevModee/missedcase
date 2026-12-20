@@ -21,7 +21,7 @@ it.each([
   ["report", reportSchema],
   ["visual", visualResultSchema],
 ] as const)("publishes a valid, current JSON Schema for %s", (name, schema) => {
-  const revision = name === "visual" ? "v1" : "v1.1";
+  const revision = name === "visual" ? "v1" : "v1.2";
   const file = JSON.parse(
     readFileSync(`schemas/missedcase-${name}.${revision}.schema.json`, "utf8"),
   );
