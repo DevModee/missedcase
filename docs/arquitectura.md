@@ -1,3 +1,5 @@
+> Historical design note in Spanish. For the implemented architecture, see [How a check works](architecture.md).
+
 # Arquitectura y evidencia
 
 [Inicio](../README.md) · [Mejoras](mejoras.md) · [Validación](validacion.md)

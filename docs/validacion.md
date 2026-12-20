@@ -1,3 +1,5 @@
+> Original evaluation proposal in Spanish. See [the actual study](benchmarks.md) for the executed protocol and results.
+
 # Validación y publicación
 
 [Inicio](../README.md) · [Mejoras](mejoras.md) · [Arquitectura](arquitectura.md)

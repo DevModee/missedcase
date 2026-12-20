@@ -1,3 +1,5 @@
+> Historical proposal in Spanish under the original name. See [the current capabilities](../README.md#what-the-evidence-means) and [alpha limits](limitations.md).
+
 # Las 20 mejoras de Blindcheck
 
 [Inicio](../README.md) · [Arquitectura](arquitectura.md) · [Validación](validacion.md)
