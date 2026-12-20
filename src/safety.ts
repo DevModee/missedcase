@@ -107,10 +107,22 @@ export function createFile(root: string, file: string, content: string): void {
 
 /** Only tool-owned, ignored data can be replaced. Never write through a user-provided hard link. */
 export function saveLocal(root: string, file: string, value: unknown): void {
+  saveText(root, file, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+export function saveText(root: string, file: string, content: string): void {
   const path = inside(root, `.missedcase/${file}`);
   mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+  const ignore = inside(root, ".missedcase/.gitignore");
+  if (!existsSync(ignore)) {
+    try {
+      writeFileSync(ignore, "*\n", { flag: "wx", mode: 0o600 });
+    } catch (error) {
+      if (!existsSync(ignore)) throw error;
+    }
+  }
   const tmp = `${path}.${randomUUID()}.tmp`;
-  writeFileSync(tmp, `${JSON.stringify(value, null, 2)}\n`, { flag: "wx", mode: 0o600 });
+  writeFileSync(tmp, content, { flag: "wx", mode: 0o600 });
   try {
     renameSync(tmp, path);
   } finally {

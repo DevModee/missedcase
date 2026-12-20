@@ -2,7 +2,7 @@ import { baseline } from "./baseline.js";
 import { Budget, type Limits, limitsFor, type Profile } from "./budget.js";
 import type { Config } from "./config.js";
 import { explore } from "./exploration.js";
-import { snapshots } from "./git.js";
+import { type Pair, snapshots } from "./git.js";
 import { recall } from "./memory.js";
 import { mutations } from "./mutation/run.js";
 import { environment, identity, type Report, reportSchema, settingsSchema } from "./report.js";
@@ -28,6 +28,7 @@ export async function check(
   config: Config,
   options: Options = {},
   saved?: Report,
+  frozen?: Pair,
 ): Promise<Report> {
   const profile = options.profile ?? config.profile;
   const settings = settingsSchema.parse({
@@ -45,11 +46,13 @@ export async function check(
       "Nothing selected. Configure cases, properties or a suite before running check.",
     );
   const review = reviewPlan(root, config);
-  const pair = snapshots(root, {
-    base: options.base ?? config.base,
-    head: options.head,
-    worktree: options.worktree ?? false,
-  });
+  const pair =
+    frozen ??
+    snapshots(root, {
+      base: options.base ?? config.base,
+      head: options.head,
+      worktree: options.worktree ?? false,
+    });
   const env = environment(pair, config);
   if (
     saved &&
