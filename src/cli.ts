@@ -5,9 +5,11 @@ import { parseArgs } from "node:util";
 import { type Limits, limitsSchema, profileSchema } from "./budget.js";
 import { configFile, configSchema, init, loadConfig } from "./config.js";
 import { check, type Options } from "./engine.js";
+import { generate } from "./generate.js";
 import { git, revision } from "./git.js";
 import { history, learn } from "./history.js";
 import { onStop, readEvent } from "./hook.js";
+import { serve } from "./mcp.js";
 import { cards, forget, remember } from "./memory.js";
 import { replay } from "./replay.js";
 import { persist, type Report, readReport, version } from "./report.js";
@@ -21,6 +23,7 @@ import {
   readJson,
   saveLocal,
 } from "./safety.js";
+import { scanPlan } from "./scan.js";
 import { runVisual } from "./visual.js";
 
 const help = `MissedCase ${version}   Verify what the tests would catch.
@@ -28,11 +31,14 @@ const help = `MissedCase ${version}   Verify what the tests would catch.
 Usage   missedcase <command> [options]
 
   init                     Create a new missedcase.json without overwriting
+  scan                     Discover tests and check changed code without init
+  generate MC-<id>         Print a verified node:test regression (--case ID)
+  mcp                      Serve read-only report summaries over stdio
   doctor                   Check Git, the runtime, configuration and runner
   review [--freeze]        Show a requirements brief or pin the reviewed cases
   check [--diff]           Run the configured suite, cases and scoped mutations
-  replay MC-<id>           Repeat saved observations with trusted local adapters
-  history                  Inspect Git clues and confirmed boundary patterns
+  replay MC-<id> [--scan]  Repeat saved observations with trusted local adapters
+  history                  Inspect Git clues and confirmed patterns
   history --learn REF --case ID
                            Validate one correction and its inverse
   memory [export]          List local cards or print the full JSON export
@@ -84,6 +90,7 @@ const options = {
   "min-score": value,
   ci: flag,
   freeze: flag,
+  scan: flag,
   format: value,
   case: value,
   learn: value,
@@ -93,10 +100,13 @@ const checkFlags =
   "profile base head worktree diff timeout max-mutants max-processes max-iterations repetitions seed strategy min-score ci";
 const allowed: Record<string, string> = {
   init: "config",
+  generate: "config case scan",
+  mcp: "",
   doctor: "config",
   review: "config freeze",
   check: `config ${checkFlags}`,
-  replay: "config",
+  scan: `config ${checkFlags}`,
+  replay: "config scan",
   history: "config learn case limit head",
   memory: "",
   report: "format",
@@ -203,6 +213,22 @@ function doctor(root: string, file: string) {
           );
         }
       });
+    if (c.suite?.runner === "jest" || c.cases.some((t) => "runner" in t && t.runner === "jest"))
+      inspect("Jest", () => {
+        const path = "node_modules/jest/package.json";
+        const pkg = existsSync(inside(root, path)) ? readJson(root, path) : null;
+        if (
+          !pkg ||
+          typeof pkg !== "object" ||
+          !("name" in pkg) ||
+          pkg.name !== "jest" ||
+          !("version" in pkg) ||
+          typeof pkg.version !== "string" ||
+          !/^30\.\d+\.\d+/.test(pkg.version)
+        )
+          throw new Error("Install Jest 30 locally before running this suite.");
+        return pkg.version;
+      });
     if (c.suite?.runner === "vitest" || c.cases.some((c) => "runner" in c && c.runner === "vitest"))
       inspect("Vitest", () => {
         if (!existsSync(inside(root, "node_modules/vitest/package.json")))
@@ -264,14 +290,17 @@ async function cli(args: string[]) {
     if (!["json", "no-color", "verbose", ...(allowed[cmd] ?? "").split(" ")].includes(key))
       throw new Error(`--${key} is not valid for ${cmd}. Run missedcase --help.`);
   if (
-    (cmd === "replay" && rest.length !== 1) ||
+    (["replay", "generate"].includes(cmd) && rest.length !== 1) ||
     (cmd === "report" && rest.length > 1) ||
-    (!["replay", "report", "memory"].includes(cmd) && rest.length)
+    (!["replay", "generate", "report", "memory"].includes(cmd) && rest.length)
   )
     throw new Error(`Unexpected arguments for ${cmd}. Run missedcase --help for usage.`);
   const file = v.config ?? configFile;
   if (!projectFile(file)) throw new Error("Choose a project-relative JSON configuration path.");
   switch (cmd) {
+    case "mcp":
+      await serve(root);
+      return 0;
     case "init": {
       const config = init(root, file);
       if (v.json) print({ file, config });
@@ -289,17 +318,51 @@ async function cli(args: string[]) {
           console.log(`${item.ok ? "ok" : "!"}  ${item.name}  ${item.detail}`);
       return result.ok ? 0 : 2;
     }
+    case "scan":
     case "check": {
-      const config = loadConfig(root, file);
-      const report = await check(root, config, checkOptions(v));
+      const opts = checkOptions(v);
+      const scan = cmd === "scan" ? scanPlan(root, file, opts, v.config !== undefined) : undefined;
+      const config = scan?.config ?? loadConfig(root, file);
+      if (scan) {
+        opts.diff = !!scan.pair.base;
+        opts.scan = {
+          added: scan.added,
+          notes:
+            scan.notes.length > 100
+              ? [...scan.notes.slice(0, 100), "More discovery notes omitted."]
+              : scan.notes,
+        };
+      }
+      const report = await check(root, config, opts, undefined, scan?.pair);
       persist(root, report, config);
       remember(root, config, report);
       if (v.ci) writeCI(root, report);
       output(report, v);
       return report.exitCode;
     }
+    case "generate":
     case "replay": {
-      const report = await replay(root, loadConfig(root, file), rest[0] ?? "");
+      const id = rest[0] ?? "";
+      const git = v.scan ? readReport(root, id).environment.git : undefined;
+      const config = git
+        ? scanPlan(
+            root,
+            file,
+            {
+              base: git.base?.revision,
+              head: git.worktree ? undefined : git.head.revision,
+              worktree: git.worktree,
+            },
+            v.config !== undefined,
+          ).config
+        : loadConfig(root, file);
+      if (cmd === "generate") {
+        const result = await generate(root, config, id, v.case);
+        if (v.json) print(result);
+        else process.stdout.write(result.source);
+        return 0;
+      }
+      const report = await replay(root, config, id);
       if (!v.json) console.log("Replay matched the saved observations.");
       output(report, v);
       return report.exitCode;
@@ -345,9 +408,7 @@ async function cli(args: string[]) {
           : configSchema.parse({ version: 1 });
       if (v.learn || v.case) {
         if (!v.learn || !v.case || v.head || v.limit)
-          throw new Error(
-            "Use history --learn REF --case ID to validate one isolated boundary correction.",
-          );
+          throw new Error("Use history --learn REF --case ID to validate one isolated correction.");
         print(await learn(root, config, v.learn, v.case));
         return 0;
       }

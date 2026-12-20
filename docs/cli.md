@@ -13,7 +13,10 @@ Skip `init` if you already have a [configuration](configuration.md). Review the 
 
 | Command | Effect |
 | --- | --- |
-| `init` | Create `missedcase.json` with test globs. A Vitest entry in package.json selects Vitest, otherwise Node. Existing files are preserved. |
+| `init` | Create a configuration for Vitest, Jest or Node. Existing files are preserved. |
+| `scan` | [Discover new assertions](scan.md) and check trusted changes without init. Add `--scan` to replay or generate for these runs. |
+| `generate MC-ID --case C1` | [Verify and print a node:test file](generate.md) for an explicit export fix. |
+| `mcp` | Serve saved report summaries over stdio. See [local integrations](scan.md#local-integrations). |
 | `doctor` | Check Node, Git root, HEAD, configuration and local Vitest 5 when selected. When the configuration sets `base`, also check that the ref is available locally, without fetching or changing the checkout. Test discovery happens during a check. |
 | `review` | Print criteria and public interface as JSON. Add `--freeze` to save the approved review plan before checking. |
 | `check` | Execute configured cases, baseline suite, properties and eligible mutations. Save local evidence and record verified committed fixes. |
