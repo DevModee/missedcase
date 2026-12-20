@@ -1,0 +1,395 @@
+#!/usr/bin/env node
+import { existsSync, mkdirSync, mkdtempSync } from "node:fs";
+import { basename, join } from "node:path";
+import { parseArgs } from "node:util";
+import { type Limits, limitsSchema, profileSchema } from "./budget.js";
+import { configFile, configSchema, init, loadConfig } from "./config.js";
+import { check, type Options } from "./engine.js";
+import { git, revision } from "./git.js";
+import { history, learn } from "./history.js";
+import { onStop, readEvent } from "./hook.js";
+import { cards, forget, remember } from "./memory.js";
+import { replay } from "./replay.js";
+import { persist, type Report, readReport, version } from "./report.js";
+import { htmlReport, junit, markdown, terminal, writeCI } from "./reporters.js";
+import { brief, reviewPlan } from "./review.js";
+import {
+  assertPublicData,
+  inside,
+  projectFile,
+  publicMessage,
+  readJson,
+  saveLocal,
+} from "./safety.js";
+import { runVisual } from "./visual.js";
+
+const help = `MissedCase ${version}   Verify what the tests would catch.
+
+Usage   missedcase <command> [options]
+
+  init                     Create a new missedcase.json without overwriting
+  doctor                   Check Git, the runtime, configuration and runner
+  review [--freeze]        Show a requirements brief or pin the reviewed cases
+  check [--diff]           Run the configured suite, cases and scoped mutations
+  replay MC-<id>           Repeat saved observations with trusted local adapters
+  history                  Inspect Git clues and confirmed boundary patterns
+  history --learn REF --case ID
+                           Validate one correction and its inverse
+  memory [export]          List local cards or print the full JSON export
+  memory forget REG-<id>   Remove one local regression card
+  report [MC-<id>]         Read saved evidence (--format markdown|html|junit)
+  visual                   Check the configured synthetic page with Playwright
+  hook                     Accept a passive Stop event on standard input
+
+Check options
+  --base REF  --head REF   Resolve the merge base and candidate (default HEAD)
+  --worktree               Include current uncommitted and untracked files
+  --profile NAME           quick | standard | deep | local
+  --strategy NAME          generic | history
+  --timeout MS             Limit verification time in milliseconds
+  --max-mutants N          Limit variants (0 disables mutation)
+  --max-processes N        Limit adapter launches
+  --max-iterations N       Limit input generation and domain checks
+  --repetitions N          Run each check 2 to 10 times
+  --seed N                 Fix the random seed
+  --min-score PERCENT      Require an original-suite mutation score
+  --ci                     Save a Markdown summary and JUnit results
+
+Other options
+  --config FILE  --json  --verbose  --no-color  --version  --help
+
+Only run trusted projects. MissedCase executes local tests and dependencies.`;
+
+const flag = { type: "boolean" } as const;
+const value = { type: "string" } as const;
+const options = {
+  help: { ...flag, short: "h" },
+  version: { ...flag, short: "v" },
+  json: flag,
+  verbose: flag,
+  "no-color": flag,
+  config: value,
+  profile: value,
+  base: value,
+  head: value,
+  worktree: flag,
+  diff: flag,
+  timeout: value,
+  "max-mutants": value,
+  "max-processes": value,
+  "max-iterations": value,
+  repetitions: value,
+  seed: value,
+  strategy: value,
+  "min-score": value,
+  ci: flag,
+  freeze: flag,
+  format: value,
+  case: value,
+  learn: value,
+  limit: value,
+};
+const checkFlags =
+  "profile base head worktree diff timeout max-mutants max-processes max-iterations repetitions seed strategy min-score ci";
+const allowed: Record<string, string> = {
+  init: "config",
+  doctor: "config",
+  review: "config freeze",
+  check: `config ${checkFlags}`,
+  replay: "config",
+  history: "config learn case limit head",
+  memory: "",
+  report: "format",
+  visual: "config",
+  hook: "config",
+};
+function parse(args: string[]) {
+  try {
+    return parseArgs({ args, options, strict: true, allowPositionals: true });
+  } catch {
+    throw new Error("Unknown option or missing value. Run missedcase --help for supported flags.");
+  }
+}
+type Flags = ReturnType<typeof parse>["values"];
+function numeric(key: string, input: string, min: number, max: number, integer = true) {
+  const n = Number(input);
+  if (
+    !/^\d+(?:\.\d+)?$/.test(input) ||
+    !Number.isFinite(n) ||
+    n < min ||
+    n > max ||
+    (integer && !Number.isInteger(n))
+  )
+    throw new Error(
+      `Invalid --${key}. Choose ${integer ? "an integer" : "a number"} from ${min} to ${max}.`,
+    );
+  return n;
+}
+function checkOptions(v: Flags): Options {
+  const limits: Partial<Limits> = {};
+  const map = {
+    "max-mutants": "maxMutants",
+    "max-processes": "maxProcesses",
+    "max-iterations": "maxIterations",
+    repetitions: "repetitions",
+    timeout: "timeoutMs",
+  } as const;
+  for (const [flag, key] of Object.entries(map)) {
+    const input = v[flag as keyof typeof map];
+    const range = limitsSchema.shape[key];
+    if (input !== undefined)
+      limits[key] = numeric(flag, input, range.minValue ?? 0, range.maxValue ?? 100000);
+  }
+  if (v.profile && !profileSchema.safeParse(v.profile).success)
+    throw new Error("Invalid profile. Choose quick, standard, deep or local.");
+  if (v.strategy !== undefined && v.strategy !== "generic" && v.strategy !== "history")
+    throw new Error("Invalid strategy. Choose generic or history.");
+  return {
+    limits,
+    base: v.base,
+    head: v.head,
+    worktree: v.worktree,
+    diff: v.diff ?? v.base !== undefined,
+    profile: profileSchema.optional().parse(v.profile),
+    strategy: v.strategy,
+    minScore:
+      v["min-score"] === undefined
+        ? undefined
+        : numeric("min-score", v["min-score"], 0, 100, false),
+    seed: v.seed === undefined ? undefined : numeric("seed", v.seed, 1, 2147483647),
+  };
+}
+
+function doctor(root: string, file: string) {
+  const checks: { name: string; ok: boolean; detail: string }[] = [];
+  function inspect(name: string, fn: () => string) {
+    try {
+      checks.push({ name, ok: true, detail: fn() });
+    } catch (error) {
+      checks.push({ name, ok: false, detail: publicMessage(error) });
+    }
+  }
+  inspect("Node", () => {
+    const [major = 0, minor = 0] = process.versions.node.split(".").map(Number);
+    if (major < 24 || (major === 24 && minor < 12))
+      throw new Error("Install Node.js 24.12 or later.");
+    return process.version;
+  });
+  inspect("Git", () => {
+    if (git(root, ["rev-parse", "--show-prefix"]).toString().trim())
+      throw new Error("Run MissedCase at the repository root.");
+    return `${git(root, ["--version"]).toString().trim()} · ${revision(root, "HEAD").slice(0, 12)}`;
+  });
+  inspect("Configuration", () => {
+    const c = loadConfig(root, file);
+    return `${file} · ${c.cases.length} cases · ${c.properties.length} properties`;
+  });
+  if (checks.at(-1)?.ok) {
+    const c = loadConfig(root, file);
+    if (c.suite?.runner === "vitest" || c.cases.some((c) => "runner" in c && c.runner === "vitest"))
+      inspect("Vitest", () => {
+        const v = readJson(root, "node_modules/vitest/package.json");
+        if (
+          !v ||
+          typeof v !== "object" ||
+          !("version" in v) ||
+          typeof v.version !== "string" ||
+          !/^5\.\d+\.\d+/.test(v.version)
+        )
+          throw new Error("Install Vitest 5 locally before running this suite.");
+        return v.version;
+      });
+  }
+  return { version, ok: checks.every((c) => c.ok), checks };
+}
+
+function print(data: unknown) {
+  assertPublicData(data);
+  process.stdout.write(`${JSON.stringify(data, null, 2)}\n`);
+}
+function output(r: Report, v: Flags) {
+  if (v.json || v.format === "json") print(r);
+  else if (v.format === "markdown") console.log(markdown(r));
+  else if (v.format === "html") console.log(htmlReport(r));
+  else if (v.format === "junit") console.log(junit(r));
+  else if (v.format !== undefined && v.format !== "text")
+    throw new Error("Unknown report format. Use text, json, markdown, html or junit.");
+  else
+    console.log(
+      terminal(
+        r,
+        v.verbose,
+        !!process.stdout.isTTY && !v["no-color"] && !process.env.NO_COLOR && !v.ci,
+      ),
+    );
+}
+async function cli(args: string[]) {
+  const {
+    values: v,
+    positionals: [cmd, ...rest],
+  } = parse(args);
+  const root = process.cwd();
+  if (v.version) {
+    console.log(version);
+    return 0;
+  }
+  if (v.help || !cmd) {
+    console.log(help);
+    return 0;
+  }
+  if (!Object.hasOwn(allowed, cmd))
+    throw new Error("Unknown command. Run missedcase --help to see available commands.");
+  for (const key of Object.keys(v))
+    if (!["json", "no-color", "verbose", ...(allowed[cmd] ?? "").split(" ")].includes(key))
+      throw new Error(`--${key} is not valid for ${cmd}. Run missedcase --help.`);
+  if (
+    (cmd === "replay" && rest.length !== 1) ||
+    (cmd === "report" && rest.length > 1) ||
+    (!["replay", "report", "memory"].includes(cmd) && rest.length)
+  )
+    throw new Error(`Unexpected arguments for ${cmd}. Run missedcase --help for usage.`);
+  const file = v.config ?? configFile;
+  if (!projectFile(file)) throw new Error("Choose a project-relative JSON configuration path.");
+  switch (cmd) {
+    case "init": {
+      const config = init(root, file);
+      if (v.json) print({ file, config });
+      else
+        console.log(
+          `Created ${file} for ${config.suite.runner}. Review the selected test files, then run missedcase doctor.`,
+        );
+      return 0;
+    }
+    case "doctor": {
+      const result = doctor(root, file);
+      if (v.json) print(result);
+      else
+        for (const item of result.checks)
+          console.log(`${item.ok ? "ok" : "!"}  ${item.name}  ${item.detail}`);
+      return result.ok ? 0 : 2;
+    }
+    case "check": {
+      const config = loadConfig(root, file);
+      const report = await check(root, config, checkOptions(v));
+      persist(root, report, config);
+      remember(root, config, report);
+      if (v.ci) writeCI(root, report);
+      output(report, v);
+      return report.exitCode;
+    }
+    case "replay": {
+      const report = await replay(root, loadConfig(root, file), rest[0] ?? "");
+      if (!v.json) console.log("Replay matched the saved observations.");
+      output(report, v);
+      return report.exitCode;
+    }
+    case "report":
+      output(readReport(root, rest[0]), v);
+      return 0;
+    case "review": {
+      const config = loadConfig(root, file);
+      if (!config.review)
+        throw new Error(
+          "Add a review block with source, interface and seen before creating a brief.",
+        );
+      print(v.freeze ? reviewPlan(root, config, true) : brief(root, config));
+      return 0;
+    }
+    case "memory": {
+      if (!rest.length) {
+        print(
+          cards(root).map(({ id, card }) => ({
+            id,
+            module: card.module,
+            criterion: card.criterion,
+            evidence: card.evidence.length,
+          })),
+        );
+        return 0;
+      }
+      if (rest[0] === "forget" && rest.length === 2) {
+        print({ removed: forget(root, rest[1] ?? "") });
+        return 0;
+      }
+      if (rest[0] === "export" && rest.length === 1) {
+        print({ schemaVersion: 1, records: cards(root) });
+        return 0;
+      }
+      throw new Error("Choose missedcase memory, memory export, or memory forget REG-<id>.");
+    }
+    case "history": {
+      const config =
+        existsSync(inside(root, file)) || v.config
+          ? loadConfig(root, file)
+          : configSchema.parse({ version: 1 });
+      if (v.learn || v.case) {
+        if (!v.learn || !v.case || v.head || v.limit)
+          throw new Error(
+            "Use history --learn REF --case ID to validate one isolated boundary correction.",
+          );
+        print(await learn(root, config, v.learn, v.case));
+        return 0;
+      }
+      const data = history(
+        root,
+        config,
+        v.head,
+        v.limit === undefined ? 100 : numeric("limit", v.limit, 1, 500),
+      );
+      if (v.json || v.verbose) print(data);
+      else {
+        console.log(
+          `Project DNA  ${data.confirmed.length} confirmed patterns  ·  ${data.hints.length} unverified clues  ·  ${data.modules.length} modules`,
+        );
+        for (const c of data.confirmed)
+          console.log(
+            `  ${c.fix.slice(0, 10)}  ${c.module}  ${c.case}  ${c.operator.join(" -> ")}`,
+          );
+        for (const h of data.hints.slice(0, 8))
+          console.log(
+            `  ${h.commit.slice(0, 10)}  clue  ${h.modules.slice(0, 3).join(", ") || "no matching module"}`,
+          );
+      }
+      return 0;
+    }
+    case "visual": {
+      const visual = loadConfig(root, file).visual;
+      if (!visual)
+        throw new Error(
+          "Add a visual block with synthetic data and a safe crop to the configuration.",
+        );
+      const path = inside(root, ".missedcase/visual");
+      mkdirSync(path, { recursive: true, mode: 0o700 });
+      const dir = mkdtempSync(join(path, "run-"));
+      const result = await runVisual(root, visual, dir);
+      const outputPath = `visual/${basename(dir)}/visual-report.json`;
+      saveLocal(root, outputPath, result);
+      if (v.json) print({ ...result, artifact: `.missedcase/${outputPath}` });
+      else
+        console.log(
+          `Visual  ${result.status}  ${result.reason}\nEvidence  .missedcase/${outputPath}`,
+        );
+      return result.status === "passed" ? 0 : result.status === "failed" ? 1 : 2;
+    }
+    case "hook":
+      print(await onStop(root, file, await readEvent(process.stdin)));
+      return 0;
+    default:
+      return 2;
+  }
+}
+
+try {
+  process.exitCode = await cli(process.argv.slice(2));
+} catch (error) {
+  const message = publicMessage(error);
+  if (process.argv[2] === "hook") {
+    console.log("{}");
+    process.exitCode = 0;
+  } else {
+    if (process.argv.includes("--json"))
+      console.log(JSON.stringify({ error: message, exitCode: 2 }));
+    else console.error(`MissedCase  ${message}`);
+    process.exitCode = 2;
+  }
+}
