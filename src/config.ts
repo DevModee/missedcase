@@ -23,7 +23,10 @@ export const testGlobs = [
   "**/{test,tests}/**/test-*.{js,mjs,cjs,ts}",
 ];
 export const suiteSchema = z.discriminatedUnion("runner", [
-  z.strictObject({ runner: z.enum(["node", "vitest"]), files: patterns.default(testGlobs) }),
+  z.strictObject({
+    runner: z.enum(["node", "vitest", "jest"]),
+    files: patterns.default(testGlobs),
+  }),
   z.strictObject({ runner: z.literal("probe"), tests: z.array(probeSchema).min(1).max(250) }),
 ]);
 export type Suite = z.infer<typeof suiteSchema>;
@@ -55,6 +58,7 @@ const domain = z.strictObject({
 const configBase = z.strictObject({
   $schema: z.string().max(512).optional(),
   version: z.literal(1),
+  extendedOperators: z.boolean().optional(),
   base: z.string().refine(validRef).optional(),
   profile: profileSchema.default("standard"),
   seed: z.int().min(1).max(2147483647).default(42),
@@ -89,6 +93,7 @@ export const configSchema = configBase.superRefine((config, ctx) => {
     if (
       !c ||
       !("args" in c) ||
+      c.observe !== undefined ||
       new Set(domain.inputs.map(digest)).size !== domain.inputs.length ||
       !domain.inputs.some((a) => digest(a) === digest(c.args)) ||
       (domain.scope === "complete" &&
@@ -107,12 +112,13 @@ export const configSchema = configBase.superRefine((config, ctx) => {
   if (
     config.dependencies === "none" &&
     (config.suite?.runner === "vitest" ||
-      config.cases.some((c) => "runner" in c && c.runner === "vitest"))
+      config.suite?.runner === "jest" ||
+      config.cases.some((c) => "runner" in c && (c.runner === "vitest" || c.runner === "jest")))
   ) {
     ctx.addIssue({
       code: "custom",
       path: ["dependencies"],
-      message: "Use local dependencies for Vitest.",
+      message: "Use local dependencies for Vitest or Jest.",
     });
   }
   if (
@@ -149,15 +155,24 @@ export function loadConfig(root: string, file = configFile): Config {
   return result.data;
 }
 
+export function detectRunner(root: string): "node" | "vitest" | "jest" {
+  if (!existsSync(inside(root, "package.json"))) return "node";
+  const manifest = z
+    .object({
+      dependencies: z.record(z.string(), z.unknown()).optional(),
+      devDependencies: z.record(z.string(), z.unknown()).optional(),
+    })
+    .parse(readJson(root, "package.json"));
+  const packages = { ...manifest.dependencies, ...manifest.devDependencies };
+  return "vitest" in packages ? "vitest" : "jest" in packages ? "jest" : "node";
+}
+
 export function init(root: string, file = configFile) {
   if (!projectFile(file) || !file.endsWith(".json") || file === "package.json")
     throw new Error("Choose a project JSON path such as missedcase.json.");
-  const hasVitest =
-    existsSync(inside(root, "package.json")) &&
-    /"vitest"\s*:/.test(JSON.stringify(readJson(root, "package.json")));
   const config = {
     version: 1,
-    suite: { runner: hasVitest ? "vitest" : "node", files: testGlobs },
+    suite: { runner: detectRunner(root), files: testGlobs },
     cases: [],
   };
   createFile(root, file, `${JSON.stringify(config, null, 2)}\n`);

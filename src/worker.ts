@@ -7,7 +7,7 @@ import { assertPublicData, inside, projectFile } from "./safety.js";
 
 type Target = { module: string; export: string };
 type Task =
-  | { kind: "observe"; calls: Array<Target & { args: Json[] }> }
+  | { kind: "observe"; calls: import("./session.js").Call[] }
   | { kind: "generate"; spec: Property; seed: number; iterations: number }
   | { kind: "example"; spec: Property; args: Json[]; check: number };
 export type Request = Task & { clock: string | null };
@@ -47,7 +47,31 @@ async function perform(task: Request): Promise<Response> {
     const values: Json[] = [];
     for (const call of task.calls) {
       const fn = await target(call);
-      const actual = await fn(...call.args);
+      let actual: unknown;
+      try {
+        actual = await fn(...call.args);
+      } catch (error) {
+        if (
+          !call.observe ||
+          call.observe === "numberKind" ||
+          !(error instanceof Error) ||
+          error.constructor !== { RangeError, TypeError, SyntaxError }[call.observe]
+        )
+          throw error;
+        values.push(call.observe);
+        continue;
+      }
+      if (call.observe === "numberKind") {
+        if (typeof actual !== "number") throw new Error();
+        values.push(
+          Object.is(actual, -0) ? "-0" : Number.isFinite(actual) ? "finite" : String(actual),
+        );
+        continue;
+      }
+      if (call.observe) {
+        values.push("returned");
+        continue;
+      }
       const encoded = JSON.stringify(actual);
       if (!encoded || encoded.length > 65536 || !isDeepStrictEqual(actual, JSON.parse(encoded)))
         return {

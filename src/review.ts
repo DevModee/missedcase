@@ -33,7 +33,7 @@ export function checkConflicts(cases: Contract[]) {
   for (const c of cases) {
     if ("test" in c || c.expected === undefined) continue;
     for (const item of [c, c.control]) {
-      const key = digest([c.module, c.export, item.args]);
+      const key = digest([c.module, c.export, item.args, c.observe]);
       const prev = expected.get(key);
       if (prev && prev !== digest(item.expected))
         throw new Error(

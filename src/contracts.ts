@@ -23,6 +23,7 @@ export const directSchema = z
     id: idSchema,
     ...target,
     args: argsSchema,
+    observe: z.enum(["RangeError", "TypeError", "SyntaxError", "numberKind"]).optional(),
     expected: z.json().optional(),
     criterion: criterion.optional(),
     control: z.strictObject(assertion),
@@ -32,6 +33,27 @@ export const directSchema = z
     boundary: z.enum(["inclusive", "exclusive"]).optional(),
   })
   .superRefine((row, ctx) => {
+    if (row.observe) {
+      const allowed =
+        row.observe === "numberKind"
+          ? ["finite", "NaN", "Infinity", "-Infinity", "-0"]
+          : ["returned", row.observe];
+      if (
+        row.ignoreFields.length ||
+        row.intent === "compare" ||
+        ![row.expected, row.control.expected].every(
+          (value) => typeof value === "string" && allowed.includes(value),
+        )
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message:
+            "Provide explicit observed outcomes for both inputs. Choose " +
+            allowed.join(", ") +
+            ".",
+        });
+      }
+    }
     if (row.intent !== "compare" && (row.expected === undefined || !row.criterion)) {
       ctx.addIssue({
         code: "custom",
@@ -69,7 +91,7 @@ export const namedSchema = z
     id: idSchema,
     criterion,
     module: fileSchema,
-    runner: z.enum(["node", "vitest"]),
+    runner: z.enum(["node", "vitest", "jest"]),
     test: fileSchema,
     assertion: z.string().trim().min(1).max(240),
     control: z.strictObject({ test: fileSchema, assertion: z.string().trim().min(1).max(240) }),
