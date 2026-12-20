@@ -1,0 +1,427 @@
+{
+  "version": "0.2.0-beta.1",
+  "node": "v26.15.1",
+  "platform": "win32",
+  "arch": "x64",
+  "pairSha256": "1a7386e5a48dbe2ab7536b54f6724bf13d9013204eeb56ff5d5166c1913994d4",
+  "training": {
+    "id": "DNA-2D3E1945DE9C11DBD07F",
+    "parent": "4f6cd6c264d047dcc1bf1045765f4d8968fee6d2",
+    "fix": "650d553366ad943ea7b12ea715cd46575a002d4a",
+    "criterion": "square",
+    "module": "maths/is_square_free.ts",
+    "mutation": {
+      "id": "M-a0c800c4cd84a860",
+      "file": "maths/is_square_free.ts",
+      "fileSha256": "577810365b54e26b8fa2d7cff4c8594557b9966e6e59ec9e7ac881bd9cbc1854",
+      "operator": "boundary",
+      "from": "<=",
+      "to": "<",
+      "start": 647,
+      "end": 649,
+      "line": 17,
+      "column": 31,
+      "endColumn": 33,
+      "context": "ForStatement",
+      "operandType": "number",
+      "callable": "isSquareFree"
+    },
+    "verification": "verified-fix",
+    "inverseRepeats": 3,
+    "before": [
+      true,
+      true,
+      true
+    ],
+    "after": [
+      false,
+      false,
+      false
+    ],
+    "inverse": [
+      true,
+      true,
+      true
+    ]
+  },
+  "arms": [
+    {
+      "cap": 1,
+      "strategy": "generic",
+      "id": "MC-69B5C78663796BDE3576",
+      "exitCode": 2,
+      "verdict": "passed-both",
+      "baseline": "passed",
+      "candidates": 12,
+      "unexecuted": 11,
+      "summary": {
+        "detected": 0,
+        "survived": 0,
+        "review": 0,
+        "excluded": 0,
+        "invalid": 1,
+        "flaky": 0,
+        "timeouts": 0,
+        "additional": 0,
+        "denominator": 0,
+        "score": null,
+        "augmentedScore": null
+      },
+      "variants": [
+        {
+          "id": "M-be0638456afaa243",
+          "line": 17,
+          "from": "!==",
+          "to": "===",
+          "status": "inconclusive",
+          "detectedBy": null,
+          "origin": null
+        }
+      ],
+      "replayMatched": true,
+      "durationMs": 4193,
+      "controllerPeakKiB": 127168,
+      "workerPeakKiB": 62380,
+      "processes": 16,
+      "pending": [
+        "11 remaining mutation(s)"
+      ]
+    },
+    {
+      "cap": 1,
+      "strategy": "history",
+      "id": "MC-D11FFA989F38770A7B4C",
+      "exitCode": 2,
+      "verdict": "passed-both",
+      "baseline": "passed",
+      "candidates": 12,
+      "unexecuted": 11,
+      "summary": {
+        "detected": 1,
+        "survived": 0,
+        "review": 0,
+        "excluded": 0,
+        "invalid": 0,
+        "flaky": 0,
+        "timeouts": 0,
+        "additional": 0,
+        "denominator": 1,
+        "score": 100,
+        "augmentedScore": 100
+      },
+      "variants": [
+        {
+          "id": "M-fceea97297a34519",
+          "line": 31,
+          "from": "<=",
+          "to": "<",
+          "status": "detected",
+          "detectedBy": null,
+          "origin": "DNA-2D3E1945DE9C11DBD07F"
+        }
+      ],
+      "replayMatched": true,
+      "durationMs": 4780,
+      "controllerPeakKiB": 132308,
+      "workerPeakKiB": 62772,
+      "processes": 18,
+      "pending": [
+        "11 remaining mutation(s)"
+      ]
+    },
+    {
+      "cap": 3,
+      "strategy": "history",
+      "id": "MC-DBDA74C73586216E0E0C",
+      "exitCode": 2,
+      "verdict": "passed-both",
+      "baseline": "passed",
+      "candidates": 12,
+      "unexecuted": 9,
+      "summary": {
+        "detected": 2,
+        "survived": 0,
+        "review": 0,
+        "excluded": 0,
+        "invalid": 1,
+        "flaky": 0,
+        "timeouts": 0,
+        "additional": 0,
+        "denominator": 2,
+        "score": 100,
+        "augmentedScore": 100
+      },
+      "variants": [
+        {
+          "id": "M-fceea97297a34519",
+          "line": 31,
+          "from": "<=",
+          "to": "<",
+          "status": "detected",
+          "detectedBy": null,
+          "origin": "DNA-2D3E1945DE9C11DBD07F"
+        },
+        {
+          "id": "M-40e7ca7daad0b528",
+          "line": 36,
+          "from": "<=",
+          "to": "<",
+          "status": "detected",
+          "detectedBy": null,
+          "origin": "DNA-2D3E1945DE9C11DBD07F"
+        },
+        {
+          "id": "M-be0638456afaa243",
+          "line": 17,
+          "from": "!==",
+          "to": "===",
+          "status": "inconclusive",
+          "detectedBy": null,
+          "origin": null
+        }
+      ],
+      "replayMatched": true,
+      "durationMs": 5978,
+      "controllerPeakKiB": 132308,
+      "workerPeakKiB": 62924,
+      "processes": 22,
+      "pending": [
+        "9 remaining mutation(s)"
+      ]
+    },
+    {
+      "cap": 3,
+      "strategy": "generic",
+      "id": "MC-BE523EBA26C4A79C5F46",
+      "exitCode": 2,
+      "verdict": "passed-both",
+      "baseline": "passed",
+      "candidates": 12,
+      "unexecuted": 9,
+      "summary": {
+        "detected": 1,
+        "survived": 0,
+        "review": 0,
+        "excluded": 0,
+        "invalid": 2,
+        "flaky": 0,
+        "timeouts": 0,
+        "additional": 0,
+        "denominator": 1,
+        "score": 100,
+        "augmentedScore": 100
+      },
+      "variants": [
+        {
+          "id": "M-be0638456afaa243",
+          "line": 17,
+          "from": "!==",
+          "to": "===",
+          "status": "inconclusive",
+          "detectedBy": null,
+          "origin": null
+        },
+        {
+          "id": "M-57ed4a0046075f25",
+          "line": 28,
+          "from": "+",
+          "to": "-",
+          "status": "inconclusive",
+          "detectedBy": null,
+          "origin": null
+        },
+        {
+          "id": "M-fceea97297a34519",
+          "line": 31,
+          "from": "<=",
+          "to": "<",
+          "status": "detected",
+          "detectedBy": null,
+          "origin": null
+        }
+      ],
+      "replayMatched": true,
+      "durationMs": 4824,
+      "controllerPeakKiB": 133588,
+      "workerPeakKiB": 62860,
+      "processes": 20,
+      "pending": [
+        "9 remaining mutation(s)"
+      ]
+    },
+    {
+      "cap": 6,
+      "strategy": "generic",
+      "id": "MC-FA60598B412CA0B8AE00",
+      "exitCode": 2,
+      "verdict": "passed-both",
+      "baseline": "passed",
+      "candidates": 12,
+      "unexecuted": 6,
+      "summary": {
+        "detected": 3,
+        "survived": 0,
+        "review": 0,
+        "excluded": 0,
+        "invalid": 3,
+        "flaky": 0,
+        "timeouts": 0,
+        "additional": 0,
+        "denominator": 3,
+        "score": 100,
+        "augmentedScore": 100
+      },
+      "variants": [
+        {
+          "id": "M-be0638456afaa243",
+          "line": 17,
+          "from": "!==",
+          "to": "===",
+          "status": "inconclusive",
+          "detectedBy": null,
+          "origin": null
+        },
+        {
+          "id": "M-57ed4a0046075f25",
+          "line": 28,
+          "from": "+",
+          "to": "-",
+          "status": "inconclusive",
+          "detectedBy": null,
+          "origin": null
+        },
+        {
+          "id": "M-fceea97297a34519",
+          "line": 31,
+          "from": "<=",
+          "to": "<",
+          "status": "detected",
+          "detectedBy": null,
+          "origin": null
+        },
+        {
+          "id": "M-101d53e25b1899be",
+          "line": 32,
+          "from": "-",
+          "to": "+",
+          "status": "detected",
+          "detectedBy": null,
+          "origin": null
+        },
+        {
+          "id": "M-eca25b205d416593",
+          "line": 33,
+          "from": "-",
+          "to": "+",
+          "status": "inconclusive",
+          "detectedBy": null,
+          "origin": null
+        },
+        {
+          "id": "M-40e7ca7daad0b528",
+          "line": 36,
+          "from": "<=",
+          "to": "<",
+          "status": "detected",
+          "detectedBy": null,
+          "origin": null
+        }
+      ],
+      "replayMatched": true,
+      "durationMs": 6330,
+      "controllerPeakKiB": 133588,
+      "workerPeakKiB": 62868,
+      "processes": 27,
+      "pending": [
+        "6 remaining mutation(s)"
+      ]
+    },
+    {
+      "cap": 6,
+      "strategy": "history",
+      "id": "MC-508D641BF36500E09737",
+      "exitCode": 2,
+      "verdict": "passed-both",
+      "baseline": "passed",
+      "candidates": 12,
+      "unexecuted": 6,
+      "summary": {
+        "detected": 3,
+        "survived": 0,
+        "review": 0,
+        "excluded": 0,
+        "invalid": 3,
+        "flaky": 0,
+        "timeouts": 0,
+        "additional": 0,
+        "denominator": 3,
+        "score": 100,
+        "augmentedScore": 100
+      },
+      "variants": [
+        {
+          "id": "M-fceea97297a34519",
+          "line": 31,
+          "from": "<=",
+          "to": "<",
+          "status": "detected",
+          "detectedBy": null,
+          "origin": "DNA-2D3E1945DE9C11DBD07F"
+        },
+        {
+          "id": "M-40e7ca7daad0b528",
+          "line": 36,
+          "from": "<=",
+          "to": "<",
+          "status": "detected",
+          "detectedBy": null,
+          "origin": "DNA-2D3E1945DE9C11DBD07F"
+        },
+        {
+          "id": "M-be0638456afaa243",
+          "line": 17,
+          "from": "!==",
+          "to": "===",
+          "status": "inconclusive",
+          "detectedBy": null,
+          "origin": null
+        },
+        {
+          "id": "M-57ed4a0046075f25",
+          "line": 28,
+          "from": "+",
+          "to": "-",
+          "status": "inconclusive",
+          "detectedBy": null,
+          "origin": null
+        },
+        {
+          "id": "M-101d53e25b1899be",
+          "line": 32,
+          "from": "-",
+          "to": "+",
+          "status": "detected",
+          "detectedBy": null,
+          "origin": null
+        },
+        {
+          "id": "M-eca25b205d416593",
+          "line": 33,
+          "from": "-",
+          "to": "+",
+          "status": "inconclusive",
+          "detectedBy": null,
+          "origin": null
+        }
+      ],
+      "replayMatched": true,
+      "durationMs": 7225,
+      "controllerPeakKiB": 133588,
+      "workerPeakKiB": 63076,
+      "processes": 27,
+      "pending": [
+        "6 remaining mutation(s)"
+      ]
+    }
+  ]
+}

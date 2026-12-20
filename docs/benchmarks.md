@@ -114,3 +114,7 @@ node benchmarks/summarize.mjs --repeat-totals
 ```
 
 The second command validates local reports against Git objects. The third reads the published follow-up without rerunning upstream code.
+
+## A separate chronological pilot
+
+The [frozen inputs, procedure and results](../benchmarks/dna/protocol.md) cover one additional repository with a confirmed boundary repair. Historical ordering put two detectable edits earlier in the queue. At six mutations the two strategies selected the same set. The target is a refactor and the edits are synthetic. We keep these results separate from the ten historical repairs above.
