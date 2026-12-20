@@ -1,4 +1,4 @@
-> Historical proposal in Spanish under the original name. See [the current capabilities](../README.md#what-the-evidence-means) and [alpha limits](limitations.md).
+> Historical proposal in Spanish under the original name. See [the current capabilities](../README.md#what-the-evidence-means) and [current limits](limitations.md).
 
 # Las 20 mejoras de Blindcheck
 
