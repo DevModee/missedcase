@@ -1,0 +1,3395 @@
+{
+  "schemaVersion": 1,
+  "selectionSha256": "97633063ffe1b03fd72ffa92da01502c7b7cf02f3c71e0374064050cde344f12",
+  "environment": {
+    "node": "v26.15.1",
+    "git": "git version 2.55.0.windows.3",
+    "tool": "0.1.0-alpha.1",
+    "platform": "win32",
+    "arch": "x64",
+    "timezone": "UTC"
+  },
+  "concurrency": 4,
+  "limits": {
+    "timeoutMs": 120000,
+    "processTimeoutMs": 3000,
+    "maxProcesses": 160,
+    "maxMutants": 12,
+    "maxIterations": 0,
+    "repetitions": 3,
+    "maxModelCalls": 0,
+    "maxTokens": 0
+  },
+  "seed": 42,
+  "wallMs": 367460,
+  "inputs": {
+    "benchmarks/driver.mjs": "bb1fad9ca0ebf384a36e88728316d653aaa0b461c9602d394f3cda1849ff0281",
+    "benchmarks/row.mjs": "f2b2a30a3918e6b91bc78216ca8557f087de0ed9604cc6c3b1b9e79e91b06488",
+    "benchmarks/run.mjs": "0ae1ab717e0a53817edc30d8fea0671707f25f304acce053b5617b75c52dbb7f",
+    "dist/adapters/node-reporter.js": "09ec8baec9f0f8bb113aafb414c680e1faa93a709cb2e502283b93330d0e454c",
+    "dist/adapters/suite.js": "b6470ac8283ba18f52888da4a57ae1d45ff7806b7371bbbd77ef23af4cf072a1",
+    "dist/adapters/vitest-reporter.js": "cc0746200d7bd593159a98e76c453131e623e375a794f2e86d87898afffb0fea",
+    "dist/baseline.js": "bae761186db8d46112579bc27b96c4d83b8c3854470efd3761685dec8f30f1df",
+    "dist/budget.js": "1350dbe7372950c26e371aa6170b839253180703f544e2322c3e61c7e5ed5a1c",
+    "dist/cli.js": "df5f6f4056fb2e59b27edf43c0fd3642560b0761e53a6a088eeeb44d663a18a7",
+    "dist/config.js": "0fc5e460ef6e29f0bce282ae10fc97fdbf890e0dcc7d129f550a78c4748c2775",
+    "dist/contracts.js": "67445a318738bec08fcf1270cf4112ccba319721e29f5b971c66dc8a627b3dc7",
+    "dist/engine.js": "b6536a83ac07c5e360574846e7f176798e1f421c1e662cc6cd2c2a7b7c19ee69",
+    "dist/exploration.js": "bf83d52a41a69627bb79057048789509ff195cbd892e107d277727dfa887c652",
+    "dist/git.js": "cafb92c6fea4863b5afa3fdb457778e8893655f0bc5156e7327ebec207ee0e8d",
+    "dist/history.js": "89b1ba8eec9d5a8a649f36e5cdb6a3739f2844ce23dbf4641a0a3178fd9d5b3c",
+    "dist/hook.js": "4a2f4dcd1e6a75dfdc757f66e483e3e555618b06dc293968fcbc5ec7a4189045",
+    "dist/isolation.js": "5f6d716cdd879966a4d4a31618df225e03958064b5ab88146a22254ca24705d5",
+    "dist/memory.js": "1653aa14743cb94d286c3691f87e5b6deb90e38443dfe9e173a35a6661843cb9",
+    "dist/mutation/coverage.js": "288fed5dd4b92eda8228a2f59dfcbe4cd5cf4f55b91fd8d04ffe7f71194b4b83",
+    "dist/mutation/diff.js": "6db23218b6d4a6b8f1cf4befa162c1b33738a59c1089afeaab804c47499f8c3b",
+    "dist/mutation/equivalence.js": "9b895ea8a20ff8010e641b76c3a59520f7004e76128c41acf86f2bb004c2226a",
+    "dist/mutation/operators.js": "1513515f18d30c6342386a023c90347fe1b1b213a8395b404ebd0020f398c83f",
+    "dist/mutation/run.js": "e28eb9b01c6b48c8a53783beae96a25f4232159fb5f9b96750a23903da14534e",
+    "dist/properties.js": "6fe09a7e0f2eab3576d2eb10fc3b9378946b72b73f90d733d1beff5d6673aea3",
+    "dist/replay.js": "6961e682286ed016b7891f5e9dfcd32f6dc9e7bf7445c9eeaf7558ffb4139798",
+    "dist/report.js": "841dd1f5fbcb5688c5df75cacc1bf1db4b897b23fee51d449f51f3c698996520",
+    "dist/reporters.js": "5e280ff1acdf9ff678e81bd180540168c9311c65c67da653ec97c64861f69b32",
+    "dist/review.js": "49899ee5819408b079056d132341b36de72d6c3b553dd425176a352a397f4124",
+    "dist/safety.js": "2fd44b29b7f975bbd4d7b8936242d0b5a03e99a44f393a41b0c33181802c16c8",
+    "dist/session.js": "79bf333fdead93a8bb144099af8b6cae2e1657cc42852ff8c361c685c6cbaba8",
+    "dist/verify.js": "7851e8194997d7bc9fddd2f76b9bdb9a88c721772ea2a9be524b81f662edd2a1",
+    "dist/visual.js": "a175b38a24f0fe1c5028571cf96e06bddc7ab32bfa049da83b359446e657e040",
+    "dist/worker.js": "e178d5b611ef852828923e060825a5eb9173560e96ffb3999d4910db67cc9c03",
+    "package-lock.json": "4cd9dac5d236fa55c61293471ecae92538a8d4062b73d16569addf3b73d80508",
+    "package.json": "e9c9ede43fb7c42bc542ad6cae028b838169c0a4c14b493a995d8b2881345cbf"
+  },
+  "rows": [
+    {
+      "id": "versions-wildcard",
+      "source": [
+        "a6a3ca37b5cacb7a4c3ee0833af8dae6e29df4c5f7aa67bb9e98af4b17b87723",
+        "61b8e3c732c581cf2a25de2b2cdb1c3e9d32473f24b356349ce1ff3dbfb326ba"
+      ],
+      "tests": [
+        "9b25f620995695b7c5e106caee946ec1a9424098c505cc03f294c3ba22b4b899",
+        "a59d5a7a8c0129601334b50bdfaef9462f6a615d8ce39be4b8928ba82513eb9d"
+      ],
+      "dna": {
+        "earlier": [],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-CC31DD439C3136D3FA6A",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 3949,
+          "processes": 3,
+          "controllerPeakKiB": 113208,
+          "workerPeakKiB": 53984,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-DADB7D91C51FEE33A268",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 27979,
+          "processes": 60,
+          "controllerPeakKiB": 122304,
+          "workerPeakKiB": 57896,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464",
+          "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464",
+          "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+        ],
+        "after": [
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "3775fb2e51494d8f242468938e430935f516a07bbfde0d37b88b35e8e439711b",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "a9e0d530f4d98915481770a02526b134ed9e76ce168340ad7f03e7f675681c48",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+          },
+          {
+            "patchedSha256": "4d93d8480e7b556d2ad7d852fedd4af146ad8b7f3225f3bb1a821f9dab125bd0",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "e6aece297d1895c14fd9928a34625d8d5e02d33bad4a4f70815c3ba2cbcd041e",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+          },
+          {
+            "patchedSha256": "60e9ffa4f825f99c347f0d02478e55f2a572067cb88d38eb3874a91d4cdd2b19",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "ee7ceae9fcf3cb0b60221a9f63ca344aaa75cd27af33e22e60a159c4bf36de54",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-DADB7D91C51FEE33A268",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 27540,
+            "processes": 60,
+            "controllerPeakKiB": 128144,
+            "workerPeakKiB": 58044,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-AFC514AB003E22F10226",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 18473,
+          "processes": 60,
+          "controllerPeakKiB": 129800,
+          "workerPeakKiB": 58012,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464",
+          "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464",
+          "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+        ],
+        "after": [
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "3775fb2e51494d8f242468938e430935f516a07bbfde0d37b88b35e8e439711b",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "a9e0d530f4d98915481770a02526b134ed9e76ce168340ad7f03e7f675681c48",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+          },
+          {
+            "patchedSha256": "4d93d8480e7b556d2ad7d852fedd4af146ad8b7f3225f3bb1a821f9dab125bd0",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "e6aece297d1895c14fd9928a34625d8d5e02d33bad4a4f70815c3ba2cbcd041e",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+          },
+          {
+            "patchedSha256": "60e9ffa4f825f99c347f0d02478e55f2a572067cb88d38eb3874a91d4cdd2b19",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "ee7ceae9fcf3cb0b60221a9f63ca344aaa75cd27af33e22e60a159c4bf36de54",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-AFC514AB003E22F10226",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 13917,
+            "processes": 60,
+            "controllerPeakKiB": 127228,
+            "workerPeakKiB": 58104,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      }
+    },
+    {
+      "id": "versions-validator",
+      "source": [
+        "ffe72a48f02f262c83749b25d9c36bbc702b82b3e3b8e553fdc4bfe74bf30904",
+        "41b684aa8b72640dfa77c86663dfceb7b9f6a5a1ccf86435410c5a31646e2065"
+      ],
+      "tests": [
+        "02549ee7df96d08b1d82df02bf52aebd08201238c39d6e6285e362732ddd86e4",
+        "29126efce2bd44bb2ceca9540af8284ca9e75d72e473d924e8e0a70fa7664e3e"
+      ],
+      "dna": {
+        "earlier": [
+          "versions-wildcard"
+        ],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-44419F87FD70130467FF",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 3903,
+          "processes": 3,
+          "controllerPeakKiB": 113204,
+          "workerPeakKiB": 53888,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-A1EC9C1BEBA28251706E",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 12917,
+          "processes": 24,
+          "controllerPeakKiB": 124588,
+          "workerPeakKiB": 57260,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+        ],
+        "after": [
+          "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "4bcf9a2538b0363187531a8b40b552d4011d941eea93ac75cf1fead026a9551d",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "7a563a74b8bc54b37330c4356b8f0be1cd381d536fbeca73798020191ce5c130",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "56dd3d6c65fa10bec7bee8e5ba40c1d050562a7269468cc228872a63c8f53cdf",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-A1EC9C1BEBA28251706E",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 8602,
+            "processes": 24,
+            "controllerPeakKiB": 121024,
+            "workerPeakKiB": 57324,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-3446C508A65E817C86DC",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 27962,
+          "processes": 24,
+          "controllerPeakKiB": 123072,
+          "workerPeakKiB": 56380,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+        ],
+        "after": [
+          "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "4bcf9a2538b0363187531a8b40b552d4011d941eea93ac75cf1fead026a9551d",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "7a563a74b8bc54b37330c4356b8f0be1cd381d536fbeca73798020191ce5c130",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "56dd3d6c65fa10bec7bee8e5ba40c1d050562a7269468cc228872a63c8f53cdf",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-3446C508A65E817C86DC",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 13477,
+            "processes": 24,
+            "controllerPeakKiB": 117696,
+            "workerPeakKiB": 57044,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      }
+    },
+    {
+      "id": "array-index",
+      "source": [
+        "09ce6021ac5a32f688987a3fd30d8c5c175a5f1c1457b3b8b066703e77831859",
+        "9befb23a365d3e05d3ff6019a3a97ced470e4e487c04047e8ba4536f12dfb340"
+      ],
+      "tests": [
+        "3c6bac19ef88d58d304417b958c6b85f9e48ca7f8bd905242df4334aade72659",
+        "dfb9c8e3a779210262dd82dd2602338cbd8a477d676b896efd22b3c52adf3c77"
+      ],
+      "dna": {
+        "earlier": [],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-83F5FFC471933AD4479C",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 4776,
+          "processes": 3,
+          "controllerPeakKiB": 117244,
+          "workerPeakKiB": 55068,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-8C2F83F14A0B536D997E",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 34876,
+          "processes": 41,
+          "controllerPeakKiB": 128176,
+          "workerPeakKiB": 58236,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+          "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+          "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+        ],
+        "after": [
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "1cd9e134dcb202458335347d7cb1b0da7cc768959cd0b4074e296d90bbd3b121",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "104b442421d879a93b575e8eb6159bd5a12fcd5c22f097125f7277a35d365f68",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "12d46a89e8653ce4f06779c3ef6d6c459b5df054d2d6939307032d3db142ffde",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+          },
+          {
+            "patchedSha256": "701ce9335d121b75080559553a6a5b8bf5299c1188d3973f9ec04f31bb7e5073",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "309b71ba61c0a6a52f56ad9a35ca50b815be5b87f3ea95997c0118d16c753255",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "0a3e5e3c549c293dd07e826c77ed6bda38932d47f49051d3606f52fbb39c55b7",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-8C2F83F14A0B536D997E",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 28461,
+            "processes": 41,
+            "controllerPeakKiB": 125008,
+            "workerPeakKiB": 58396,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-5E06B1969ABD1679A5D6",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 19296,
+          "processes": 41,
+          "controllerPeakKiB": 124040,
+          "workerPeakKiB": 58556,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+          "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+          "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+        ],
+        "after": [
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "1cd9e134dcb202458335347d7cb1b0da7cc768959cd0b4074e296d90bbd3b121",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "104b442421d879a93b575e8eb6159bd5a12fcd5c22f097125f7277a35d365f68",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "12d46a89e8653ce4f06779c3ef6d6c459b5df054d2d6939307032d3db142ffde",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+          },
+          {
+            "patchedSha256": "701ce9335d121b75080559553a6a5b8bf5299c1188d3973f9ec04f31bb7e5073",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "309b71ba61c0a6a52f56ad9a35ca50b815be5b87f3ea95997c0118d16c753255",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "0a3e5e3c549c293dd07e826c77ed6bda38932d47f49051d3606f52fbb39c55b7",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-5E06B1969ABD1679A5D6",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 13827,
+            "processes": 41,
+            "controllerPeakKiB": 125988,
+            "workerPeakKiB": 58396,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      }
+    },
+    {
+      "id": "array-step",
+      "source": [
+        "4e541dbb6222cac88cb7a9290164cf13b254855a589f824b3447e633d3be24b6",
+        "a196d41fa2c9abbe017f41534218c5438f56f1fcd5766c665262fbbcc9c25b99"
+      ],
+      "tests": [
+        "faff947a6a076dd4b31edfc384221f59d3aeb623fe4a9229f6707c9f28831704",
+        "1c2b1572e4282081a4bb593cc3286a8f8e01c5fe9e310f1d89047d4012288b2c"
+      ],
+      "dna": {
+        "earlier": [
+          "array-index"
+        ],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-5373BE8F08964CF74FC5",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 4922,
+          "processes": 3,
+          "controllerPeakKiB": 117428,
+          "workerPeakKiB": 56448,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-F3BE4E71BC31BFB69F39",
+        "exitCode": 2,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 18786,
+          "processes": 61,
+          "controllerPeakKiB": 129148,
+          "workerPeakKiB": 57752,
+          "partial": true,
+          "pending": [
+            "8 remaining mutation(s)"
+          ],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "b45c67caa0f7f371981b4ea5f7cb5b85fda1093c3c7291155d99eff2ae06ab6b",
+          "b45c67caa0f7f371981b4ea5f7cb5b85fda1093c3c7291155d99eff2ae06ab6b",
+          "b45c67caa0f7f371981b4ea5f7cb5b85fda1093c3c7291155d99eff2ae06ab6b"
+        ],
+        "after": [
+          "53b640cf7efbfd420998cbbde9760a3bd614137f14c6cd06ddf1e28b980d1fad",
+          "53b640cf7efbfd420998cbbde9760a3bd614137f14c6cd06ddf1e28b980d1fad",
+          "53b640cf7efbfd420998cbbde9760a3bd614137f14c6cd06ddf1e28b980d1fad"
+        ],
+        "unexecuted": 8,
+        "variants": [
+          {
+            "patchedSha256": "be90d43c69cbc96847fa074888e1856851bb3bcd62bf73ecfd238e3ac06e6855",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "a791098a01392ef1c056a36711787ecb66b5ab52a958a0e1482c437c17c57ebe",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "8c2e2cc0435b3c0753d8e169dfe0324694391472bee1bb81a57d00cf25c8ff31",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "364e8d947a72a19329bfa70c400303dd889585fb475d53d2c82afe8e05711fd7",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "3654802c15a605235c631ace16fb874f7485828f43edd95734cda9e8d2ca6f58",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "7ce0f14aae465b792543bcab1ade6b1c7fac981b89f76b05b9e2d8bc74341a4c",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "12e6e5b91287b1817d4fa54c74cd2664ebb8ec84cea3e7543e97ad69d7d35fb6",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "3bf162a5eaba2b1686a4140a555075dd9a5e1b22e4aa58c0b4f799ce0b364d64",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "da24b0b9e5747162c38e5827a4c1ecdebed13ec7d6adad7a4478f68b1c7438ab",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "1ceab6a2531e3e973d3fa8dd0dc694fc4cadade226bf0f7b29c9f840cdbe0892",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "c1be1a72ae291dd1869f03669a3e672bdb80f6d6fd0bd7054b111032bf6149ba",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "0cb0f471976df87d48c0ce803840ea18302c00898ec876124917b228656e6a9c",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-F3BE4E71BC31BFB69F39",
+          "exitCode": 2,
+          "cost": {
+            "wallMs": 20933,
+            "processes": 61,
+            "controllerPeakKiB": 124584,
+            "workerPeakKiB": 57812,
+            "partial": true,
+            "pending": [
+              "8 remaining mutation(s)"
+            ],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-50DB7F20172B811488DD",
+        "exitCode": 2,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 47993,
+          "processes": 61,
+          "controllerPeakKiB": 128316,
+          "workerPeakKiB": 57772,
+          "partial": true,
+          "pending": [
+            "8 remaining mutation(s)"
+          ],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "b45c67caa0f7f371981b4ea5f7cb5b85fda1093c3c7291155d99eff2ae06ab6b",
+          "b45c67caa0f7f371981b4ea5f7cb5b85fda1093c3c7291155d99eff2ae06ab6b",
+          "b45c67caa0f7f371981b4ea5f7cb5b85fda1093c3c7291155d99eff2ae06ab6b"
+        ],
+        "after": [
+          "53b640cf7efbfd420998cbbde9760a3bd614137f14c6cd06ddf1e28b980d1fad",
+          "53b640cf7efbfd420998cbbde9760a3bd614137f14c6cd06ddf1e28b980d1fad",
+          "53b640cf7efbfd420998cbbde9760a3bd614137f14c6cd06ddf1e28b980d1fad"
+        ],
+        "unexecuted": 8,
+        "variants": [
+          {
+            "patchedSha256": "be90d43c69cbc96847fa074888e1856851bb3bcd62bf73ecfd238e3ac06e6855",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "a791098a01392ef1c056a36711787ecb66b5ab52a958a0e1482c437c17c57ebe",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "8c2e2cc0435b3c0753d8e169dfe0324694391472bee1bb81a57d00cf25c8ff31",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "364e8d947a72a19329bfa70c400303dd889585fb475d53d2c82afe8e05711fd7",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "3654802c15a605235c631ace16fb874f7485828f43edd95734cda9e8d2ca6f58",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "7ce0f14aae465b792543bcab1ade6b1c7fac981b89f76b05b9e2d8bc74341a4c",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "12e6e5b91287b1817d4fa54c74cd2664ebb8ec84cea3e7543e97ad69d7d35fb6",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "3bf162a5eaba2b1686a4140a555075dd9a5e1b22e4aa58c0b4f799ce0b364d64",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "da24b0b9e5747162c38e5827a4c1ecdebed13ec7d6adad7a4478f68b1c7438ab",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "1ceab6a2531e3e973d3fa8dd0dc694fc4cadade226bf0f7b29c9f840cdbe0892",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "c1be1a72ae291dd1869f03669a3e672bdb80f6d6fd0bd7054b111032bf6149ba",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "0cb0f471976df87d48c0ce803840ea18302c00898ec876124917b228656e6a9c",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-50DB7F20172B811488DD",
+          "exitCode": 2,
+          "cost": {
+            "wallMs": 31994,
+            "processes": 61,
+            "controllerPeakKiB": 127164,
+            "workerPeakKiB": 57760,
+            "partial": true,
+            "pending": [
+              "8 remaining mutation(s)"
+            ],
+            "timedOut": []
+          }
+        }
+      }
+    },
+    {
+      "id": "url-directory",
+      "source": [
+        "e68fe52ae6775b7e211a88025be3f926fc57304fbb57cd8a30694440a3de0767",
+        "cfda3d979c4bd0f230df0e1d7ca9e0be7a4eb27f5864c28b382f797879c3b43e"
+      ],
+      "tests": [
+        "4fa435f209b6ff6287f9574f12897faab136d001ee86bbd3810f789bef570ca3",
+        "523a37e0e79650818a22da62b6e4d6b964aa11677097c836e3b72364d1087de7"
+      ],
+      "dna": {
+        "earlier": [],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-7DE872F93F356A235684",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 3235,
+          "processes": 3,
+          "controllerPeakKiB": 120876,
+          "workerPeakKiB": 57064,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-D24090EC8BB8338C56F2",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 8524,
+          "processes": 29,
+          "controllerPeakKiB": 125628,
+          "workerPeakKiB": 57256,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "a996051c86e9f4b4ef51eb471600a430087145dcbb11e47dfd0a924cc9afe446",
+          "a996051c86e9f4b4ef51eb471600a430087145dcbb11e47dfd0a924cc9afe446",
+          "a996051c86e9f4b4ef51eb471600a430087145dcbb11e47dfd0a924cc9afe446"
+        ],
+        "after": [
+          "88d5e199efd28e78c99caa7ad23adfb5ea1258b485ae39d6d421a5e7bb0083d6",
+          "88d5e199efd28e78c99caa7ad23adfb5ea1258b485ae39d6d421a5e7bb0083d6",
+          "88d5e199efd28e78c99caa7ad23adfb5ea1258b485ae39d6d421a5e7bb0083d6"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "f023e2720125a456a5e7ab2e7682b421e6777515cacc7009371b23869689a36e",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "6b89687add2e0ea19df28aee69a3f3496d56174f15b714f78851b4474633d0a6",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "c413361ab1042d89a1218355183f51f394794f2bf7e797c1b922eebf88c8ac4c",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "a01aa066b736b64caaa619ad787f0f925ee038fc6009bcfecaaba36df2151598",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-D24090EC8BB8338C56F2",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 6993,
+            "processes": 29,
+            "controllerPeakKiB": 128512,
+            "workerPeakKiB": 57176,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-47D91CA5116383FAF549",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 6788,
+          "processes": 29,
+          "controllerPeakKiB": 127600,
+          "workerPeakKiB": 57332,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "a996051c86e9f4b4ef51eb471600a430087145dcbb11e47dfd0a924cc9afe446",
+          "a996051c86e9f4b4ef51eb471600a430087145dcbb11e47dfd0a924cc9afe446",
+          "a996051c86e9f4b4ef51eb471600a430087145dcbb11e47dfd0a924cc9afe446"
+        ],
+        "after": [
+          "88d5e199efd28e78c99caa7ad23adfb5ea1258b485ae39d6d421a5e7bb0083d6",
+          "88d5e199efd28e78c99caa7ad23adfb5ea1258b485ae39d6d421a5e7bb0083d6",
+          "88d5e199efd28e78c99caa7ad23adfb5ea1258b485ae39d6d421a5e7bb0083d6"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "f023e2720125a456a5e7ab2e7682b421e6777515cacc7009371b23869689a36e",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "6b89687add2e0ea19df28aee69a3f3496d56174f15b714f78851b4474633d0a6",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "c413361ab1042d89a1218355183f51f394794f2bf7e797c1b922eebf88c8ac4c",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "a01aa066b736b64caaa619ad787f0f925ee038fc6009bcfecaaba36df2151598",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-47D91CA5116383FAF549",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 6381,
+            "processes": 29,
+            "controllerPeakKiB": 128288,
+            "workerPeakKiB": 57168,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      }
+    },
+    {
+      "id": "url-port",
+      "source": [
+        "31b56537ccccdbc289a10c82e60ef7abd9d09a04a21c6c93de9ff0d10659ca18",
+        "02beb408599c10a233b90117c60253f76be7d7316dbf27a3f50858032ab5fd51"
+      ],
+      "tests": [
+        "dc4c3ea8236bc27e6c7f3aa33ff9bd0dd8461009869153819dd763f8fe11d801",
+        "83823f21440f35b4d482a9a4de5f58a4598fa8559f90e195818e6b9a32c613f4"
+      ],
+      "dna": {
+        "earlier": [
+          "url-directory"
+        ],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-D04B0D2D193792AA4E66",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 1955,
+          "processes": 3,
+          "controllerPeakKiB": 116160,
+          "workerPeakKiB": 57700,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-68C39A5B096994379420",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 8954,
+          "processes": 31,
+          "controllerPeakKiB": 125124,
+          "workerPeakKiB": 58132,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85",
+          "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85",
+          "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85"
+        ],
+        "after": [
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "b64b882bbfaa577fbf0da5186c29ecf673bf4a38d359f2d54264e74db7c093c0",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85"
+          },
+          {
+            "patchedSha256": "14dd145dd89ab9c051460a4c57ce770912e70ac95bdea4f79eb3336dc6394371",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "d3383cb190c4e6a84c183e3b4ecb3abe644fbd625f484dec48ab788538e1d7b9",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-68C39A5B096994379420",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 11945,
+            "processes": 31,
+            "controllerPeakKiB": 131740,
+            "workerPeakKiB": 58012,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-7F3AE19CB0CA317D25A5",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 6249,
+          "processes": 31,
+          "controllerPeakKiB": 125636,
+          "workerPeakKiB": 58012,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85",
+          "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85",
+          "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85"
+        ],
+        "after": [
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "b64b882bbfaa577fbf0da5186c29ecf673bf4a38d359f2d54264e74db7c093c0",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85"
+          },
+          {
+            "patchedSha256": "14dd145dd89ab9c051460a4c57ce770912e70ac95bdea4f79eb3336dc6394371",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "d3383cb190c4e6a84c183e3b4ecb3abe644fbd625f484dec48ab788538e1d7b9",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-7F3AE19CB0CA317D25A5",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 7024,
+            "processes": 31,
+            "controllerPeakKiB": 131420,
+            "workerPeakKiB": 58012,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      }
+    },
+    {
+      "id": "bytes-subunit",
+      "source": [
+        "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+        "3a53b5a17500c751a9a9f8c44ad758aa4518eee79f506ad50fd517b770a6ba51"
+      ],
+      "tests": [
+        "ec471fa061987cb692cf9f0f47014b3e78de2692f65e143f6033c3f6dc0a2798",
+        "5b7c149cb7afcf5dce02a119cdfa51beebd6d10bc2a0a25dac732b1b8e0c1709"
+      ],
+      "dna": {
+        "earlier": [],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-0008F8CF7CDB6F43E95C",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 2051,
+          "processes": 3,
+          "controllerPeakKiB": 116160,
+          "workerPeakKiB": 57076,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-17448CFBAA537B50B1C9",
+        "exitCode": 2,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 7717,
+          "processes": 37,
+          "controllerPeakKiB": 127188,
+          "workerPeakKiB": 57156,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9",
+          "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9",
+          "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9"
+        ],
+        "after": [
+          "ab0544a4b02ac81a4167604f187d7520ce8b0aee24d4640c45f05eacc335a3c4",
+          "ab0544a4b02ac81a4167604f187d7520ce8b0aee24d4640c45f05eacc335a3c4",
+          "ab0544a4b02ac81a4167604f187d7520ce8b0aee24d4640c45f05eacc335a3c4"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "e340d09f693cb36ccc3d3087e3261214be0b3b220a683da3e1c8460d6d9639d1",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "31dd9abf01c808a7e64b44b7519df53f73c3564bc7e5c6bba9a2788e4a874dbe",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "c16fd4314084dddd0152ad49a56c6f8ce93d20fb612fa7ac1751f6bb1880da71",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "a80d48dc4b1e217629dc388b3c5eb609ce2b9e633f968474a48df1d4fe29b597",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "42ef825fcae3df5c1d9939d59d566248dd651c9e3973575c6fe2a14d59fffab5",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "1f40d4ca34c866c5a45634629bed50dd65adc7b44e5e527da299e07a74342384",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "9641c16dd45a631db6170775a41e35f1a4606feb8355dd109c408411028e6c5c",
+            "status": "inconclusive",
+            "added": false,
+            "origin": null,
+            "reason": "The export returned a non-JSON or oversized value. Use a named assertion instead."
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-17448CFBAA537B50B1C9",
+          "exitCode": 2,
+          "cost": {
+            "wallMs": 9652,
+            "processes": 37,
+            "controllerPeakKiB": 126428,
+            "workerPeakKiB": 57168,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-B6C624ED662D0C6E567C",
+        "exitCode": 2,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 27121,
+          "processes": 37,
+          "controllerPeakKiB": 121044,
+          "workerPeakKiB": 57068,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9",
+          "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9",
+          "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9"
+        ],
+        "after": [
+          "ab0544a4b02ac81a4167604f187d7520ce8b0aee24d4640c45f05eacc335a3c4",
+          "ab0544a4b02ac81a4167604f187d7520ce8b0aee24d4640c45f05eacc335a3c4",
+          "ab0544a4b02ac81a4167604f187d7520ce8b0aee24d4640c45f05eacc335a3c4"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "e340d09f693cb36ccc3d3087e3261214be0b3b220a683da3e1c8460d6d9639d1",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "31dd9abf01c808a7e64b44b7519df53f73c3564bc7e5c6bba9a2788e4a874dbe",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "c16fd4314084dddd0152ad49a56c6f8ce93d20fb612fa7ac1751f6bb1880da71",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "a80d48dc4b1e217629dc388b3c5eb609ce2b9e633f968474a48df1d4fe29b597",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "42ef825fcae3df5c1d9939d59d566248dd651c9e3973575c6fe2a14d59fffab5",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "1f40d4ca34c866c5a45634629bed50dd65adc7b44e5e527da299e07a74342384",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "9641c16dd45a631db6170775a41e35f1a4606feb8355dd109c408411028e6c5c",
+            "status": "inconclusive",
+            "added": false,
+            "origin": null,
+            "reason": "The export returned a non-JSON or oversized value. Use a named assertion instead."
+          }
+        ],
+        "replay": {
+          "matched": false,
+          "run": "MC-ED6760C2E5A9E5D193F5",
+          "exitCode": 2,
+          "cost": {
+            "wallMs": 40404,
+            "processes": 34,
+            "controllerPeakKiB": 126640,
+            "workerPeakKiB": 57212,
+            "partial": true,
+            "pending": [
+              "a process exceeded its time limit"
+            ],
+            "timedOut": [
+              "M-4b5e32a15bdffae5"
+            ]
+          },
+          "observation": {
+            "run": "MC-ED6760C2E5A9E5D193F5",
+            "exitCode": 2,
+            "baseline": "passed",
+            "cost": {
+              "wallMs": 40404,
+              "processes": 34,
+              "controllerPeakKiB": 126640,
+              "workerPeakKiB": 57212,
+              "partial": true,
+              "pending": [
+                "a process exceeded its time limit"
+              ],
+              "timedOut": [
+                "M-4b5e32a15bdffae5"
+              ]
+            },
+            "verdict": "verified-fix",
+            "reason": "The same assertion failed before and passed after the change.",
+            "controls": [
+              [
+                "passed",
+                "passed",
+                "passed"
+              ],
+              [
+                "passed",
+                "passed",
+                "passed"
+              ]
+            ],
+            "before": [
+              "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9",
+              "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9",
+              "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9"
+            ],
+            "after": [
+              "ab0544a4b02ac81a4167604f187d7520ce8b0aee24d4640c45f05eacc335a3c4",
+              "ab0544a4b02ac81a4167604f187d7520ce8b0aee24d4640c45f05eacc335a3c4",
+              "ab0544a4b02ac81a4167604f187d7520ce8b0aee24d4640c45f05eacc335a3c4"
+            ],
+            "unexecuted": 0,
+            "variants": [
+              {
+                "patchedSha256": "e340d09f693cb36ccc3d3087e3261214be0b3b220a683da3e1c8460d6d9639d1",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "31dd9abf01c808a7e64b44b7519df53f73c3564bc7e5c6bba9a2788e4a874dbe",
+                "status": "timeout",
+                "added": false,
+                "origin": null,
+                "reason": "Worker timed out. Check for loops or raise the process timeout."
+              },
+              {
+                "patchedSha256": "c16fd4314084dddd0152ad49a56c6f8ce93d20fb612fa7ac1751f6bb1880da71",
+                "status": "detected",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "a80d48dc4b1e217629dc388b3c5eb609ce2b9e633f968474a48df1d4fe29b597",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "42ef825fcae3df5c1d9939d59d566248dd651c9e3973575c6fe2a14d59fffab5",
+                "status": "detected",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "1f40d4ca34c866c5a45634629bed50dd65adc7b44e5e527da299e07a74342384",
+                "status": "detected",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "9641c16dd45a631db6170775a41e35f1a4606feb8355dd109c408411028e6c5c",
+                "status": "inconclusive",
+                "added": false,
+                "origin": null,
+                "reason": "The export returned a non-JSON or oversized value. Use a named assertion instead."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "bytes-carry",
+      "source": [
+        "3a53b5a17500c751a9a9f8c44ad758aa4518eee79f506ad50fd517b770a6ba51",
+        "5373a195e61aa867aab26b344f947de69302336492c607467135432761656c11"
+      ],
+      "tests": [
+        "5b7c149cb7afcf5dce02a119cdfa51beebd6d10bc2a0a25dac732b1b8e0c1709",
+        "9e75e7bbf24d92cb1c64088c82c439f1abb395c1df01a36bcb2968bc0f3b1615"
+      ],
+      "dna": {
+        "earlier": [
+          "bytes-subunit"
+        ],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-8412A7F9156D1784B262",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 2125,
+          "processes": 3,
+          "controllerPeakKiB": 116924,
+          "workerPeakKiB": 57096,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-4977EBC468A7852E453E",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 34711,
+          "processes": 45,
+          "controllerPeakKiB": 123916,
+          "workerPeakKiB": 58064,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832",
+          "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832",
+          "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832"
+        ],
+        "after": [
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "ecfd0808bfba2307622e917d3b22081b5b40448960a9553cad55a5ffd1e6f5f7",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "f395cd569bff7a14a70a868119cd384b62b294cdd7cd562585a131992c739210",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "050fef12fea54ab7b7cf95941776aa2c83fb17f47922a3ef75877e5a32c0ae11",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "4b4ea0cf663c57785b8e37e7670eb5523bb43bef04bf1473b39715e3d5b449d7",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832"
+          },
+          {
+            "patchedSha256": "4903d42ec1516878268d3ff8ed1f616a0d33e9dd9b82a99c74466c89869441cd",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "a549d20be6a66fdc32f6b30a5d0571c2e8339fc5a2aba6de95b18147ac955921",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "0526f1042fb4e343c8c3ce94c21364282e6e5a121bd0bdda48c3087d9961b188",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-4977EBC468A7852E453E",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 36815,
+            "processes": 45,
+            "controllerPeakKiB": 121628,
+            "workerPeakKiB": 61080,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-CF758D465260C7CABC55",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 10871,
+          "processes": 45,
+          "controllerPeakKiB": 126416,
+          "workerPeakKiB": 57960,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832",
+          "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832",
+          "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832"
+        ],
+        "after": [
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "ecfd0808bfba2307622e917d3b22081b5b40448960a9553cad55a5ffd1e6f5f7",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "f395cd569bff7a14a70a868119cd384b62b294cdd7cd562585a131992c739210",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "050fef12fea54ab7b7cf95941776aa2c83fb17f47922a3ef75877e5a32c0ae11",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "4b4ea0cf663c57785b8e37e7670eb5523bb43bef04bf1473b39715e3d5b449d7",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832"
+          },
+          {
+            "patchedSha256": "4903d42ec1516878268d3ff8ed1f616a0d33e9dd9b82a99c74466c89869441cd",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "a549d20be6a66fdc32f6b30a5d0571c2e8339fc5a2aba6de95b18147ac955921",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "0526f1042fb4e343c8c3ce94c21364282e6e5a121bd0bdda48c3087d9961b188",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-CF758D465260C7CABC55",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 16331,
+            "processes": 45,
+            "controllerPeakKiB": 125604,
+            "workerPeakKiB": 58000,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      }
+    },
+    {
+      "id": "round-floor",
+      "source": [
+        "5bff8b382f6d794f3dcc48edc40e2f03a1783fda5098d300601dbca045e69f94",
+        "4bef3d591212f909d2b5774c7d00f3acd0d3857d17aca4d8c3bfcaca144fef18"
+      ],
+      "tests": [
+        "02c288e3c27eeef678b2f56a263d2a29b56444eb8099b2630f95f81b5ad0a336",
+        "d052aa8dc1a8f9b8f45815e2eebd0c615b8de0d8149148488a3440800351cb21"
+      ],
+      "dna": {
+        "earlier": [],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-D8A470A458B6FC3BCB50",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 6742,
+          "processes": 3,
+          "controllerPeakKiB": 116172,
+          "workerPeakKiB": 57096,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-2E9338D825D2B560A8CC",
+        "exitCode": 2,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 49115,
+          "processes": 53,
+          "controllerPeakKiB": 122912,
+          "workerPeakKiB": 57960,
+          "partial": true,
+          "pending": [
+            "a process exceeded its time limit",
+            "unconfirmed variant assertion M-33303c6a8274ea9f/round-floor"
+          ],
+          "timedOut": [
+            "M-33303c6a8274ea9f/round-floor"
+          ]
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f",
+          "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f",
+          "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+        ],
+        "after": [
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "34b5a1382cf8956a45b98d577749f514079a65f91d44197609859c9a5569cafb",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+          },
+          {
+            "patchedSha256": "ccce2739b3094e04d004517bb2bd2678799c08816a82a9da8cc0d1bdb416d078",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "ae4935508951f82023799ab82ccecdcb0bbd6fab4521891bf88126913e249524",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "ecd94b68977e5d82b95dc216ce2de63746a1e55fa494af12808d4bc11320de99",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "1e7e73cd955f96a485b6c8a4f623bfeb3b5b9ce425b30cf39b64551773c0247a",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "6e59856d58d23849e8f5cb6c6b0e7ff0c09796ee3d1e6436bae3eacd81462be4",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "2d977da0b51f68bf58e69c8b5f0ff7a70d45481fdc2a3f4f048c459ef54585cd",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "766635714e9b3b3c9c06ef3f53a82bfc506c9347cbd59f84bef9c56d2fcb1304",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "d8d7220a4b8b9c19bdb52de1889fa1029689f887217703a592100ad6a5db14ff",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": false,
+          "run": "MC-2E9338D825D2B560A8CC",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 37747,
+            "processes": 53,
+            "controllerPeakKiB": 121580,
+            "workerPeakKiB": 60396,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          },
+          "observation": {
+            "run": "MC-2E9338D825D2B560A8CC",
+            "exitCode": 0,
+            "baseline": "passed",
+            "cost": {
+              "wallMs": 37747,
+              "processes": 53,
+              "controllerPeakKiB": 121580,
+              "workerPeakKiB": 60396,
+              "partial": false,
+              "pending": [],
+              "timedOut": []
+            },
+            "verdict": "verified-fix",
+            "reason": "The same assertion failed before and passed after the change.",
+            "controls": [
+              [
+                "passed",
+                "passed",
+                "passed"
+              ],
+              [
+                "passed",
+                "passed",
+                "passed"
+              ]
+            ],
+            "before": [
+              "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f",
+              "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f",
+              "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+            ],
+            "after": [
+              "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+              "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+              "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540"
+            ],
+            "unexecuted": 0,
+            "variants": [
+              {
+                "patchedSha256": "34b5a1382cf8956a45b98d577749f514079a65f91d44197609859c9a5569cafb",
+                "status": "survived",
+                "added": true,
+                "origin": null,
+                "mutatedSha256": "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+              },
+              {
+                "patchedSha256": "ccce2739b3094e04d004517bb2bd2678799c08816a82a9da8cc0d1bdb416d078",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "ae4935508951f82023799ab82ccecdcb0bbd6fab4521891bf88126913e249524",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "ecd94b68977e5d82b95dc216ce2de63746a1e55fa494af12808d4bc11320de99",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "1e7e73cd955f96a485b6c8a4f623bfeb3b5b9ce425b30cf39b64551773c0247a",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "6e59856d58d23849e8f5cb6c6b0e7ff0c09796ee3d1e6436bae3eacd81462be4",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "2d977da0b51f68bf58e69c8b5f0ff7a70d45481fdc2a3f4f048c459ef54585cd",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "766635714e9b3b3c9c06ef3f53a82bfc506c9347cbd59f84bef9c56d2fcb1304",
+                "status": "detected",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "d8d7220a4b8b9c19bdb52de1889fa1029689f887217703a592100ad6a5db14ff",
+                "status": "detected",
+                "added": false,
+                "origin": null
+              }
+            ]
+          }
+        }
+      },
+      "history": {
+        "run": "MC-6DC2760D772D955F0036",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 14988,
+          "processes": 53,
+          "controllerPeakKiB": 126044,
+          "workerPeakKiB": 61260,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "verified-fix",
+        "reason": "The same assertion failed before and passed after the change.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f",
+          "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f",
+          "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+        ],
+        "after": [
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "34b5a1382cf8956a45b98d577749f514079a65f91d44197609859c9a5569cafb",
+            "status": "survived",
+            "added": true,
+            "origin": null,
+            "mutatedSha256": "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+          },
+          {
+            "patchedSha256": "ccce2739b3094e04d004517bb2bd2678799c08816a82a9da8cc0d1bdb416d078",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "ae4935508951f82023799ab82ccecdcb0bbd6fab4521891bf88126913e249524",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "ecd94b68977e5d82b95dc216ce2de63746a1e55fa494af12808d4bc11320de99",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "1e7e73cd955f96a485b6c8a4f623bfeb3b5b9ce425b30cf39b64551773c0247a",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "6e59856d58d23849e8f5cb6c6b0e7ff0c09796ee3d1e6436bae3eacd81462be4",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "2d977da0b51f68bf58e69c8b5f0ff7a70d45481fdc2a3f4f048c459ef54585cd",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "766635714e9b3b3c9c06ef3f53a82bfc506c9347cbd59f84bef9c56d2fcb1304",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          },
+          {
+            "patchedSha256": "d8d7220a4b8b9c19bdb52de1889fa1029689f887217703a592100ad6a5db14ff",
+            "status": "detected",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": false,
+          "run": "MC-A8895032A1301C8FDDDB",
+          "exitCode": 2,
+          "cost": {
+            "wallMs": 35820,
+            "processes": 49,
+            "controllerPeakKiB": 128192,
+            "workerPeakKiB": 61348,
+            "partial": true,
+            "pending": [
+              "a process exceeded its time limit"
+            ],
+            "timedOut": [
+              "M-d23fb1c39d059f33",
+              "M-98a9af1759436844"
+            ]
+          },
+          "observation": {
+            "run": "MC-A8895032A1301C8FDDDB",
+            "exitCode": 2,
+            "baseline": "passed",
+            "cost": {
+              "wallMs": 35820,
+              "processes": 49,
+              "controllerPeakKiB": 128192,
+              "workerPeakKiB": 61348,
+              "partial": true,
+              "pending": [
+                "a process exceeded its time limit"
+              ],
+              "timedOut": [
+                "M-d23fb1c39d059f33",
+                "M-98a9af1759436844"
+              ]
+            },
+            "verdict": "verified-fix",
+            "reason": "The same assertion failed before and passed after the change.",
+            "controls": [
+              [
+                "passed",
+                "passed",
+                "passed"
+              ],
+              [
+                "passed",
+                "passed",
+                "passed"
+              ]
+            ],
+            "before": [
+              "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f",
+              "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f",
+              "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+            ],
+            "after": [
+              "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+              "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+              "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540"
+            ],
+            "unexecuted": 0,
+            "variants": [
+              {
+                "patchedSha256": "34b5a1382cf8956a45b98d577749f514079a65f91d44197609859c9a5569cafb",
+                "status": "survived",
+                "added": true,
+                "origin": null,
+                "mutatedSha256": "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+              },
+              {
+                "patchedSha256": "ccce2739b3094e04d004517bb2bd2678799c08816a82a9da8cc0d1bdb416d078",
+                "status": "timeout",
+                "added": false,
+                "origin": null,
+                "reason": "Worker timed out. Check for loops or raise the process timeout."
+              },
+              {
+                "patchedSha256": "ae4935508951f82023799ab82ccecdcb0bbd6fab4521891bf88126913e249524",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "ecd94b68977e5d82b95dc216ce2de63746a1e55fa494af12808d4bc11320de99",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "1e7e73cd955f96a485b6c8a4f623bfeb3b5b9ce425b30cf39b64551773c0247a",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "6e59856d58d23849e8f5cb6c6b0e7ff0c09796ee3d1e6436bae3eacd81462be4",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "2d977da0b51f68bf58e69c8b5f0ff7a70d45481fdc2a3f4f048c459ef54585cd",
+                "status": "survived",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "766635714e9b3b3c9c06ef3f53a82bfc506c9347cbd59f84bef9c56d2fcb1304",
+                "status": "detected",
+                "added": false,
+                "origin": null
+              },
+              {
+                "patchedSha256": "d8d7220a4b8b9c19bdb52de1889fa1029689f887217703a592100ad6a5db14ff",
+                "status": "timeout",
+                "added": false,
+                "origin": null,
+                "reason": "Worker timed out. Check for loops or raise the process timeout."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "round-large",
+      "source": [
+        "ed12d10cd6a1471fca680a505e6d076e4e88793ce56ee9e49a1444b3d5fd1284",
+        "e445c83632f8f0aa61fc9cd7eaf59a0da0729773187f4f26c5a110ed87878ef0"
+      ],
+      "tests": [
+        "a4ebcc965d1a73f8c6c1d5e0cefdcfc161cebec21ddb87579a81cb303f8ad78a",
+        "35eabedb005b3a8cee1e23a149f8a370af351d6bf3e9ca7f7b335a0521a6a54a"
+      ],
+      "dna": {
+        "earlier": [
+          "round-floor"
+        ],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-20A3C5ED38BA0796BC4E",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 4090,
+          "processes": 3,
+          "controllerPeakKiB": 116584,
+          "workerPeakKiB": 57032,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-66712C2BBBDB4962B063",
+        "exitCode": 2,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 16747,
+          "processes": 19,
+          "controllerPeakKiB": 123388,
+          "workerPeakKiB": 60240,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "inconclusive",
+        "reason": "The module could not load or a call threw. Check the export, dependencies, input domain and use synthetic data.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "error",
+          "error",
+          "error"
+        ],
+        "after": [
+          "83510fe7fb97067b66b3b229d604b37b21f2d49ddcdab4a772156c7cb5373ff6",
+          "83510fe7fb97067b66b3b229d604b37b21f2d49ddcdab4a772156c7cb5373ff6",
+          "83510fe7fb97067b66b3b229d604b37b21f2d49ddcdab4a772156c7cb5373ff6"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "c95b65d2a8c3ca8fe6bc74598ddb277b51cbd8dd6e9ff442b58c6f2b1c456160",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-66712C2BBBDB4962B063",
+          "exitCode": 2,
+          "cost": {
+            "wallMs": 14436,
+            "processes": 19,
+            "controllerPeakKiB": 131708,
+            "workerPeakKiB": 60356,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-586F827DB732E09A59E5",
+        "exitCode": 2,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 20097,
+          "processes": 19,
+          "controllerPeakKiB": 120924,
+          "workerPeakKiB": 57124,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "inconclusive",
+        "reason": "The module could not load or a call threw. Check the export, dependencies, input domain and use synthetic data.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "error",
+          "error",
+          "error"
+        ],
+        "after": [
+          "83510fe7fb97067b66b3b229d604b37b21f2d49ddcdab4a772156c7cb5373ff6",
+          "83510fe7fb97067b66b3b229d604b37b21f2d49ddcdab4a772156c7cb5373ff6",
+          "83510fe7fb97067b66b3b229d604b37b21f2d49ddcdab4a772156c7cb5373ff6"
+        ],
+        "unexecuted": 0,
+        "variants": [
+          {
+            "patchedSha256": "c95b65d2a8c3ca8fe6bc74598ddb277b51cbd8dd6e9ff442b58c6f2b1c456160",
+            "status": "survived",
+            "added": false,
+            "origin": null
+          }
+        ],
+        "replay": {
+          "matched": true,
+          "run": "MC-586F827DB732E09A59E5",
+          "exitCode": 2,
+          "cost": {
+            "wallMs": 34116,
+            "processes": 19,
+            "controllerPeakKiB": 125176,
+            "workerPeakKiB": 57168,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      }
+    },
+    {
+      "id": "versions-docs",
+      "source": [
+        "ffe72a48f02f262c83749b25d9c36bbc702b82b3e3b8e553fdc4bfe74bf30904",
+        "ffe72a48f02f262c83749b25d9c36bbc702b82b3e3b8e553fdc4bfe74bf30904"
+      ],
+      "tests": [
+        "a59d5a7a8c0129601334b50bdfaef9462f6a615d8ce39be4b8928ba82513eb9d",
+        "a59d5a7a8c0129601334b50bdfaef9462f6a615d8ce39be4b8928ba82513eb9d"
+      ],
+      "dna": {
+        "earlier": [
+          "versions-wildcard"
+        ],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-C44F359B7DB75DBC9368",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 6674,
+          "processes": 3,
+          "controllerPeakKiB": 116608,
+          "workerPeakKiB": 57224,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-D855F9743EE1BC568482",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 14600,
+          "processes": 15,
+          "controllerPeakKiB": 118448,
+          "workerPeakKiB": 60316,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "passed-both",
+        "reason": "Both versions satisfied the same expectation.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        ],
+        "after": [
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        ],
+        "unexecuted": 0,
+        "variants": [],
+        "replay": {
+          "matched": true,
+          "run": "MC-D855F9743EE1BC568482",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 12991,
+            "processes": 15,
+            "controllerPeakKiB": 124380,
+            "workerPeakKiB": 60408,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-C0A35D341B121809CEA1",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 4958,
+          "processes": 15,
+          "controllerPeakKiB": 121128,
+          "workerPeakKiB": 60360,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "passed-both",
+        "reason": "Both versions satisfied the same expectation.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        ],
+        "after": [
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        ],
+        "unexecuted": 0,
+        "variants": [],
+        "replay": {
+          "matched": true,
+          "run": "MC-C0A35D341B121809CEA1",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 6349,
+            "processes": 15,
+            "controllerPeakKiB": 126084,
+            "workerPeakKiB": 60484,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      }
+    },
+    {
+      "id": "array-docs",
+      "source": [
+        "9befb23a365d3e05d3ff6019a3a97ced470e4e487c04047e8ba4536f12dfb340",
+        "9befb23a365d3e05d3ff6019a3a97ced470e4e487c04047e8ba4536f12dfb340"
+      ],
+      "tests": [
+        "dfb9c8e3a779210262dd82dd2602338cbd8a477d676b896efd22b3c52adf3c77",
+        "dfb9c8e3a779210262dd82dd2602338cbd8a477d676b896efd22b3c52adf3c77"
+      ],
+      "dna": {
+        "earlier": [
+          "array-index"
+        ],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-92B6E017014FE261343B",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 7636,
+          "processes": 3,
+          "controllerPeakKiB": 127416,
+          "workerPeakKiB": 61328,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-983037DBE7142A7E2D9C",
+        "exitCode": 2,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 16169,
+          "processes": 9,
+          "controllerPeakKiB": 127304,
+          "workerPeakKiB": 61468,
+          "partial": true,
+          "pending": [
+            "a process exceeded its time limit"
+          ],
+          "timedOut": [
+            "array-docs/after/control"
+          ]
+        },
+        "verdict": "flaky",
+        "reason": "Unstable after control. Inspect the repeated runs.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "timeout",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [],
+        "after": [],
+        "unexecuted": 0,
+        "variants": [],
+        "replay": {
+          "matched": false,
+          "run": "MC-7311A0389D8B0E9E7CEA",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 24896,
+            "processes": 15,
+            "controllerPeakKiB": 128620,
+            "workerPeakKiB": 61512,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          },
+          "observation": {
+            "run": "MC-7311A0389D8B0E9E7CEA",
+            "exitCode": 0,
+            "baseline": "passed",
+            "cost": {
+              "wallMs": 24896,
+              "processes": 15,
+              "controllerPeakKiB": 128620,
+              "workerPeakKiB": 61512,
+              "partial": false,
+              "pending": [],
+              "timedOut": []
+            },
+            "verdict": "passed-both",
+            "reason": "Both versions satisfied the same expectation.",
+            "controls": [
+              [
+                "passed",
+                "passed",
+                "passed"
+              ],
+              [
+                "passed",
+                "passed",
+                "passed"
+              ]
+            ],
+            "before": [
+              "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+              "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+              "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+            ],
+            "after": [
+              "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+              "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+              "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+            ],
+            "unexecuted": 0,
+            "variants": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-725C373184E9750D8E19",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 8146,
+          "processes": 15,
+          "controllerPeakKiB": 127520,
+          "workerPeakKiB": 61440,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "passed-both",
+        "reason": "Both versions satisfied the same expectation.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        ],
+        "after": [
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        ],
+        "unexecuted": 0,
+        "variants": [],
+        "replay": {
+          "matched": true,
+          "run": "MC-725C373184E9750D8E19",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 9903,
+            "processes": 15,
+            "controllerPeakKiB": 128796,
+            "workerPeakKiB": 61600,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      }
+    },
+    {
+      "id": "url-version",
+      "source": [
+        "02beb408599c10a233b90117c60253f76be7d7316dbf27a3f50858032ab5fd51",
+        "02beb408599c10a233b90117c60253f76be7d7316dbf27a3f50858032ab5fd51"
+      ],
+      "tests": [
+        "83823f21440f35b4d482a9a4de5f58a4598fa8559f90e195818e6b9a32c613f4",
+        "83823f21440f35b4d482a9a4de5f58a4598fa8559f90e195818e6b9a32c613f4"
+      ],
+      "dna": {
+        "earlier": [
+          "url-directory"
+        ],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-E22C0E4B32A2E00B39D4",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 2393,
+          "processes": 3,
+          "controllerPeakKiB": 119152,
+          "workerPeakKiB": 60992,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-99139122FC36B90FD54C",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 4994,
+          "processes": 15,
+          "controllerPeakKiB": 124540,
+          "workerPeakKiB": 60964,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "passed-both",
+        "reason": "Both versions satisfied the same expectation.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678"
+        ],
+        "after": [
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678"
+        ],
+        "unexecuted": 0,
+        "variants": [],
+        "replay": {
+          "matched": true,
+          "run": "MC-99139122FC36B90FD54C",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 7440,
+            "processes": 15,
+            "controllerPeakKiB": 124596,
+            "workerPeakKiB": 61004,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-7D41A997EF61240D3900",
+        "exitCode": 2,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 16426,
+          "processes": 15,
+          "controllerPeakKiB": 121196,
+          "workerPeakKiB": 61108,
+          "partial": true,
+          "pending": [
+            "a process exceeded its time limit"
+          ],
+          "timedOut": [
+            "url-version/before/assertion"
+          ]
+        },
+        "verdict": "flaky",
+        "reason": "Repeated observations of the same input disagree.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "timeout",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678"
+        ],
+        "after": [
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678",
+          "410dec60703f87c32cfce480d66f020b622c8ae854b4fe757e83942af1cb8678"
+        ],
+        "unexecuted": 0,
+        "variants": [],
+        "replay": {
+          "matched": false,
+          "run": "MC-8746940059898BAE1DE3",
+          "exitCode": 2,
+          "cost": {
+            "wallMs": 16665,
+            "processes": 9,
+            "controllerPeakKiB": 122124,
+            "workerPeakKiB": 61064,
+            "partial": true,
+            "pending": [
+              "a process exceeded its time limit"
+            ],
+            "timedOut": [
+              "url-version/after/control"
+            ]
+          },
+          "observation": {
+            "run": "MC-8746940059898BAE1DE3",
+            "exitCode": 2,
+            "baseline": "passed",
+            "cost": {
+              "wallMs": 16665,
+              "processes": 9,
+              "controllerPeakKiB": 122124,
+              "workerPeakKiB": 61064,
+              "partial": true,
+              "pending": [
+                "a process exceeded its time limit"
+              ],
+              "timedOut": [
+                "url-version/after/control"
+              ]
+            },
+            "verdict": "flaky",
+            "reason": "Unstable after control. Inspect the repeated runs.",
+            "controls": [
+              [
+                "passed",
+                "passed",
+                "passed"
+              ],
+              [
+                "passed",
+                "timeout",
+                "passed"
+              ]
+            ],
+            "before": [],
+            "after": [],
+            "unexecuted": 0,
+            "variants": []
+          }
+        }
+      }
+    },
+    {
+      "id": "bytes-version",
+      "source": [
+        "5373a195e61aa867aab26b344f947de69302336492c607467135432761656c11",
+        "5373a195e61aa867aab26b344f947de69302336492c607467135432761656c11"
+      ],
+      "tests": [
+        "9e75e7bbf24d92cb1c64088c82c439f1abb395c1df01a36bcb2968bc0f3b1615",
+        "9e75e7bbf24d92cb1c64088c82c439f1abb395c1df01a36bcb2968bc0f3b1615"
+      ],
+      "dna": {
+        "earlier": [
+          "bytes-subunit"
+        ],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-C1A2512B8CCE2764A42B",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 3093,
+          "processes": 3,
+          "controllerPeakKiB": 119808,
+          "workerPeakKiB": 60604,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-CB367EBAFEAA8708EA73",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 7271,
+          "processes": 15,
+          "controllerPeakKiB": 124676,
+          "workerPeakKiB": 60572,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "passed-both",
+        "reason": "Both versions satisfied the same expectation.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580"
+        ],
+        "after": [
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+          "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580"
+        ],
+        "unexecuted": 0,
+        "variants": [],
+        "replay": {
+          "matched": true,
+          "run": "MC-CB367EBAFEAA8708EA73",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 7096,
+            "processes": 15,
+            "controllerPeakKiB": 124868,
+            "workerPeakKiB": 60428,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-3799DC7E4FC7C7881FF3",
+        "exitCode": 2,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 14580,
+          "processes": 9,
+          "controllerPeakKiB": 123984,
+          "workerPeakKiB": 60396,
+          "partial": true,
+          "pending": [
+            "a process exceeded its time limit"
+          ],
+          "timedOut": [
+            "bytes-version/after/control"
+          ]
+        },
+        "verdict": "flaky",
+        "reason": "Unstable after control. Inspect the repeated runs.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "timeout"
+          ]
+        ],
+        "before": [],
+        "after": [],
+        "unexecuted": 0,
+        "variants": [],
+        "replay": {
+          "matched": false,
+          "run": "MC-3FD229CD985B16F1EB03",
+          "exitCode": 2,
+          "cost": {
+            "wallMs": 21465,
+            "processes": 15,
+            "controllerPeakKiB": 125376,
+            "workerPeakKiB": 60420,
+            "partial": true,
+            "pending": [
+              "a process exceeded its time limit"
+            ],
+            "timedOut": [
+              "bytes-version/before/assertion"
+            ]
+          },
+          "observation": {
+            "run": "MC-3FD229CD985B16F1EB03",
+            "exitCode": 2,
+            "baseline": "passed",
+            "cost": {
+              "wallMs": 21465,
+              "processes": 15,
+              "controllerPeakKiB": 125376,
+              "workerPeakKiB": 60420,
+              "partial": true,
+              "pending": [
+                "a process exceeded its time limit"
+              ],
+              "timedOut": [
+                "bytes-version/before/assertion"
+              ]
+            },
+            "verdict": "flaky",
+            "reason": "Repeated observations of the same input disagree.",
+            "controls": [
+              [
+                "passed",
+                "passed",
+                "passed"
+              ],
+              [
+                "passed",
+                "passed",
+                "passed"
+              ]
+            ],
+            "before": [
+              "timeout",
+              "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+              "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580"
+            ],
+            "after": [
+              "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+              "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580",
+              "4daecd896d3a4cce592ada0c9b540151c24178d3309ca59517763c7e4a319580"
+            ],
+            "unexecuted": 0,
+            "variants": []
+          }
+        }
+      }
+    },
+    {
+      "id": "round-version",
+      "source": [
+        "ed12d10cd6a1471fca680a505e6d076e4e88793ce56ee9e49a1444b3d5fd1284",
+        "ed12d10cd6a1471fca680a505e6d076e4e88793ce56ee9e49a1444b3d5fd1284"
+      ],
+      "tests": [
+        "a4ebcc965d1a73f8c6c1d5e0cefdcfc161cebec21ddb87579a81cb303f8ad78a",
+        "a4ebcc965d1a73f8c6c1d5e0cefdcfc161cebec21ddb87579a81cb303f8ad78a"
+      ],
+      "dna": {
+        "earlier": [
+          "round-floor"
+        ],
+        "typedBoundaries": 0,
+        "typedInverses": 0,
+        "declaredBoundary": null,
+        "applicable": 0,
+        "qualifies": false,
+        "eligible": 0,
+        "eligibleIds": []
+      },
+      "parent": {
+        "run": "MC-ADDF2253BC6EE624B101",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 6682,
+          "processes": 3,
+          "controllerPeakKiB": 119104,
+          "workerPeakKiB": 60412,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        }
+      },
+      "generic": {
+        "run": "MC-CA9D78533782A52DD279",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 6672,
+          "processes": 15,
+          "controllerPeakKiB": 120836,
+          "workerPeakKiB": 60560,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "passed-both",
+        "reason": "Both versions satisfied the same expectation.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540"
+        ],
+        "after": [
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540"
+        ],
+        "unexecuted": 0,
+        "variants": [],
+        "replay": {
+          "matched": true,
+          "run": "MC-CA9D78533782A52DD279",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 8652,
+            "processes": 15,
+            "controllerPeakKiB": 124384,
+            "workerPeakKiB": 60536,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      },
+      "history": {
+        "run": "MC-4A414088E954937CB54E",
+        "exitCode": 0,
+        "baseline": "passed",
+        "cost": {
+          "wallMs": 10056,
+          "processes": 15,
+          "controllerPeakKiB": 124608,
+          "workerPeakKiB": 60456,
+          "partial": false,
+          "pending": [],
+          "timedOut": []
+        },
+        "verdict": "passed-both",
+        "reason": "Both versions satisfied the same expectation.",
+        "controls": [
+          [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          [
+            "passed",
+            "passed",
+            "passed"
+          ]
+        ],
+        "before": [
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540"
+        ],
+        "after": [
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540",
+          "11d77ab50791e10caffb01cb6ff851f4929edfb0ad79808111d78182b0048540"
+        ],
+        "unexecuted": 0,
+        "variants": [],
+        "replay": {
+          "matched": true,
+          "run": "MC-4A414088E954937CB54E",
+          "exitCode": 0,
+          "cost": {
+            "wallMs": 11001,
+            "processes": 15,
+            "controllerPeakKiB": 124892,
+            "workerPeakKiB": 60608,
+            "partial": false,
+            "pending": [],
+            "timedOut": []
+          }
+        }
+      }
+    }
+  ]
+}

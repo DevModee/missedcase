@@ -1,0 +1,3181 @@
+{
+  "schemaVersion": 1,
+  "selectionSha256": "97633063ffe1b03fd72ffa92da01502c7b7cf02f3c71e0374064050cde344f12",
+  "versions": {
+    "node": "v26.15.1",
+    "os": "win32",
+    "arch": "x64",
+    "@stryker-mutator/core": "10.2.0",
+    "testdelta": "0.1.1",
+    "overrides": {
+      "minimatch": "11.0.19",
+      "qs": "6.17.2"
+    },
+    "lockSha256": "006f710c2d07dd3992e3abfbea5cc2b82c6f715db5c59b4d7003270a9095de8d",
+    "testdeltaCli": "0.1.0"
+  },
+  "modelCalls": 0,
+  "generatorSha256": {
+    "run.mjs": "1b895ca818e4b0e3479c33cd2028ac1bf1294aedd3335d5f29f09110440c7bb2",
+    "fixture.mjs": "1bbc984188a3d2d524508ed75a6a1820161538039ba8a66e395ee404250961e4",
+    "probe-reporter.mjs": "485545059b5aa8f3bc213402629342cfac953755c136b2e6b578fca65b864fb6",
+    "adapters.mjs": "06dbe9e5b4c90d2096070f9fe681eb272f8e7ec675450a335cfe8ed45f282a1e"
+  },
+  "rows": [
+    {
+      "id": "versions-wildcard",
+      "source": [
+        "a6a3ca37b5cacb7a4c3ee0833af8dae6e29df4c5f7aa67bb9e98af4b17b87723",
+        "61b8e3c732c581cf2a25de2b2cdb1c3e9d32473f24b356349ce1ff3dbfb326ba"
+      ],
+      "tests": [
+        "9b25f620995695b7c5e106caee946ec1a9424098c505cc03f294c3ba22b4b899",
+        "a59d5a7a8c0129601334b50bdfaef9462f6a615d8ce39be4b8928ba82513eb9d"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 3008,
+      "extractionMs": 1967,
+      "durationMs": 38922,
+      "testdelta": {
+        "verdict": "PROVEN",
+        "evidence": "verified-fix",
+        "attempts": [
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 3821,
+            "driverPeakKiB": 51168
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 2018,
+            "driverPeakKiB": 49820
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 3280,
+            "driverPeakKiB": 53792
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": true,
+        "baseline": {
+          "status": "complete",
+          "durationMs": 12218,
+          "driverPeakKiB": 135452,
+          "code": 0
+        },
+        "augmented": {
+          "status": "complete",
+          "durationMs": 10172,
+          "driverPeakKiB": 135800,
+          "code": 0
+        },
+        "variants": [
+          {
+            "patchedSha256": "8cb2d27b0ca511a21850981220db0007ead1022dda75a0938e9b556a864d62fa",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "5e9c79036395853ca4860c511801f4c936089657e0696bf458ed925f8d3b8738",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "d57c74aa5cba5b3b56773d0352006e0fb585396a7f72ade7e9bab0ae842c0665",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "e934e9f5acd50a484ab05a47c020315bb85bee890f60e1487cbade691b909fea",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "d3be7c1bda6534abaec46b13546e868cdde0a6bcf8a68c3ac9b109d2ab91c593",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "a9e0d530f4d98915481770a02526b134ed9e76ce168340ad7f03e7f675681c48",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "a60663f5df6a961f506a69bcb0ef2f230f32fc77694ca01c0e5a8d9da0eab822",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "3775fb2e51494d8f242468938e430935f516a07bbfde0d37b88b35e8e439711b",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "02db8aafa0a6d164d1530e8f8af8e39105c542219e2a317014d31355a288febc",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "dea050ca317fb3008becb31ada92155015b9998c071979c0a9cafce19a1660e9",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "4d93d8480e7b556d2ad7d852fedd4af146ad8b7f3225f3bb1a821f9dab125bd0",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "24c447c76822446f341690711dacc8376b2fce9e1737c4c2aa2469c688cadb4f",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "a6677395b81136939f846a2eee9ee48fc1f145534209a8489e3671813424dbe3",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "60e9ffa4f825f99c347f0d02478e55f2a572067cb88d38eb3874a91d4cdd2b19",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "5e46c0897d9917c5c5d8c32778bdf1e965c72a9067fd107849552889553951b1",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "91ebd8570e66dbfff56af191f38c49c5d97ed3818b0bd64f1d09985b583d7240",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "5c36f025ad933e1c272b9dad0e9bbbf5a1b88c50f6af20dd1bab3f72dcf26d84",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "ee7ceae9fcf3cb0b60221a9f63ca344aaa75cd27af33e22e60a159c4bf36de54",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "versions-validator",
+      "source": [
+        "ffe72a48f02f262c83749b25d9c36bbc702b82b3e3b8e553fdc4bfe74bf30904",
+        "41b684aa8b72640dfa77c86663dfceb7b9f6a5a1ccf86435410c5a31646e2065"
+      ],
+      "tests": [
+        "02549ee7df96d08b1d82df02bf52aebd08201238c39d6e6285e362732ddd86e4",
+        "29126efce2bd44bb2ceca9540af8284ca9e75d72e473d924e8e0a70fa7664e3e"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 2123,
+      "extractionMs": 5485,
+      "durationMs": 27308,
+      "testdelta": {
+        "verdict": "PROVEN",
+        "evidence": "verified-fix",
+        "attempts": [
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 2450,
+            "driverPeakKiB": 50080
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 2248,
+            "driverPeakKiB": 50476
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 2632,
+            "driverPeakKiB": 50156
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": true,
+        "baseline": {
+          "status": "complete",
+          "durationMs": 7359,
+          "driverPeakKiB": 148332,
+          "code": 0
+        },
+        "augmented": {
+          "status": "complete",
+          "durationMs": 7780,
+          "driverPeakKiB": 150072,
+          "code": 0
+        },
+        "variants": [
+          {
+            "patchedSha256": "1471be4748c324372949c3b41e5a740fbd66b3c078465df1d3561f12aae17cfa",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "732e8dd8f3852e15a99dcb68ad477c20d32948da1964de9e4b2586da59879a8c",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "599a513529a5e4f19b67ce5da6b6e7ff36bb89d5a185a915776592c6342fe8f7",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "56dd3d6c65fa10bec7bee8e5ba40c1d050562a7269468cc228872a63c8f53cdf",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "e48edb7fcc8dfb7eaf057a4ef88be61a6e196bc88ea02daca4c916518d112cba",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "7a563a74b8bc54b37330c4356b8f0be1cd381d536fbeca73798020191ce5c130",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "0c3264f7a3b2179db4796f9885916afb012e714b7514477555d302a1549f2e32",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "4bcf9a2538b0363187531a8b40b552d4011d941eea93ac75cf1fead026a9551d",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "e1b834883c3db385dbf65c9dfcb73c69d31f0635af69702229985a223ce83ebb",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "c5c65e03d4ccb78283a854752e593dc4803cbe67a43d656e879fdcc6213f1ec5",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "c52891ad1ddffa362da0d2cfd82ce6a193fe3f5bc21f98473bc42bbfee7a9a73",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "450335d484938aa3815cf3374b8b2b8e5ab0808fe8f9632541fe2d7c7f02dc06",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "array-index",
+      "source": [
+        "09ce6021ac5a32f688987a3fd30d8c5c175a5f1c1457b3b8b066703e77831859",
+        "9befb23a365d3e05d3ff6019a3a97ced470e4e487c04047e8ba4536f12dfb340"
+      ],
+      "tests": [
+        "3c6bac19ef88d58d304417b958c6b85f9e48ca7f8bd905242df4334aade72659",
+        "dfb9c8e3a779210262dd82dd2602338cbd8a477d676b896efd22b3c52adf3c77"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 1619,
+      "extractionMs": 10383,
+      "durationMs": 18661,
+      "testdelta": {
+        "verdict": "PROVEN",
+        "evidence": "verified-fix",
+        "attempts": [
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1430,
+            "driverPeakKiB": 50164
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1404,
+            "driverPeakKiB": 50148
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1382,
+            "driverPeakKiB": 54556
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": true,
+        "baseline": {
+          "status": "complete",
+          "durationMs": 5185,
+          "driverPeakKiB": 135908,
+          "code": 0
+        },
+        "augmented": {
+          "status": "complete",
+          "durationMs": 6004,
+          "driverPeakKiB": 136364,
+          "code": 0
+        },
+        "variants": [
+          {
+            "patchedSha256": "c726241275eb47333efceda6b92f8d840e4adb3c9b0b27df0583e04929ca4070",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "87758f2f66030fe24e339b79404f835ca25bff958ed254e9961c8e22386c6fde",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "53fdb540e07065163d1f1b34396d9abed52e03e8fbd356970fd55fe08be457c9",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "d04ba9dfbe7fae6eea8b17e73d9afeb42604dec4db732b4ae481ef6923e38509",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "ae93e56cd0bb7c1874c4ad9a5b4a3a43a339b8e421b5d3fce95948033b4c028c",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "bbbee503af5f0c934029055cc050c0a21ba5ec7ed8262f9dd54c082894a1bf5e",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "1cd9e134dcb202458335347d7cb1b0da7cc768959cd0b4074e296d90bbd3b121",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "28a207eb945c638c24bea86fd53225ed1c3cf804ed28e9d28f7655d24c703113",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "9105ca09758f2fed4eaf20348174047933157ab9df3cc8e4fa1d5f850f266316",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "e3a435100cae9c8d9d249eb90175eda81a78b484044d5bbe6c3b48197f19bd56",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "104b442421d879a93b575e8eb6159bd5a12fcd5c22f097125f7277a35d365f68",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "e9c004e9469aacd95aa70733e74ea81a16921ef43eed38bde28355660c5aa8f1",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "670cff1027dd621985891bbb0f9287701b2aa6778e9a4d091377d922a67f4ab8",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "12d46a89e8653ce4f06779c3ef6d6c459b5df054d2d6939307032d3db142ffde",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "701ce9335d121b75080559553a6a5b8bf5299c1188d3973f9ec04f31bb7e5073",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "0d6b0e42b453eb595c30e899bcc24e2ff83108271563bc77e5ae308658578540",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "309b71ba61c0a6a52f56ad9a35ca50b815be5b87f3ea95997c0118d16c753255",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "d9b2ca8619429cbc953e58034a6a6256a1fe94daa5b3b7fd1c6e80b0eec9f4ff",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "0b04c9eb19f090a2bd58f432e259d35664753b1fc26d8a01582865fd241899ae",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "6b2dcf8ce800902829a6bc2f2296288c78b191d5b757a22ae638b82b3d11a80b",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "0a3e5e3c549c293dd07e826c77ed6bda38932d47f49051d3606f52fbb39c55b7",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "b0b370af86efe4f3a147ca74e5973694d886f12ebc59d01ac4ce1995dbb8a350",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "89aab8009726fa2d6b95c8e9115149055d916ede7566317d750491766c15fa3e",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "array-step",
+      "source": [
+        "4e541dbb6222cac88cb7a9290164cf13b254855a589f824b3447e633d3be24b6",
+        "a196d41fa2c9abbe017f41534218c5438f56f1fcd5766c665262fbbcc9c25b99"
+      ],
+      "tests": [
+        "faff947a6a076dd4b31edfc384221f59d3aeb623fe4a9229f6707c9f28831704",
+        "1c2b1572e4282081a4bb593cc3286a8f8e01c5fe9e310f1d89047d4012288b2c"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 2077,
+      "extractionMs": 10295,
+      "durationMs": 49248,
+      "testdelta": {
+        "verdict": "PROVEN",
+        "evidence": "verified-fix",
+        "attempts": [
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "b45c67caa0f7f371981b4ea5f7cb5b85fda1093c3c7291155d99eff2ae06ab6b"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1888,
+            "driverPeakKiB": 50388
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "b45c67caa0f7f371981b4ea5f7cb5b85fda1093c3c7291155d99eff2ae06ab6b"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1703,
+            "driverPeakKiB": 50244
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "b45c67caa0f7f371981b4ea5f7cb5b85fda1093c3c7291155d99eff2ae06ab6b"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1655,
+            "driverPeakKiB": 50516
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": true,
+        "baseline": {
+          "status": "complete",
+          "durationMs": 22605,
+          "driverPeakKiB": 130484,
+          "code": 0
+        },
+        "augmented": {
+          "status": "complete",
+          "durationMs": 17002,
+          "driverPeakKiB": 132292,
+          "code": 0
+        },
+        "variants": [
+          {
+            "patchedSha256": "be90d43c69cbc96847fa074888e1856851bb3bcd62bf73ecfd238e3ac06e6855",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "a791098a01392ef1c056a36711787ecb66b5ab52a958a0e1482c437c17c57ebe",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "7ce0f14aae465b792543bcab1ade6b1c7fac981b89f76b05b9e2d8bc74341a4c",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "8c2e2cc0435b3c0753d8e169dfe0324694391472bee1bb81a57d00cf25c8ff31",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "09f79455834f9ddf31f53619022cb97b88b0015d74a9a5124ac7474a92e83f0f",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "a3e3d66c61d1d9bfbb39bd86e62a28e366b7c5b91b90175815157741fc0092a3",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "3654802c15a605235c631ace16fb874f7485828f43edd95734cda9e8d2ca6f58",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "4b5c97278b8cbeac060666bfcdf9213e309d57193c5e755d47fad7addc584025",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "364e8d947a72a19329bfa70c400303dd889585fb475d53d2c82afe8e05711fd7",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "1ceab6a2531e3e973d3fa8dd0dc694fc4cadade226bf0f7b29c9f840cdbe0892",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "12e6e5b91287b1817d4fa54c74cd2664ebb8ec84cea3e7543e97ad69d7d35fb6",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "71ca22e11c4bfb85906b2128168b6e3612955bfc7aef389878c7ed4dbbdb0f2d",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "4c62383c8da2733138596c42813964f8812bc6740a1d607d280a87d7113bf129",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "da24b0b9e5747162c38e5827a4c1ecdebed13ec7d6adad7a4478f68b1c7438ab",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "201644eba14d3d5dadd0c627f8eda5bda886f5538a42a388f651ac31b9d2b18a",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "3bf162a5eaba2b1686a4140a555075dd9a5e1b22e4aa58c0b4f799ce0b364d64",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "c58d5d168d6d5fe93db0a13f3aa71bae321a50f13a2c6ea1aca702f8cd462eb8",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "c1be1a72ae291dd1869f03669a3e672bdb80f6d6fd0bd7054b111032bf6149ba",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "0cb0f471976df87d48c0ce803840ea18302c00898ec876124917b228656e6a9c",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "eb4b24a9a41f9440f0e28376f90ca26f60103c10ac073b8addd5f58ed20e812a",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "8b37e6220007c2b946771e54168fcf1409ced43908c69b53270c6ea8d1b47c16",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "b3db1de4b9e7c7ad4f0203600b0a0f7e4fea6aaa601af15fbddc0804e3f7ab91",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "6ee108c776aa0089e47013838ff73327339385dcdd9672384f68aaf05b7bbcf9",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "5593de7c34dbee1b656fcf0b28ef8b25625fe00e4811087e83b24e07eec03501",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "15f2e82ef02ae847ec055b97d147ea2a9ec507cce605d9cd90b4a69ed733b2ca",
+            "baseline": "inconclusive",
+            "augmented": "inconclusive",
+            "raw": [
+              "Timeout",
+              "Timeout"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "2c4bb99f375a100b3b29532086013e27c83e42ee189ccfdf24584f19e1c18426",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "7f4f7545940deb66a506f524e4b74e83efd3c9c0802a3c26fa331c811ab67f55",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "a57ada7ff12f281c66a28bdae2fa97a0bf087040256bfe6a62dd349e15eccb84",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "ec3e5de57aa0f27c503df8b861a94d05cdf0fe96ee48c809e3fff7998ac55d67",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "8a84db37c85e829e7c215ab3b3c1113b6d691f677680e7e91dbfc1568f1c30d5",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "25ec121721cdeb7c73ccb8ca4cd274cc3458a65134a3a6237a11dae75985d64e",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "6ef55dd48f916dff08244397dff81db60dc53212e3f3f61c67f787e15dabff23",
+            "baseline": "inconclusive",
+            "augmented": "inconclusive",
+            "raw": [
+              "Timeout",
+              "Timeout"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "2ea66545737dad1cd1e528d14b7c230ef55020730be16008ee96cc4d8fa2e132",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "url-directory",
+      "source": [
+        "e68fe52ae6775b7e211a88025be3f926fc57304fbb57cd8a30694440a3de0767",
+        "cfda3d979c4bd0f230df0e1d7ca9e0be7a4eb27f5864c28b382f797879c3b43e"
+      ],
+      "tests": [
+        "4fa435f209b6ff6287f9574f12897faab136d001ee86bbd3810f789bef570ca3",
+        "523a37e0e79650818a22da62b6e4d6b964aa11677097c836e3b72364d1087de7"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 5370,
+      "extractionMs": 3131,
+      "durationMs": 39960,
+      "testdelta": {
+        "verdict": "PROVEN",
+        "evidence": "verified-fix",
+        "attempts": [
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "a996051c86e9f4b4ef51eb471600a430087145dcbb11e47dfd0a924cc9afe446"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 2330,
+            "driverPeakKiB": 46324
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "a996051c86e9f4b4ef51eb471600a430087145dcbb11e47dfd0a924cc9afe446"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 2621,
+            "driverPeakKiB": 46456
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "a996051c86e9f4b4ef51eb471600a430087145dcbb11e47dfd0a924cc9afe446"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 2695,
+            "driverPeakKiB": 46244
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": true,
+        "baseline": {
+          "status": "complete",
+          "durationMs": 13918,
+          "driverPeakKiB": 128528,
+          "code": 0
+        },
+        "augmented": {
+          "status": "complete",
+          "durationMs": 9751,
+          "driverPeakKiB": 129056,
+          "code": 0
+        },
+        "variants": [
+          {
+            "patchedSha256": "1f40f2fbe138cfec37d599f20459b30826463f4e18f11d594cd8d041b7e66a7b",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "142c95d81676c5df84013df9dbfa5958be0930b45fb16b03401e99fcd5f131b1",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "892dff6475298442c266278e9e2fe00caa3cdcf78f49e3ed15332d5b0ee0ddb2",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "74d935ae1674dd8b11ac2c1149956a65726673a938c918b58292c785b4bc5698",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "f023e2720125a456a5e7ab2e7682b421e6777515cacc7009371b23869689a36e",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "d3578862514196a82008f94a76f7012f02c25688714660f7effe7246a1a83f3b",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "657bdf233c52ec85f357f0554f341371a45759b79b0c175926c5c427ebd712ab",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "e59fa46f1df588ca97ec8569e09d1ad5c011ba418be2d66a0257773d983eae90",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "6b89687add2e0ea19df28aee69a3f3496d56174f15b714f78851b4474633d0a6",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "03fad5a903f5f4f3f589b437531c06d206df5a2948fd55144eb26fd20e90097a",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "d6a21bf48b3beaac353af6ae401b79aeafb32f41750ff42ab77e022e6f491b84",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "055b0b4a9f3cf6f17beb45a2ea541c5afe4d17d7c14a86cd81b02023efd410fb",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "2d2b9a6c63e2bc7179fef39ee46a06234e197c1913bc3c0e2b2c617d8377d0a1",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "c1f13a943cf4510d5fdd90e3f2158b373e91f41ac95b9c815e3695a4cb88e7df",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "url-port",
+      "source": [
+        "31b56537ccccdbc289a10c82e60ef7abd9d09a04a21c6c93de9ff0d10659ca18",
+        "02beb408599c10a233b90117c60253f76be7d7316dbf27a3f50858032ab5fd51"
+      ],
+      "tests": [
+        "dc4c3ea8236bc27e6c7f3aa33ff9bd0dd8461009869153819dd763f8fe11d801",
+        "83823f21440f35b4d482a9a4de5f58a4598fa8559f90e195818e6b9a32c613f4"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 1557,
+      "extractionMs": 1446,
+      "durationMs": 26474,
+      "testdelta": {
+        "verdict": "PROVEN",
+        "evidence": "verified-fix",
+        "attempts": [
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 6161,
+            "driverPeakKiB": 45340
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 2702,
+            "driverPeakKiB": 45552
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "768210ae7c032da81fcd5e3c80f5eed186e7686526c0a81021787a198f44ae85"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1872,
+            "driverPeakKiB": 45468
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": true,
+        "baseline": {
+          "status": "complete",
+          "durationMs": 4598,
+          "driverPeakKiB": 162988,
+          "code": 0
+        },
+        "augmented": {
+          "status": "complete",
+          "durationMs": 6410,
+          "driverPeakKiB": 156720,
+          "code": 0
+        },
+        "variants": [
+          {
+            "patchedSha256": "1578f6a70db0b94224ffdbe557a65325513d700ca688293730c5bc4a936e09ca",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "1ef5a8d53cc3b2930b62424e541dcd1ec81c0b947172a0f340415e4ca5ccd092",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "d3383cb190c4e6a84c183e3b4ecb3abe644fbd625f484dec48ab788538e1d7b9",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "5e91aa465a45aa5d337a26bbff8dce787f5c0c22bc4480bb3e90776a14335968",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "14dd145dd89ab9c051460a4c57ce770912e70ac95bdea4f79eb3336dc6394371",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "bd86a06ee3292885052e3f8e94222962e82d3c045b079e6edd17b849447065d8",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "b64b882bbfaa577fbf0da5186c29ecf673bf4a38d359f2d54264e74db7c093c0",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "71f95d94011bef51b3b312a16df254bab8849a384a101394261325d3ec7dae5b",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "472a0effd2032fcaeac4fa6931df56141374f6d06949feb19c93107a847c2e3b",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "5894786c3e0d01e7939ff5fd7e1890c93dcaec0e1f3104ca2000be9e13e9e550",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "a5916fc55e6d7e8395186b8f637daf3f22648abea2f707db11245108bf7078ac",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "d8a6f391db1059eb484eaf5378fab32682a17a99e5326f5eedf13736f65c4583",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "36cf5f8a8a3b98102fe8e478d8f5835b4b660d41a3ec388c32ea101d97a4f4f4",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "094cf9b85eb6d1a26bb91cc695c02de8a4bc055987b72bed48f6e1301cf1b637",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "caff368959d324ab5d3694b9ba7e36afa59f17bbd121ee7990d6120ddd71aae8",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "ade880ad9db5dd1f3ecc09cef4873e51787757d52872c4253a382ad0cd3d45c6",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bytes-subunit",
+      "source": [
+        "b8fb16ded411603db3a7f68f2dc290366f93de722ac80f41c804aad5ee67edd7",
+        "3a53b5a17500c751a9a9f8c44ad758aa4518eee79f506ad50fd517b770a6ba51"
+      ],
+      "tests": [
+        "ec471fa061987cb692cf9f0f47014b3e78de2692f65e143f6033c3f6dc0a2798",
+        "5b7c149cb7afcf5dce02a119cdfa51beebd6d10bc2a0a25dac732b1b8e0c1709"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 2699,
+      "extractionMs": 561,
+      "durationMs": 24418,
+      "testdelta": {
+        "verdict": "PROVEN",
+        "evidence": "verified-fix",
+        "attempts": [
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 4997,
+            "driverPeakKiB": 45424
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 2600,
+            "driverPeakKiB": 45648
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "3e3ae376f025bbd30bb67006a2ffb64d51aa62a57202ab900ff3debb4ab4afb9"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 2729,
+            "driverPeakKiB": 45420
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": true,
+        "baseline": {
+          "status": "complete",
+          "durationMs": 6007,
+          "driverPeakKiB": 119908,
+          "code": 0
+        },
+        "augmented": {
+          "status": "complete",
+          "durationMs": 2819,
+          "driverPeakKiB": 130284,
+          "code": 0
+        },
+        "variants": [
+          {
+            "patchedSha256": "04011decf01af9482f8e65eada6bfd80c217bdff7f10787747674f20796760f6",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "4e089c517b71968cc07b4e3119b768c62cc79acf62827f07ef925ed093bd2990",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "e340d09f693cb36ccc3d3087e3261214be0b3b220a683da3e1c8460d6d9639d1",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "4d422373a3a32d5e31bcb695bb0085066b1628728a41036b2421ce271d1f5643",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "c6d4732beb825577e922b0ca5d7bdece2e5a193403994b09940e55d1543e1e21",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "7351545ee322511f4f1783a85007aa52eb2bb0e0cbdb3f433180efbfe1d2f006",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "31dd9abf01c808a7e64b44b7519df53f73c3564bc7e5c6bba9a2788e4a874dbe",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "c16fd4314084dddd0152ad49a56c6f8ce93d20fb612fa7ac1751f6bb1880da71",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "a80d48dc4b1e217629dc388b3c5eb609ce2b9e633f968474a48df1d4fe29b597",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "e91f52b64d4fd76a3d1e8758e958568bafc93468fcf848c9fd58d101a3f137ca",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "43dc11200db4d1d8ac80d6eaf17e904e33ef11a4ea3c09516a47c4d417e19eff",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "a24560fbbcec972a26e860242a13184832d89d5fc0dadcbd460774b38a031814",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "8dcb4a614d748690c1f711b1f298294ff1092a460ede30e770a2ed5762ba1a5f",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "9641c16dd45a631db6170775a41e35f1a4606feb8355dd109c408411028e6c5c",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "1f40d4ca34c866c5a45634629bed50dd65adc7b44e5e527da299e07a74342384",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "42ef825fcae3df5c1d9939d59d566248dd651c9e3973575c6fe2a14d59fffab5",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bytes-carry",
+      "source": [
+        "3a53b5a17500c751a9a9f8c44ad758aa4518eee79f506ad50fd517b770a6ba51",
+        "5373a195e61aa867aab26b344f947de69302336492c607467135432761656c11"
+      ],
+      "tests": [
+        "5b7c149cb7afcf5dce02a119cdfa51beebd6d10bc2a0a25dac732b1b8e0c1709",
+        "9e75e7bbf24d92cb1c64088c82c439f1abb395c1df01a36bcb2968bc0f3b1615"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 923,
+      "extractionMs": 467,
+      "durationMs": 12527,
+      "testdelta": {
+        "verdict": "PROVEN",
+        "evidence": "verified-fix",
+        "attempts": [
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1117,
+            "driverPeakKiB": 45736
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1318,
+            "driverPeakKiB": 45568
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "7222383191a092e1782a42caf4a4ab7f8ee88d69a31a03b46c2ded625fe99832"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1128,
+            "driverPeakKiB": 45488
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": true,
+        "baseline": {
+          "status": "complete",
+          "durationMs": 3272,
+          "driverPeakKiB": 130372,
+          "code": 0
+        },
+        "augmented": {
+          "status": "complete",
+          "durationMs": 3678,
+          "driverPeakKiB": 129612,
+          "code": 0
+        },
+        "variants": [
+          {
+            "patchedSha256": "e22969a7966d1729a7ef97327e4b2f1539a93f11f1648289fec61a748f18488b",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "ecfd0808bfba2307622e917d3b22081b5b40448960a9553cad55a5ffd1e6f5f7",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "f395cd569bff7a14a70a868119cd384b62b294cdd7cd562585a131992c739210",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "050fef12fea54ab7b7cf95941776aa2c83fb17f47922a3ef75877e5a32c0ae11",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "eec0aefdaadca9cf4442a21855180746e7e64e97756fdd09fceae7c6af6502cf",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "3d6bac17177b579db65286099446e6b476e8c5f609c272fe2bada76a7068e8aa",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "f09d76c71de2187def28c2978ad5eaa17d9eb36910582dad56c7d742eb97b321",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "4903d42ec1516878268d3ff8ed1f616a0d33e9dd9b82a99c74466c89869441cd",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "b9186538e98cc9182809b274c61504bf53a95dc02e82c181bf3be0c91d69172c",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "4b4ea0cf663c57785b8e37e7670eb5523bb43bef04bf1473b39715e3d5b449d7",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "5d4fabc23a1671858aacc8210a273463af0d4cdcf1b6a958ba2c673ce91e79a6",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "068dfda8a0e88450bea0a0e6582537ebef52ea044ffb3baf0d60aad3cb46347a",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "a549d20be6a66fdc32f6b30a5d0571c2e8339fc5a2aba6de95b18147ac955921",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "24ebf5db97557151305254ce4a7388a1d5644abf9d72e56e981056763fce0439",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "0526f1042fb4e343c8c3ce94c21364282e6e5a121bd0bdda48c3087d9961b188",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "873b7f4078d9e4bceea74a195994e9cd3dc1bdf25da412b178255f7ad7f13cc6",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "c1dcb7c7f03a0c961eae5e2b88639b9aca055ad0b102157e11497ab47f486bde",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "ef589cb3d98647cb87a15103c6962b7faeb9f6e818205ab08fcbe99b2fbd9e57",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "round-floor",
+      "source": [
+        "5bff8b382f6d794f3dcc48edc40e2f03a1783fda5098d300601dbca045e69f94",
+        "4bef3d591212f909d2b5774c7d00f3acd0d3857d17aca4d8c3bfcaca144fef18"
+      ],
+      "tests": [
+        "02c288e3c27eeef678b2f56a263d2a29b56444eb8099b2630f95f81b5ad0a336",
+        "d052aa8dc1a8f9b8f45815e2eebd0c615b8de0d8149148488a3440800351cb21"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 1191,
+      "extractionMs": 492,
+      "durationMs": 12367,
+      "testdelta": {
+        "verdict": "PROVEN",
+        "evidence": "verified-fix",
+        "attempts": [
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1210,
+            "driverPeakKiB": 45632
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1363,
+            "driverPeakKiB": 45700
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "assertion",
+              "exception": null,
+              "actualSha256": "f288492a9c07f8b706231c7034c9e3137037504783bd9e40a579a221ea18fe2f"
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1252,
+            "driverPeakKiB": 45608
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": true,
+        "baseline": {
+          "status": "complete",
+          "durationMs": 3117,
+          "driverPeakKiB": 130140,
+          "code": 0
+        },
+        "augmented": {
+          "status": "complete",
+          "durationMs": 3184,
+          "driverPeakKiB": 129712,
+          "code": 0
+        },
+        "variants": [
+          {
+            "patchedSha256": "bc3edd52648fa2c2c87ae7f7e63a1603012cd6ad1b00989f91030e2c86c2b50d",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "43a29d4e7f39fa1a1a62a30f7f237de15b9229d03454cf17ad8f7ff815a45d6d",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "34b5a1382cf8956a45b98d577749f514079a65f91d44197609859c9a5569cafb",
+            "baseline": "passed",
+            "augmented": "assertion",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": true
+          },
+          {
+            "patchedSha256": "ccce2739b3094e04d004517bb2bd2678799c08816a82a9da8cc0d1bdb416d078",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "1a0c437d571b8fdc26757bcddcfe76f0893715f894494e417e1df3cd887c0ccb",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "1f8a309118d2ed13d8c9d1ab4ce3e8a918e53e1941402cadf65bc4b6e91cbe93",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "ecd94b68977e5d82b95dc216ce2de63746a1e55fa494af12808d4bc11320de99",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "ae4935508951f82023799ab82ccecdcb0bbd6fab4521891bf88126913e249524",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "2d977da0b51f68bf58e69c8b5f0ff7a70d45481fdc2a3f4f048c459ef54585cd",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "35b9b224fa9fd6733bd43e3173a4db5bfef2e42af4ce6778a059efadc38c18c0",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "914e7083ca251b86c6f9ec419c3bea2dbf0d95dd7c92f5bc3dcaa5a6be73d88c",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "1e7e73cd955f96a485b6c8a4f623bfeb3b5b9ce425b30cf39b64551773c0247a",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "546898773da2c71695aab62669413616c58ceaecb3a2f1d47ef7b37bfaa316f3",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "6e59856d58d23849e8f5cb6c6b0e7ff0c09796ee3d1e6436bae3eacd81462be4",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "d8d7220a4b8b9c19bdb52de1889fa1029689f887217703a592100ad6a5db14ff",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "766635714e9b3b3c9c06ef3f53a82bfc506c9347cbd59f84bef9c56d2fcb1304",
+            "baseline": "assertion",
+            "augmented": "assertion",
+            "raw": [
+              "Killed",
+              "Killed"
+            ],
+            "regression": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "round-large",
+      "source": [
+        "ed12d10cd6a1471fca680a505e6d076e4e88793ce56ee9e49a1444b3d5fd1284",
+        "e445c83632f8f0aa61fc9cd7eaf59a0da0729773187f4f26c5a110ed87878ef0"
+      ],
+      "tests": [
+        "a4ebcc965d1a73f8c6c1d5e0cefdcfc161cebec21ddb87579a81cb303f8ad78a",
+        "35eabedb005b3a8cee1e23a149f8a370af351d6bf3e9ca7f7b335a0521a6a54a"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 878,
+      "extractionMs": 445,
+      "durationMs": 9024,
+      "testdelta": {
+        "verdict": "PROVEN",
+        "evidence": "inconclusive",
+        "attempts": [
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "error",
+              "exception": "RangeError",
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1256,
+            "driverPeakKiB": 45616
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "error",
+              "exception": "RangeError",
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1320,
+            "driverPeakKiB": 45572
+          },
+          {
+            "verdict": "PROVEN",
+            "before": {
+              "name": "regression",
+              "status": "error",
+              "exception": "RangeError",
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1258,
+            "driverPeakKiB": 45580
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": true,
+        "baseline": {
+          "status": "complete",
+          "durationMs": 1590,
+          "driverPeakKiB": 130020,
+          "code": 0
+        },
+        "augmented": {
+          "status": "complete",
+          "durationMs": 1539,
+          "driverPeakKiB": 129824,
+          "code": 0
+        },
+        "variants": [
+          {
+            "patchedSha256": "a66434fafb9e3c9d5b68c1d2d2e6775a4c0c64d3e140634d76afd007ea4e2a3a",
+            "baseline": "passed",
+            "augmented": "inconclusive",
+            "raw": [
+              "Survived",
+              "Killed"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "1b317b5dc2967a7dc5cc91b8be3e14f2d7fdc568b64b2a6e0ffbf5355de84f02",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          },
+          {
+            "patchedSha256": "c95b65d2a8c3ca8fe6bc74598ddb277b51cbd8dd6e9ff442b58c6f2b1c456160",
+            "baseline": "passed",
+            "augmented": "passed",
+            "raw": [
+              "Survived",
+              "Survived"
+            ],
+            "regression": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "versions-docs",
+      "source": [
+        "ffe72a48f02f262c83749b25d9c36bbc702b82b3e3b8e553fdc4bfe74bf30904",
+        "ffe72a48f02f262c83749b25d9c36bbc702b82b3e3b8e553fdc4bfe74bf30904"
+      ],
+      "tests": [
+        "a59d5a7a8c0129601334b50bdfaef9462f6a615d8ce39be4b8928ba82513eb9d",
+        "a59d5a7a8c0129601334b50bdfaef9462f6a615d8ce39be4b8928ba82513eb9d"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 810,
+      "extractionMs": 516,
+      "durationMs": 5511,
+      "testdelta": {
+        "verdict": "WEAK",
+        "evidence": "passed-both",
+        "attempts": [
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1146,
+            "driverPeakKiB": 45684
+          },
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1182,
+            "driverPeakKiB": 45476
+          },
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1223,
+            "driverPeakKiB": 45616
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": false,
+        "baseline": {
+          "status": "no-hunks",
+          "durationMs": 0,
+          "driverPeakKiB": null,
+          "code": null
+        },
+        "augmented": {
+          "status": "no-hunks",
+          "durationMs": 0,
+          "driverPeakKiB": null,
+          "code": null
+        },
+        "variants": []
+      }
+    },
+    {
+      "id": "array-docs",
+      "source": [
+        "9befb23a365d3e05d3ff6019a3a97ced470e4e487c04047e8ba4536f12dfb340",
+        "9befb23a365d3e05d3ff6019a3a97ced470e4e487c04047e8ba4536f12dfb340"
+      ],
+      "tests": [
+        "dfb9c8e3a779210262dd82dd2602338cbd8a477d676b896efd22b3c52adf3c77",
+        "dfb9c8e3a779210262dd82dd2602338cbd8a477d676b896efd22b3c52adf3c77"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 1443,
+      "extractionMs": 6867,
+      "durationMs": 5807,
+      "testdelta": {
+        "verdict": "WEAK",
+        "evidence": "passed-both",
+        "attempts": [
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1105,
+            "driverPeakKiB": 45560
+          },
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1080,
+            "driverPeakKiB": 45588
+          },
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1109,
+            "driverPeakKiB": 45456
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": false,
+        "baseline": {
+          "status": "no-hunks",
+          "durationMs": 0,
+          "driverPeakKiB": null,
+          "code": null
+        },
+        "augmented": {
+          "status": "no-hunks",
+          "durationMs": 0,
+          "driverPeakKiB": null,
+          "code": null
+        },
+        "variants": []
+      }
+    },
+    {
+      "id": "url-version",
+      "source": [
+        "02beb408599c10a233b90117c60253f76be7d7316dbf27a3f50858032ab5fd51",
+        "02beb408599c10a233b90117c60253f76be7d7316dbf27a3f50858032ab5fd51"
+      ],
+      "tests": [
+        "83823f21440f35b4d482a9a4de5f58a4598fa8559f90e195818e6b9a32c613f4",
+        "83823f21440f35b4d482a9a4de5f58a4598fa8559f90e195818e6b9a32c613f4"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 733,
+      "extractionMs": 364,
+      "durationMs": 4947,
+      "testdelta": {
+        "verdict": "WEAK",
+        "evidence": "passed-both",
+        "attempts": [
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1067,
+            "driverPeakKiB": 45872
+          },
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1029,
+            "driverPeakKiB": 45588
+          },
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1091,
+            "driverPeakKiB": 45760
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": false,
+        "baseline": {
+          "status": "no-hunks",
+          "durationMs": 0,
+          "driverPeakKiB": null,
+          "code": null
+        },
+        "augmented": {
+          "status": "no-hunks",
+          "durationMs": 0,
+          "driverPeakKiB": null,
+          "code": null
+        },
+        "variants": []
+      }
+    },
+    {
+      "id": "bytes-version",
+      "source": [
+        "5373a195e61aa867aab26b344f947de69302336492c607467135432761656c11",
+        "5373a195e61aa867aab26b344f947de69302336492c607467135432761656c11"
+      ],
+      "tests": [
+        "9e75e7bbf24d92cb1c64088c82c439f1abb395c1df01a36bcb2968bc0f3b1615",
+        "9e75e7bbf24d92cb1c64088c82c439f1abb395c1df01a36bcb2968bc0f3b1615"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 752,
+      "extractionMs": 381,
+      "durationMs": 4868,
+      "testdelta": {
+        "verdict": "WEAK",
+        "evidence": "passed-both",
+        "attempts": [
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1039,
+            "driverPeakKiB": 45720
+          },
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1023,
+            "driverPeakKiB": 45816
+          },
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1046,
+            "driverPeakKiB": 45504
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": false,
+        "baseline": {
+          "status": "no-hunks",
+          "durationMs": 0,
+          "driverPeakKiB": null,
+          "code": null
+        },
+        "augmented": {
+          "status": "no-hunks",
+          "durationMs": 0,
+          "driverPeakKiB": null,
+          "code": null
+        },
+        "variants": []
+      }
+    },
+    {
+      "id": "round-version",
+      "source": [
+        "ed12d10cd6a1471fca680a505e6d076e4e88793ce56ee9e49a1444b3d5fd1284",
+        "ed12d10cd6a1471fca680a505e6d076e4e88793ce56ee9e49a1444b3d5fd1284"
+      ],
+      "tests": [
+        "a4ebcc965d1a73f8c6c1d5e0cefdcfc161cebec21ddb87579a81cb303f8ad78a",
+        "a4ebcc965d1a73f8c6c1d5e0cefdcfc161cebec21ddb87579a81cb303f8ad78a"
+      ],
+      "checks": {
+        "before": {
+          "control": "passed",
+          "baseline": "passed"
+        },
+        "after": {
+          "control": "passed",
+          "baseline": "passed"
+        }
+      },
+      "setupMs": 751,
+      "extractionMs": 356,
+      "durationMs": 4816,
+      "testdelta": {
+        "verdict": "WEAK",
+        "evidence": "passed-both",
+        "attempts": [
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1054,
+            "driverPeakKiB": 45732
+          },
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1001,
+            "driverPeakKiB": 45536
+          },
+          {
+            "verdict": "WEAK",
+            "before": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "after": {
+              "name": "regression",
+              "status": "passed",
+              "exception": null,
+              "actualSha256": null
+            },
+            "durationMs": 1009,
+            "driverPeakKiB": 45692
+          }
+        ]
+      },
+      "stryker": {
+        "eligible": false,
+        "baseline": {
+          "status": "no-hunks",
+          "durationMs": 0,
+          "driverPeakKiB": null,
+          "code": null
+        },
+        "augmented": {
+          "status": "no-hunks",
+          "durationMs": 0,
+          "driverPeakKiB": null,
+          "code": null
+        },
+        "variants": []
+      }
+    }
+  ]
+}
