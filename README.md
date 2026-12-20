@@ -10,7 +10,14 @@ Local CLI for JavaScript and TypeScript. No account, API key or model required. 
 
 ## Try the demo
 
-Use Git and Node.js 24.12 or later. MissedCase is distributed through GitHub. Avoid fetching an unverified package from npm by name.
+Use Git and Node.js 24.12 or later. Install [MissedCase from npm](https://www.npmjs.com/package/missedcase) in an empty directory to try the demo.
+
+```sh
+npm install --save-dev --ignore-scripts missedcase@1.0.0
+node node_modules/missedcase/examples/coupon.mjs
+```
+
+To run the same example from source, use the release tag.
 
 ```sh
 git clone --branch v1.0.0 https://github.com/DevModee/missedcase.git
@@ -37,12 +44,12 @@ These are excerpts from the demo. The percentages describe **one synthetic edit*
 
 ## Use it in a project
 
-From the root of a trusted Git repository, install the [pinned GitHub release](https://github.com/DevModee/missedcase/releases/tag/v1.0.0). Commit the lockfile to keep the archive integrity check on subsequent installs. For manual verification, compare the downloaded archive with the release's `SHA256SUMS` before installing the local file.
+From the root of a trusted Git repository, install the CLI and commit the lockfile to preserve the integrity check on subsequent installs. For manual verification, download the [GitHub release](https://github.com/DevModee/missedcase/releases/tag/v1.0.0) and compare the tarball with `SHA256SUMS` before installing the local file.
 
 ```sh
-npm install --save-dev --ignore-scripts https://github.com/DevModee/missedcase/releases/download/v1.0.0/missedcase-1.0.0.tgz
-node node_modules/missedcase/dist/cli.js init
-node node_modules/missedcase/dist/cli.js doctor
+npm install --save-dev --ignore-scripts missedcase@1.0.0
+npx missedcase init
+npx missedcase doctor
 ```
 
 Review `missedcase.json`, select the tests to treat as the original suite and add a separate [case and control](docs/configuration.md). Check the last commit or supply `--base`. Use `--worktree` to include uncommitted changes.
