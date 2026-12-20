@@ -151,6 +151,8 @@ describe.runIf(process.env.MISSEDCASE_VISUAL_TESTS === "1")(
       writeFileSync(join(root, "page.html"), html.replace("Build a birdhouse", marker));
       const result = await runVisual(root, config, dir);
       expect(result.status).toBe("inconclusive");
+      expect(result.reason).toContain("Viewport 360px");
+      expect(result.reason).toContain("private data");
       expect(JSON.stringify(result)).not.toContain(marker);
       expect(readdirSync(dir)).toEqual([]);
     });
@@ -188,6 +190,7 @@ describe.runIf(process.env.MISSEDCASE_VISUAL_TESTS === "1")(
           );
           if (path === "/redirect") expect(readdirSync(destination)).toEqual([]);
           if (path === "/fixture") expect(readdirSync(destination)).toHaveLength(6);
+          if (path === "/cross") expect(result.reason).toContain("external requests");
         }
         expect(requests).toEqual(["/redirect", "/fixture", "/cross"]);
       } finally {

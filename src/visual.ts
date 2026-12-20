@@ -277,7 +277,11 @@ async function checkView(
   config: VisualConfig,
   view: View,
   dir: string,
+  progress: (hint: string) => void,
 ) {
+  progress(
+    "Chromium could not prepare the viewport. Check the installed browser and available resources.",
+  );
   const context = await browser.newContext({
     viewport: { width: view.width, height: view.height },
     serviceWorkers: "block",
@@ -289,6 +293,7 @@ async function checkView(
   });
   try {
     context.setDefaultTimeout(3500);
+    context.setDefaultNavigationTimeout(10000);
     let interrupted = false;
     let loaded = false;
     const documentURL = "http://127.0.0.1/fixture";
@@ -323,6 +328,9 @@ async function checkView(
         document.documentElement.dataset.blocked = "true";
       });
     });
+    progress(
+      "The synthetic document could not load. Check inline scripts and browser startup time.",
+    );
     const started = performance.now();
     await page.goto(documentURL, { waitUntil: "load" });
     await page.addStyleTag({
@@ -330,6 +338,7 @@ async function checkView(
         "*, *::before, *::after {font-family:Arial,sans-serif !important; animation:none !important; transition:none !important;}",
     });
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    progress("Check that the capture test ID names a visible element marked data-missedcase-safe.");
     const crop = page.getByTestId(config.capture).and(page.locator("[data-missedcase-safe]"));
     await crop.waitFor({ state: "visible" });
     view.readyMs = Math.round(performance.now() - started);
@@ -341,6 +350,9 @@ async function checkView(
         view.readyMs,
         config.maxReadyMs,
       );
+    progress(
+      "Check the text and component test IDs and remove private data from the synthetic crop.",
+    );
     const text = crop.getByTestId(config.text);
     if (!(await text.evaluate((node) => node.childElementCount === 0)))
       throw new Error("Use a text-only element.");
@@ -365,9 +377,13 @@ async function checkView(
       node.textContent = value;
     }, original);
     if (config.form) {
+      progress("Check the form controls, numeric counter and crop after submitting the form.");
       await formChecks(view, page, crop, config.form);
       await capture(view, "form", crop, config, dir);
     }
+    progress(
+      "Use a self-contained fixture without external requests, navigation, popups or script errors.",
+    );
     if (
       interrupted ||
       page.url() !== documentURL ||
@@ -407,6 +423,7 @@ export async function runVisual(
   let browser: Browser | undefined;
   let home: string | undefined;
   let deadline: NodeJS.Timeout | undefined;
+  let expired = false;
   try {
     visualSchema.parse(config);
     assertPublicData(config);
@@ -455,12 +472,11 @@ export async function runVisual(
     const html = await fixture(root, config.source);
     result.fixtureSha256 = hash(html);
     deadline = setTimeout(() => {
+      expired = true;
       result.reason =
         "The visual time budget expired. Check the fixture for blocked interactions or increase visual.timeoutMs.";
       void browser?.close().catch(() => undefined);
     }, config.timeoutMs ?? 30000).unref();
-    result.reason =
-      "Check test IDs, the data-missedcase-safe crop, numeric counter and form. Use a self-contained page without private data, external requests or script errors.";
     for (const width of [360, 1280]) {
       const view: View = {
         width,
@@ -473,7 +489,10 @@ export async function runVisual(
         shiftsPx: { long: 0, empty: 0 },
       };
       result.views.push(view);
-      await checkView(browser, html, config, view, dir);
+      await checkView(browser, html, config, view, dir, (hint) => {
+        if (!expired) result.reason = `Viewport ${width}px. ${hint}`;
+      });
+      if (expired) return result;
     }
     const failed = result.views.some((v) => v.checks.some((check) => !check.passed));
     result.status = failed ? "failed" : "passed";

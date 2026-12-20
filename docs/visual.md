@@ -54,6 +54,8 @@ For the optional `form` step use a visible counter containing one to six decimal
 
 ## Reviewing and repeating a result
 
+Navigation can take up to 10 seconds. Individual locator operations have a 3.5-second default. Both share the overall scenario budget. If a viewport stops early, the report identifies the current step without copying browser errors or page text.
+
 The report records the plan and HTML digests, Playwright and Chromium versions, viewports, steps, numeric observations, screenshot dimensions and SHA-256 digests. Rerun the same command with the same configuration and HTML. Compare the two input digests, browser version and failing observations. Different operating systems and fonts can change pixels. A pixel change alone never fails this check.
 
 Missing browsers, unsupported sandbox settings, unreadable fixtures, missing targets, blocked dependencies, script errors, nonnumeric counters and exhausted budgets leave the run inconclusive. Inspect the reason and the last completed step. Use a non-root account with Chromium sandbox support. To repeat the browser integration tests from source, install the shell, set `MISSEDCASE_VISUAL_TESTS=1` and run `npm test -- tests/integration/visual.test.ts`.
