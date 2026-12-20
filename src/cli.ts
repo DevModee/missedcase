@@ -242,11 +242,13 @@ function output(r: Report, v: Flags) {
       ),
     );
 }
+let passiveHook = process.argv[2] === "hook";
 async function cli(args: string[]) {
   const {
     values: v,
     positionals: [cmd, ...rest],
   } = parse(args);
+  passiveHook = cmd === "hook";
   const root = process.cwd();
   if (v.version) {
     console.log(version);
@@ -402,7 +404,7 @@ try {
   process.exitCode = await cli(process.argv.slice(2));
 } catch (error) {
   const message = publicMessage(error);
-  if (process.argv[2] === "hook") {
+  if (passiveHook) {
     console.log("{}");
     process.exitCode = 0;
   } else {

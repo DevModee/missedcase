@@ -44,6 +44,34 @@ const config = {
   ],
 };
 const fixed = "export const accept = (h:number) => h <= 18";
+it("keeps hook errors passive with global flags before or after the command", () => {
+  const r = repo();
+  for (const args of [
+    ["hook", "--json"],
+    ["--json", "hook"],
+  ]) {
+    expect(cli(r.root, [...args, "--config", "../outside.json"])).toBe("{}");
+  }
+  const error = JSON.parse(cli(r.root, ["--json", "check", "--config", "hook"], 2));
+  expect(error.exitCode).toBe(2);
+});
+
+it("preserves JSON verdicts and exit codes when reading and replaying saved runs", () => {
+  const r = pair();
+  for (const [extra, code, status] of [
+    [["--min-score", "100"], 1, "failed"],
+    [["--max-processes", "1"], 2, "incomplete"],
+  ] as const) {
+    const result = JSON.parse(cli(r.root, ["check", "--diff", "--json", ...extra], code));
+    expect(result).toMatchObject({ schemaVersion: 1, exitCode: code, status });
+    expect(JSON.parse(cli(r.root, ["report", result.id, "--format", "json"]))).toEqual(result);
+    expect(JSON.parse(cli(r.root, ["replay", result.id, "--json"], code))).toMatchObject({
+      id: result.id,
+      exitCode: code,
+      status,
+    });
+  }
+});
 function pair() {
   const r = repo();
   r.commit({ "src/coupon.ts": fixed.replace("<=", "<") });
