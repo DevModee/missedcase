@@ -20,11 +20,13 @@ const counts = {
 const frameSchema = z.strictObject({
   ...counts,
   files: fingerprint,
+  discovery: fingerprint,
   errors: z.int().nonnegative(),
   matches: z.array(z.enum(["passed", "failed", "skipped", "error"])),
 });
 export const suiteOutcomeSchema = z.strictObject({
   ...counts,
+  discovery: fingerprint.nullable(),
   status: z.enum(["passed", "failed", "error", "timeout"]),
   reason: z.string(),
   failed: z.int().nonnegative(),
@@ -32,7 +34,16 @@ export const suiteOutcomeSchema = z.strictObject({
 export type SuiteOutcome = z.infer<typeof suiteOutcomeSchema>;
 
 function problem(reason: string, status: "error" | "timeout" = "error"): SuiteOutcome {
-  return { status, reason, total: 0, passed: 0, failed: 0, skipped: 0, failedTests: [] };
+  return {
+    status,
+    reason,
+    discovery: null,
+    total: 0,
+    passed: 0,
+    failed: 0,
+    skipped: 0,
+    failedTests: [],
+  };
 }
 
 function decode(stdout: string) {
@@ -139,6 +150,7 @@ export async function runSuite(
     passed,
     failed: status === "failed" ? failed : 0,
     skipped,
+    discovery: frame.discovery,
     failedTests: status === "failed" ? failedTests : [],
   });
   if (errors || total !== passed + skipped + failed || result.code !== (failed ? 1 : 0)) {

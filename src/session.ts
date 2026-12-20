@@ -210,6 +210,7 @@ export class Session {
         status: "timeout",
         reason: "Process budget exhausted. Narrow the suite or increase limits.",
         failedTests: [],
+        discovery: null,
         failed: 0,
         passed: 0,
         skipped: 0,

@@ -11,12 +11,13 @@ import { Summary } from "./node-reporter.js";
 function collect(summary: Summary, test: TestCase) {
   const result = test.result();
   const file = test.module.moduleId;
-  if (result.state === "skipped") return summary.record(file, test.name, "skipped");
+  if (result.state === "skipped")
+    return summary.record(file, test.name, "skipped", undefined, test.fullName);
   if (test.attempts().length !== 1 || test.options.fails) {
-    return summary.record(file, test.name, "error");
+    return summary.record(file, test.name, "error", undefined, test.fullName);
   }
   if (result.state === "passed" && !result.errors?.length) {
-    return summary.record(file, test.name, "passed");
+    return summary.record(file, test.name, "passed", undefined, test.fullName);
   }
   const error =
     result.state === "failed" && result.errors.length === 1 ? result.errors[0] : undefined;
@@ -27,9 +28,9 @@ function collect(summary: Summary, test: TestCase) {
     !frame ||
     resolve(frame.file) !== resolve(file)
   ) {
-    return summary.record(file, test.name, "error");
+    return summary.record(file, test.name, "error", undefined, test.fullName);
   }
-  summary.record(file, test.name, "failed", `${frame.line}:${frame.column}`);
+  summary.record(file, test.name, "failed", `${frame.line}:${frame.column}`, test.fullName);
 }
 
 export default class SuiteReporter implements Reporter {

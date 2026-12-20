@@ -24,9 +24,11 @@ export class Summary {
   skipped = 0;
   failedTests: string[] = [];
   matches: State[] = [];
+  #discovered: string[] = [];
 
-  record(file: string, name: string, state: State, position?: string) {
+  record(file: string, name: string, state: State, position?: string, identity = name) {
     this.total++;
+    this.#discovered.push(sha(JSON.stringify([local(file), identity, state === "skipped"])));
     if (sha(name) === process.env.MISSEDCASE_ASSERTION) this.matches.push(state);
     if (state === "failed") {
       this.failedTests.push(sha(JSON.stringify([local(file), name, position])));
@@ -37,6 +39,7 @@ export class Summary {
   encode() {
     const frame = {
       ...this,
+      discovery: sha(JSON.stringify(this.#discovered.sort())),
       files: sha(JSON.stringify(this.files.map(local).sort())),
       failedTests: this.failedTests.sort(),
     };
@@ -78,7 +81,8 @@ export default async function* reporter(events: AsyncIterable<TestEvent>) {
     }
     if (event.type === "test:interrupted") summary.errors++;
     if (event.type !== "test:pass" && event.type !== "test:fail") continue;
-    const { file, name, details, skip, todo } = event.data;
+    const { file, name, details, skip, todo, line, column } = event.data;
+    const identity = JSON.stringify([name, line, column]);
     const error: Failure | undefined =
       event.type === "test:fail" ? event.data.details.error : undefined;
     if (!file) {
@@ -88,11 +92,11 @@ export default async function* reporter(events: AsyncIterable<TestEvent>) {
     if (error?.failureType === "subtestsFailed") continue;
     if (details.type === "suite") {
       if (error && !skip && !todo) summary.errors++;
-    } else if (skip || todo) summary.record(file, name, "skipped");
-    else if (event.type === "test:pass") summary.record(file, name, "passed");
+    } else if (skip || todo) summary.record(file, name, "skipped", undefined, identity);
+    else if (event.type === "test:pass") summary.record(file, name, "passed", undefined, identity);
     else {
       const position = error && assertionPosition(error, file);
-      summary.record(file, name, position ? "failed" : "error", position);
+      summary.record(file, name, position ? "failed" : "error", position, identity);
     }
   }
   if (!complete) summary.errors++;
