@@ -1,0 +1,52 @@
+# CLI reference
+
+Run from a trusted Git root with Node.js 24.12 or later. Examples use the local binary from the [installed tarball](../README.md). If your shell lacks `node_modules/.bin` on its path, replace `missedcase` with `node node_modules/missedcase/dist/cli.js`. Use `--version` or `--help` to inspect your installation.
+
+```sh
+missedcase init
+missedcase doctor
+missedcase check --diff --profile quick
+missedcase report --format markdown
+```
+
+Skip `init` if you already have a [configuration](configuration.md). Review the selected files before executing project code.
+
+| Command | Effect |
+| --- | --- |
+| `init` | Create `missedcase.json` with test globs. A Vitest entry in package.json selects Vitest, otherwise Node. Existing files are preserved. |
+| `doctor` | Check Node, Git root, HEAD, configuration and local Vitest 5 when selected. Test discovery happens during a check. |
+| `review` | Print criteria and public interface as JSON. Add `--freeze` to save the approved review plan before checking. |
+| `check` | Execute configured cases, baseline suite, properties and eligible mutations. Save local evidence and record verified committed fixes. |
+| `report [MC-ID]` | Read the latest or specified local run. Choose `--format text` (default), `json`, `markdown`, `html` or `junit`. Output goes to stdout. |
+| `replay MC-ID` | Repeat a saved run. Supply the full identifier including `MC-`. |
+| `history [--head REF] [--limit N]` | Inspect Git clues and confirmed patterns. Scan 1 to 500 non-merge commits, default 100. Use `--json` for module associations. |
+| `history --learn REF --case ID` | Execute a historical boundary case against a fix, its parent and an inverse edit. |
+| `memory` | List regression cards. `memory export` prints JSON. `memory forget REG-ID` deletes the named card. |
+| `visual` | Run the separate Playwright check and save its report under `.missedcase/visual/`. |
+| `hook` | Read a passive Stop event on stdin and return a JSON notification. No edits or automatic retries. |
+
+Use `--config FILE` for a project-relative JSON file with any command except `report` and `memory`. Use `--json` for structured output, `--verbose` for expanded terminal reports or history, and `--no-color` or `NO_COLOR` for plain output.
+
+## Select the comparison
+
+| Check command | Reference | Candidate | Mutation scope |
+| --- | --- | --- | --- |
+| `check` | First parent, if present | HEAD | All selected source |
+| `check --diff --head topic` | First parent of topic | topic | Changed lines |
+| `check --base main` | Merge base of main and HEAD | HEAD | Changed lines |
+| `check --worktree --diff` | HEAD | Working files, including non-ignored untracked files | Changed lines |
+
+The table assumes no configured `base`. A configured base changes the reference to the merge base. Add `--diff` explicitly for that setting. A command-line `--base` implies `--diff` and takes precedence. A working snapshot always starts from HEAD. Diff scope restricts mutation candidates only. All configured cases and baseline tests still run within budget.
+
+## Control verification
+
+- `--profile quick|standard|deep|local`, `--timeout MS`, `--max-processes N`, `--max-mutants N`, `--max-iterations N` and `--repetitions N` set [resource limits](configuration.md#budgets). Zero mutants disables mutation.
+- `--seed N` accepts 1 through 2147483647. `--strategy generic|history` chooses mutation ordering.
+- `--min-score PERCENT` requires an original-suite mutation score between the specified threshold and 100. A missing score leaves the requirement incomplete.
+- `--ci` also saves `.missedcase/summary.md` and `.missedcase/junit.xml`. Use `--json` to print the complete report alongside those files.
+
+## Interpret the exit code
+
+`check` returns **0** for completed checks, **1** for a repeated failure or missed threshold and **2** for incomplete evidence or invalid input. Failure takes precedence when work also remains pending. Inspect `budget.pending` in either case. A verified fix or a surviving mutation alone does not fail a check.
+
+A matched `replay` returns the reproduced code, including 1 for a reproduced failure. Divergence returns 2. Reading a valid `report` returns 0 regardless of its saved verdict. The passive `hook` returns 0 even if verification needs attention.

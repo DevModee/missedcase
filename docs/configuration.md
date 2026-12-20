@@ -1,0 +1,67 @@
+# Configuration
+
+Place `missedcase.json` at the Git root or use `--config` with a relative JSON path. The [version 1 schema](../schemas/missedcase-config.v1.schema.json) describes individual fields. The CLI also checks references, uniqueness and combinations of settings. Run `missedcase doctor` after editing. Unknown keys are rejected.
+
+## A baseline and one extra assertion
+
+This configuration expects an exported `accept(hour)` function in `src/coupon.ts`. The baseline tests hours 17 and 19. The case checks 18 and uses 19 as a control that must already pass.
+
+```json
+{
+  "version": 1,
+  "dependencies": "none",
+  "include": ["src/**/*.ts"],
+  "suite": {
+    "runner": "probe",
+    "tests": [
+      { "id": "early", "module": "src/coupon.ts", "export": "accept", "args": [17], "expected": true },
+      { "id": "late", "module": "src/coupon.ts", "export": "accept", "args": [19], "expected": false }
+    ]
+  },
+  "cases": [
+    {
+      "id": "C1",
+      "criterion": "Accept through hour 18.",
+      "module": "src/coupon.ts",
+      "export": "accept",
+      "args": [18],
+      "expected": true,
+      "boundary": "inclusive",
+      "control": { "args": [19], "expected": false }
+    }
+  ]
+}
+```
+
+For `check`, select at least one of `suite`, `cases` or `properties`. IDs across all three must be unique, start with a letter and use at most 64 ASCII letters, digits, underscores, dots or hyphens. Use forward slashes in paths and globs.
+
+## Choose the evidence
+
+- **Suite.** Use up to 250 explicit `probe` tests or select existing files with `{"runner":"node","files":["tests/original.test.ts"]}`. The other file runner is `vitest`. Keep new regression tests outside the baseline to measure their added sensitivity. Only a passing suite enables mutations.
+- **Cases.** Up to 100. Direct cases call an export with up to 32 JSON arguments. An expected value and criterion are required for `intent: "verify"` (default) or `"intentional"`. The latter marks a changed output that satisfies the new expectation as intentional. For `"compare"` omit `expected` and keep the control's expected output. A difference needs review. Set `reference` to a second `{"module":"src/old.ts","export":"accept"}` in the candidate to compare implementations. Use `ignoreFields` only for irrelevant top-level object keys. The same normalization applies to controls and repeated observations.
+- **Named cases.** Use a separate test and control file with exact leaf titles. See [runner examples](https://github.com/DevModee/missedcase/blob/main/docs/test-runners.md).
+- **Properties.** Up to 32 [generated contracts](https://github.com/DevModee/missedcase/blob/main/docs/properties.md) with explicit input generators, preconditions and checks.
+- **Domains.** For survivor analysis, supply one `{"case":"C1","inputs":[[17],[18],[19]],"scope":"sample","justification":"Hours around expiry"}` per selected direct case in `domains`. Include the case input. A complete domain must include the control and every allowed input. Use `sample` when unsure.
+- **Review.** Add `{"source":"SPEC.md","interface":"accept(hour: number): boolean","isolation":"contract-only","seen":["spec","interface"]}` as `review` for a reviewer with only those materials. Put `C1: Accept through hour 18.` on its own line in the specification. Match every case and property ID and criterion exactly. Run `missedcase review --freeze` before checking. Use `shared` when code, history, tests or the patch were visible, or `unknown` if unsure.
+- **Visual.** A [visual plan](https://github.com/DevModee/missedcase/blob/main/docs/visual.md) runs separately via `missedcase visual`.
+
+## Execution settings
+
+`base` names a Git reference. `include` defaults to JS, TS and their module and JSX variants. `exclude` defaults to an empty list. Both filter mutation and history sources. They do not shrink Git snapshots or select tests. `strategy` defaults to `generic`. Choose `history` to prioritize compatible learned inversions. `minScore` is optional, from 0 through 100.
+
+`dependencies` defaults to `local`, sharing the installed root `node_modules` with temporary copies. Use `none` for self-contained exports. Vitest requires `local`. The default seed is 42. Set `clock` to a UTC instant such as `"2026-01-01T18:00:00Z"` to fix the export worker's current Date. Test runners manage their own clocks.
+
+## Budgets
+
+| Profile | Total ms | Per process ms | Launches | Mutants | Iterations | Repetitions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| quick | 30000 | 20000 | 36 | 3 | 40 | 3 |
+| standard (default) | 120000 | 20000 | 120 | 12 | 200 | 3 |
+| deep | 600000 | 60000 | 600 | 64 | 2000 | 5 |
+| local | 120000 | 20000 | 120 | 0 | 0 | 3 |
+
+Choose `profile`, then override individual fields in `limits` with `timeoutMs`, `processTimeoutMs`, `maxProcesses`, `maxMutants`, `maxIterations` or `repetitions` (2 through 10). CLI overrides win over configuration. Local mode always disables mutation and input generation. A two-sided case with three repeats needs twelve launches for its controls and assertions. Property generation and finite-domain checks share the iteration budget. The CLI makes zero model calls. `maxModelCalls` and `maxTokens` are reserved settings and cannot control an external agent.
+
+## Optional attribution
+
+Omit `agents` to leave attribution unknown. With consent, use a private configuration containing `"agents":{"consent":true,"participants":[{"role":"verifier","model":"local-verifier","version":"1","phase":"review"}]}`. Roles are `implementer`, `test-author` or `verifier`. The CLI saves participant details under `.missedcase/agents/` and records `local-only` in the report. Keep that configuration out of version control and retain it for replay.
