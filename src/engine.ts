@@ -45,7 +45,6 @@ export async function check(
     throw new Error(
       "Nothing selected. Configure cases, properties or a suite before running check.",
     );
-  const review = reviewPlan(root, config);
   const pair =
     frozen ??
     snapshots(root, {
@@ -53,6 +52,7 @@ export async function check(
       head: options.head,
       worktree: options.worktree ?? false,
     });
+  const review = reviewPlan(root, config, false, pair.head);
   const env = environment(pair, config);
   if (
     saved &&
@@ -65,18 +65,32 @@ export async function check(
     );
   }
   const s = new Session(pair, { ...config, seed: settings.seed }, budget);
-  const memory = recall(pair, config, review.sourceSha256);
+  const memory = saved?.memory ?? recall(pair, config, review.sourceSha256);
   const preferred = new Set(
     memory.filter((m) => m.status === "prioritized").map((m) => m.criterion),
   );
-  const order = [...config.cases].sort(
-    (a, b) => Number(preferred.has(b.id)) - Number(preferred.has(a.id)),
-  );
+  const frozenOrder = new Map(saved?.cases.map((c, i) => [c.id, i]));
+  if (
+    saved &&
+    (frozenOrder.size !== config.cases.length || config.cases.some((c) => !frozenOrder.has(c.id)))
+  )
+    throw new Error("Saved case IDs differ. Restore the matching configuration.");
+  const order = saved
+    ? [...config.cases].sort((a, b) => (frozenOrder.get(a.id) ?? 0) - (frozenOrder.get(b.id) ?? 0))
+    : [...config.cases].sort((a, b) => Number(preferred.has(b.id)) - Number(preferred.has(a.id)));
   const cases = [];
   for (const c of order) cases.push(await verifyCase(s, c));
   const original = await baseline(s);
   const properties = await explore(s, profile, saved?.properties);
-  const mutation = await mutations(s, profile, settings.diff, original, cases, settings.strategy);
+  const mutation = await mutations(
+    s,
+    profile,
+    settings.diff,
+    original,
+    cases,
+    settings.strategy,
+    saved?.mutation,
+  );
   const stats = mutation?.summary;
   const unstable =
     !!stats?.flaky ||

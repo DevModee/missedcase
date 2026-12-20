@@ -4,6 +4,7 @@ import { type Baseline, consistent, observeSuite } from "../baseline.js";
 import type { Profile } from "../budget.js";
 import type { Config } from "../config.js";
 import { type Origin, originSchema, rank } from "../history.js";
+import { digest } from "../safety.js";
 import type { Session } from "../session.js";
 import { type CaseResult, type Result, runAssertion, stable } from "../verify.js";
 import { ghost, ghostSchema } from "./coverage.js";
@@ -202,6 +203,19 @@ async function execute(
   return out;
 }
 
+function frozenSelection(candidates: Candidate[], previous: MutationReport) {
+  const allowed = new Map(candidates.map((c) => [c.id, c]));
+  return previous.results.map((result) => {
+    const candidate = allowed.get(result.candidate.id);
+    if (!candidate || digest(candidate) !== digest(result.candidate))
+      throw new Error(
+        "The recorded mutation does not match this source. Restore the pinned checkout and tool version.",
+      );
+    allowed.delete(candidate.id);
+    return { candidate, origin: result.origin };
+  });
+}
+
 export async function mutations(
   s: Session,
   profile: Profile,
@@ -209,6 +223,7 @@ export async function mutations(
   baseline: Baseline | null,
   cases: CaseResult[],
   strategy: Config["strategy"],
+  previous?: MutationReport | null,
 ): Promise<MutationReport | null> {
   if (
     !s.config.suite ||
@@ -221,7 +236,8 @@ export async function mutations(
   if (scope.partial) s.budget.defer("source scan exceeded its time budget");
   if (scope.skipped.length) s.budget.defer("some sources exceeded size limits or failed to parse");
   const results: MutationResult[] = [];
-  for (const { candidate, origin } of rank(s, scope.list, strategy)) {
+  const selected = previous ? frozenSelection(scope.list, previous) : rank(s, scope.list, strategy);
+  for (const { candidate, origin } of selected) {
     if (results.length >= s.budget.limits.maxMutants) break;
     if (!s.budget.canRun(candidate.id, s.budget.limits.repetitions)) break;
     s.budget.mutants++;

@@ -1,3 +1,5 @@
+import { unlinkSync } from "node:fs";
+import { join } from "node:path";
 import { expect, it } from "vitest";
 import { Budget, limitsFor } from "../../src/budget.js";
 import { configSchema } from "../../src/config.js";
@@ -6,6 +8,8 @@ import { snapshots } from "../../src/git.js";
 import { history, learn, rank } from "../../src/history.js";
 import { cards, forget, remember } from "../../src/memory.js";
 import { scan } from "../../src/mutation/operators.js";
+import { replay } from "../../src/replay.js";
+import { persist } from "../../src/report.js";
 import { Session } from "../../src/session.js";
 import { repo } from "../repository.js";
 
@@ -95,6 +99,9 @@ it("treats subject matches as hints, links assertions and prevents temporal leak
   expect(
     rank(different, scan(different.pair, current, true).list, "history")[0]?.origin,
   ).toBeNull();
+  persist(r.root, guided, current);
+  unlinkSync(join(r.root, ".missedcase", "dna", `${proof.id}.json`));
+  expect((await replay(r.root, current, guided.id)).id).toBe(guided.id);
 });
 
 it("rejects a plausible operator edit if its historical test passes on both revisions", async () => {
@@ -114,7 +121,13 @@ it("keeps verified committed cases separate from learned patterns, deduplicates 
   expect(cards(r.root)).toHaveLength(1);
   expect(history(r.root, config).confirmed).toHaveLength(0);
   r.put("src/limit.ts", fixed.replace("<=", "<"));
-  const repeated = await check(r.root, config, { worktree: true });
+  const withOther = configSchema.parse({
+    ...settings,
+    cases: [{ ...contract, id: "C0", args: [17], criterion: "Accept earlier values." }, contract],
+  });
+  const repeated = await check(r.root, withOther, { worktree: true });
+  persist(r.root, repeated, withOther);
+  expect(repeated.cases.map((c) => c.id)).toEqual(["C1", "C0"]);
   expect(repeated.memory).toMatchObject([{ id, status: "prioritized" }]);
   expect(repeated.cases[0]?.verdict).toBe("regression");
   expect(remember(r.root, config, repeated)).toEqual([]);
@@ -128,4 +141,5 @@ it("keeps verified committed cases separate from learned patterns, deduplicates 
   expect(() => forget(r.root, "../config")).toThrow(/REG/);
   expect(forget(r.root, id)).toBe(id);
   expect(cards(r.root)).toHaveLength(0);
+  expect((await replay(r.root, withOther, repeated.id)).id).toBe(repeated.id);
 });
