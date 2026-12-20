@@ -33,12 +33,25 @@ Each named run executes the whole selected file. Give the control its own file s
 
 ## What counts as a failure
 
-Both adapters check the discovered files, structured runner events and exit code. A runner exiting with code 1 is insufficient. A recognized assertion must originate in the test file. A missing import, syntax error, arbitrary throw, failed setup, timeout, empty discovery or broken reporter cannot establish a regression. Errors thrown by a helper in another module are deliberately conservative. Move the assertion into the test and have the helper return its observation.
+All adapters check the discovered files, structured runner events and exit code. A runner exiting with code 1 is insufficient. A recognized assertion must originate in the test file. A missing import, syntax error, arbitrary throw, failed setup, timeout, empty discovery or broken reporter cannot establish a regression. Errors thrown by a helper in another module are deliberately conservative. Move the assertion into the test and have the helper return its observation.
 
 - **Node** uses [node:test events](https://nodejs.org/docs/latest-v24.x/api/test.html#test-reporters) and the structured error from `node:assert/strict`. Test files must run directly in Node. Use [erasable TypeScript syntax](https://nodejs.org/api/typescript.html) and explicit import extensions. One test file runs at a time.
 - **Vitest** requires a local Vitest 5 installation and `"dependencies": "local"`. Set both `runner` fields to `"vitest"`. The adapter reads [test case results](https://vitest.dev/api/advanced/test-case) using a [custom reporter](https://vitest.dev/guide/advanced/reporters). It recognizes ordinary `expect` comparison failures or Node assertion failures with actual and expected fields and a mapped test location. Expected failures, multiple attempts, unsupported matchers and ambiguous error origins can make a run inconclusive. It requests one worker thread, isolated files, no updates to snapshots, no retries and disabled runner caches. Browser mode and type checking are separate tasks.
 
 The failure identifier is a SHA-256 digest of the relative test file, title and assertion position. The report omits titles from runner output, stack traces, console logs and assertion values. The configured criterion and named assertion are still part of the case definition. Use synthetic inputs and safe titles.
+
+## Jest
+
+Install Jest 30 locally and use `"runner": "jest"` in the suite and each named Jest case. Keep `"dependencies": "local"`. For example, the following selects existing tests in a CommonJS project.
+
+```json
+{
+  "version": 1,
+  "suite": { "runner": "jest", "files": ["tests/**/*.test.js"] }
+}
+```
+
+MissedCase runs explicit test paths in band with the configured seed, CI mode and snapshot updates disabled. The project's Jest configuration must already handle its file types and transforms. The adapter uses the default Jest Circus runner. It recognizes a single matcher failure with a test-body stack frame in the selected file. Retries, expected failures, snapshot failures, hook errors and incomplete stacks can leave results inconclusive. Keep assertions directly in the test. Jest transforms may change offsets, so ghost-test coverage attribution is disabled for Jest.
 
 ## Limits
 

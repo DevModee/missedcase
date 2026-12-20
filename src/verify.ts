@@ -91,7 +91,7 @@ export async function runAssertion(
   const call = control ? c.control : c;
   const reply = await s.observe(
     snap,
-    [{ module: target.module, export: target.export, args: call.args }],
+    [{ module: target.module, export: target.export, args: call.args, observe: c.observe }],
     phase,
     overlay,
   );
@@ -130,7 +130,7 @@ export async function verifyCase(s: Session, c: Contract): Promise<CaseResult> {
     criterion: c.criterion ?? null,
     criterionSha256: digest([c.id, c.criterion]),
     testSha256: testHash(c, head),
-    test: named ? c.test : "<export equality>",
+    test: named ? c.test : c.observe ? `<observe ${c.observe}>` : "<export equality>",
     assertion: named ? c.assertion : c.id,
     input: named ? null : c.args,
     ...(!named && c.expected !== undefined ? { expected: c.expected } : {}),
