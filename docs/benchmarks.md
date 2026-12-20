@@ -1,5 +1,28 @@
 # Can one extra assertion distinguish a real repair?
 
+## Experimental input families in 1.1
+
+We chose three **known** bugs after seeing their repairs. The [fixture loader](../benchmarks/independent.mjs) uses Git to obtain the pinned code. The checks derive expected values from explicit rules, without comparing implementations to choose an answer. Run each batch three times in fresh workers. Calls in a single batch share module state. No model is involved.
+
+| Requirement | Inputs | Failing before | Failing after |
+| --- | ---: | ---: | ---: |
+| Median index refers to the original array after inserting a missing value | 18 | 11 | 0 |
+| Strip a configured directory index across schemes, path prefixes and trailing slash variants | 16 | 8 | 0 |
+| Preserve the whole part when rounding large positive numbers down | 24 | 6 | 0 |
+
+For example, in `[null, 8, 3, 5]` the median of the numeric values is 5. Its zero-based index is 3. The old implementation returned 2. The three selected baseline examples for each library passed on both versions. These are 25 failing inputs across three historical bugs, with nine passing controls. The controls are selected examples from the projects, not the full upstream suites. These hand-authored families do not estimate detection rates on unseen bugs. [Recorded observations](../benchmarks/results/independent-1.1.json) include revisions and the first mismatch per family.
+
+After preparing the pinned checkouts as described below, use Node 26.15.1 and run:
+
+```sh
+node benchmarks/independent.mjs
+node benchmarks/round-outcome.mjs .scratch/selection/round-to
+```
+
+The second experiment changes the contract for round-large to observe RangeError explicitly. Three calls threw before the fix and three returned afterward. This only checks whether the call returned. It leaves the frozen equality study below unchanged.
+
+## Original comparison
+
 The first measurement below remains unchanged. See also the [timeout follow-up](#timeout-follow-up) and [chronological type-aware pilot](../benchmarks/dna/protocol.md).
 
 This retrospective study uses ten historical fixes and five metadata-only controls across compare-versions, d3-array, normalize-url, pretty-bytes and round-to. All 15 rows come from a [manifest](../benchmarks/selection.json) frozen in [dbf39b0](https://github.com/DevModee/missedcase/commit/dbf39b0af34e334e6e814a66829f4f304750462f) before execution. The [selection notes](../benchmarks/selection.md) identify each patch, parent, requirement, test, dependency constraints, rejected candidates and license.

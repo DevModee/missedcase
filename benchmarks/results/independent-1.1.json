@@ -1,0 +1,124 @@
+{
+  "node": "26.15.1",
+  "tool": "1.1.0",
+  "repetitions": 3,
+  "rows": [
+    {
+      "id": "array-index",
+      "base": {
+        "revision": "c62f825a4d52e0d55c843381b7e7fdb4e232e941",
+        "controls": {
+          "total": 3,
+          "failures": 0,
+          "first": null
+        },
+        "generated": {
+          "total": 18,
+          "failures": 11,
+          "first": {
+            "args": [
+              [
+                null,
+                8,
+                3,
+                5
+              ],
+              0.5
+            ],
+            "expected": 3,
+            "actual": 2
+          }
+        }
+      },
+      "head": {
+        "revision": "f005cf8581fd23b1e98be69a84f6535873df10c4",
+        "controls": {
+          "total": 3,
+          "failures": 0,
+          "first": null
+        },
+        "generated": {
+          "total": 18,
+          "failures": 0,
+          "first": null
+        }
+      }
+    },
+    {
+      "id": "url-directory",
+      "base": {
+        "revision": "ed415bc677fc64e6ec1cd344d341a3777d3116e4",
+        "controls": {
+          "total": 3,
+          "failures": 0,
+          "first": null
+        },
+        "generated": {
+          "total": 16,
+          "failures": 8,
+          "first": {
+            "args": [
+              "http://example.org/home/",
+              {
+                "removeDirectoryIndex": [
+                  "home"
+                ]
+              }
+            ],
+            "expected": "http://example.org",
+            "actual": "http://example.org/home"
+          }
+        }
+      },
+      "head": {
+        "revision": "320d9b3134ab2b3ef75cb8da49ec1b48c602b5d0",
+        "controls": {
+          "total": 3,
+          "failures": 0,
+          "first": null
+        },
+        "generated": {
+          "total": 16,
+          "failures": 0,
+          "first": null
+        }
+      }
+    },
+    {
+      "id": "round-floor",
+      "base": {
+        "revision": "e006ef5eccc05eca28d8f250bdfb29005f6fe228",
+        "controls": {
+          "total": 3,
+          "failures": 0,
+          "first": null
+        },
+        "generated": {
+          "total": 24,
+          "failures": 6,
+          "first": {
+            "args": [
+              100000000000007.5,
+              0
+            ],
+            "expected": 100000000000007,
+            "actual": 100000000000008
+          }
+        }
+      },
+      "head": {
+        "revision": "1fee72851238fd9cda1bb95a73100bae4f48bb93",
+        "controls": {
+          "total": 3,
+          "failures": 0,
+          "first": null
+        },
+        "generated": {
+          "total": 24,
+          "failures": 0,
+          "first": null
+        }
+      }
+    }
+  ]
+}
