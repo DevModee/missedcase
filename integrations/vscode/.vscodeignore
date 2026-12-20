@@ -1,0 +1,4 @@
+smoke.test.cjs
+dist/**
+.scratch/**
+*.vsix

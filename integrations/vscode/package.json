@@ -1,0 +1,35 @@
+{
+  "name": "missedcase",
+  "displayName": "MissedCase",
+  "description": "Inspect surviving mutations from a local MissedCase run in Problems.",
+  "version": "0.1.0",
+  "publisher": "DevModee",
+  "license": "MIT",
+  "repository": "https://github.com/DevModee/missedcase",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.cjs",
+  "categories": [
+    "Testing"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "missedcase.inspect",
+        "title": "MissedCase: Inspect Latest Report"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test smoke.test.cjs"
+  }
+}
