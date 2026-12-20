@@ -172,7 +172,11 @@ export async function verifyCase(s: Session, c: Contract): Promise<CaseResult> {
       out.reason = `Unstable ${side} control. Inspect the repeated runs.`;
       return out;
     }
-    if (results.length !== repeats || first(results) !== "passed") {
+    if (results.length !== repeats) {
+      out.reason = `The ${side} control ran ${results.length} of ${repeats} times. ${timeout.reason}`;
+      return out;
+    }
+    if (first(results) !== "passed") {
       out.reason = `The ${side} control did not pass consistently. ${results[0]?.reason ?? timeout.reason}`;
       return out;
     }

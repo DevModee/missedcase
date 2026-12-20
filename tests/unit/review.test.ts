@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { configSchema, init, loadConfig } from "../../src/config.js";
+import { snapshots } from "../../src/git.js";
 import { brief, reviewPlan } from "../../src/review.js";
 import { repo } from "../repository.js";
 
@@ -60,4 +61,45 @@ it("initializes only a new project file and rejects commands and path escapes", 
   expect(() =>
     configSchema.parse({ version: 1, cases: [{ ...contract, module: "../a.js" }] }),
   ).toThrow();
+});
+
+it("pins the named assertion and control bytes to the actual candidate, independently of the working tree", () => {
+  const r = repo();
+  const configNamed = configSchema.parse({
+    ...config,
+    cases: [
+      {
+        id: "C1",
+        criterion: "Accept 18.",
+        module: "index.ts",
+        test: "exact.test.ts",
+        assertion: "C1",
+        runner: "node",
+        control: { test: "control.test.ts", assertion: "control" },
+      },
+    ],
+  });
+  r.put("SPEC.md", "C1: Accept 18.");
+  const original = r.commit({
+    "exact.test.ts": "assert.equal(accept(18), true)",
+    "control.test.ts": "assert.equal(accept(19), false)",
+  });
+  const receipt = reviewPlan(r.root, configNamed, true);
+  r.commit({ "exact.test.ts": "assert.equal(accept(17), true)" });
+  expect(() =>
+    reviewPlan(r.root, configNamed, false, snapshots(r.root, { worktree: false }).head),
+  ).toThrow(/freeze/);
+  r.put("exact.test.ts", "assert.equal(accept(18), true)");
+  r.put("control.test.ts", "assert.equal(accept(20), false)");
+  expect(() =>
+    reviewPlan(r.root, configNamed, false, snapshots(r.root, { worktree: true }).head),
+  ).toThrow(/freeze/);
+  expect(
+    reviewPlan(
+      r.root,
+      configNamed,
+      false,
+      snapshots(r.root, { worktree: false, head: original }).head,
+    ),
+  ).toEqual(receipt);
 });
