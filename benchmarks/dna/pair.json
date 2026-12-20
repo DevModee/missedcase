@@ -1,0 +1,41 @@
+{
+  "repository": "TheAlgorithms/TypeScript",
+  "license": "MIT",
+  "prior": {
+    "base": "4f6cd6c264d047dcc1bf1045765f4d8968fee6d2",
+    "head": "650d553366ad943ea7b12ea715cd46575a002d4a",
+    "case": {
+      "id": "square",
+      "criterion": "Check divisors through the square root inclusively. Nine contains a repeated prime factor.",
+      "module": "maths/is_square_free.ts",
+      "export": "isSquareFree",
+      "boundary": "inclusive",
+      "args": [9],
+      "expected": false,
+      "control": { "args": [10], "expected": true }
+    }
+  },
+  "target": {
+    "base": "c2d7aa6895b6655d5c0a5aead130803645a1d2eb",
+    "head": "b4062be2abcea61f989cabbb971ea82ad5edff5e",
+    "case": {
+      "id": "capacity",
+      "criterion": "Include the last item and allow an exact capacity match.",
+      "module": "dynamic_programming/knapsack.ts",
+      "export": "knapsack",
+      "boundary": "inclusive",
+      "args": [2, [1, 2], [1, 7]],
+      "expected": 7,
+      "control": { "args": [1, [2], [3]], "expected": 0 }
+    },
+    "baseline": [
+      { "args": [15, [6, 5, 6, 6, 3, 7], [5, 6, 4, 6, 5, 2]], "expected": 17 },
+      { "args": [50, [10, 20, 30], [60, 100, 120]], "expected": 220 },
+      { "args": [8, [3, 4, 5], [30, 50, 60]], "expected": 90 },
+      { "args": [5, [1, 1, 1, 1, 1], [1000000000, 1000000000, 1000000000, 1000000000, 1000000000]], "expected": 5000000000 }
+    ]
+  },
+  "budgets": [1, 3, 6],
+  "limits": { "repetitions": 3, "timeoutMs": 120000, "processTimeoutMs": 20000, "maxProcesses": 160 },
+  "seed": 42
+}
