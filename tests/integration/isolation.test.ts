@@ -1,10 +1,28 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { Budget, limitsFor } from "../../src/budget.js";
 import { committed, revision, snapshots } from "../../src/git.js";
 import { runNode, withCopy } from "../../src/isolation.js";
 import { repo } from "../repository.js";
+
+it("uses the physical temp directory for worker permissions and discovery", async () => {
+  const r = repo();
+  const revision = r.commit({ "a.js": "export const a = 1" });
+  const physical = join(r.root, "physical");
+  const alias = join(r.root, "alias");
+  mkdirSync(physical);
+  symlinkSync(physical, alias, "junction");
+  vi.stubEnv(process.platform === "win32" ? "TEMP" : "TMPDIR", alias);
+  try {
+    await withCopy(r.root, committed(r.root, revision), new Map(), "none", async (cwd) => {
+      expect(cwd).toBe(realpathSync.native(cwd));
+      expect(cwd.startsWith(realpathSync.native(physical))).toBe(true);
+    });
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
 
 it("uses the common ancestor and snapshots uncommitted content only on request", () => {
   const r = repo();

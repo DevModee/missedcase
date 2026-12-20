@@ -1,4 +1,4 @@
-import { lstatSync, readFileSync } from "node:fs";
+import { lstatSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
@@ -124,7 +124,7 @@ export async function runSuite(
   }
   let args: string[] | undefined;
   try {
-    args = command(cwd, runner, files);
+    args = command(realpathSync.native(cwd), runner, files);
   } catch {
     args = undefined;
   }

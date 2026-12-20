@@ -4,6 +4,7 @@ import {
   lstatSync,
   mkdirSync,
   mkdtempSync,
+  realpathSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -24,7 +25,9 @@ export async function withCopy<T>(
   deps: Dependencies,
   action: (cwd: string) => Promise<T>,
 ): Promise<T> {
-  const folder = mkdtempSync(join(tmpdir(), "missedcase-"));
+  // The child's cwd is canonical, even when TMPDIR uses /var or an 8.3 alias.
+  // Permission grants and test discovery must refer to that same directory.
+  const folder = mkdtempSync(join(realpathSync.native(tmpdir()), "missedcase-"));
   const cwd = join(folder, "project");
   mkdirSync(cwd, { mode: 0o700 });
   try {
