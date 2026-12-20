@@ -89,6 +89,8 @@ For a trusted root-started session, merge this entry into [Codex project hooks](
 }
 ```
 
-The hook consumes a Stop event on standard input. Keep the handler passive. A host may interpret a blocking decision or exit code 2 as an instruction to continue the conversation. The host's hook timeout is in seconds. Review the local report for incomplete work. Enabling the hook gives no permission to apply fixes. The JSON above follows the hosts' documented command format. Delivery by a live client remains unverified.
+The hook consumes a Stop event on standard input. Keep the handler passive. A host may interpret a blocking decision or exit code 2 as an instruction to continue the conversation. The host's hook timeout is in seconds. Review the local report for incomplete work. Enabling the hook gives no permission to apply fixes.
+
+The [Windows Stop delivery check](hook-validation.md) used Claude Code 2.1.332 with a fixed local response. Two Stop events produced one regression report on an unchanged snapshot. Delivery by other clients, including Codex, remains unverified.
 
 For clients without a compatible Stop event, run the same check explicitly or use the CI workflow. The CLI already supplies structured local output and replay, so this integration does not need an MCP server or an additional process with persistent access to the repository.
