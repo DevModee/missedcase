@@ -1,5 +1,7 @@
 # Can one extra assertion distinguish a real repair?
 
+The first measurement below remains unchanged. See also the [timeout follow-up](#timeout-follow-up) and [chronological type-aware pilot](../benchmarks/dna/protocol.md).
+
 This retrospective study uses ten historical fixes and five metadata-only controls across compare-versions, d3-array, normalize-url, pretty-bytes and round-to. All 15 rows come from a [manifest](../benchmarks/selection.json) frozen in [dbf39b0](https://github.com/DevModee/missedcase/commit/dbf39b0af34e334e6e814a66829f4f304750462f) before execution. The [selection notes](../benchmarks/selection.md) identify each patch, parent, requirement, test, dependency constraints, rejected candidates and license.
 
 **MissedCase verified 9/10 historical fixes.** The selected parent examples passed on both revisions in all 15 rows. The additional assertion failed before the repair and passed after it in nine cases. One parent threw before the comparison. Independent execution of the candidate suites against parent code also produced nine assertion failures and one exception, although some suites stopped at an earlier example.
@@ -96,3 +98,19 @@ node benchmarks/summarize.mjs --local
 The [driver](../benchmarks/driver.mjs) checks parent relationships and lockfile blobs. It uses the built CLI with `check --diff`, explicitly pinned revisions and no installed project dependencies. The limits per strategy are 120 seconds, 3 seconds per launched process, 160 launches, 12 mutations and three repeats. Input generation is off. Each extra detection requires a passing original suite on the variant and a repeatable failure of the added assertion.
 
 Local raw evidence lives in `.scratch/bench/evidence/<case>/`. Review `row.json`, both configurations, the parent report and the two check/replay pairs. The [summarizer](../benchmarks/summarize.mjs) checks their digests and reconstructs edits from Git blobs. The public snapshots retain run IDs, observations, resource costs and variant digests. A run ID alone cannot replay an upstream case without the local files. Archive existing scratch results before a new run. The scripts refuse to overwrite a batch.
+
+## Timeout follow-up
+
+We repeated **all 15 rows** on Windows x64 with Node 26.15.1, including the six mismatches. We used two concurrent rows and the standard 20-second per-process limit. We also changed verification to classify interrupted repeats as inconclusive before testing for inconsistent outputs. These changes and machine load cannot be separated in this run. The follow-up used an isolated development build based on the alpha, before the wider type analysis. The [recorded inputs and results](../benchmarks/results/repeat.json) identify the compiled files by digest.
+
+Both strategies matched 15/15 replays, verified the same nine repairs and passed all five controls with zero false alarms. The initial study matched 24/30 replays. Repeatability includes agreement on an inconclusive outcome. In each arm the exception, the unrepresentable export and the eight unexecuted mutations still left three rows incomplete. The baseline detected 19 of 57 executable variants and the extra assertions caught seven more. Total wall time was 217,006 ms. No historical pattern qualified in this sample.
+
+After the setup above, use a fresh `.scratch/bench-repeat/` location. These commands leave the initial measurements intact.
+
+```sh
+node benchmarks/run.mjs --repeat
+node benchmarks/summarize.mjs --repeat-local
+node benchmarks/summarize.mjs --repeat-totals
+```
+
+The second command validates local reports against Git objects. The third reads the published follow-up without rerunning upstream code.
