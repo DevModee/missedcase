@@ -4,6 +4,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readdirSync,
+  realpathSync,
   rmSync,
   symlinkSync,
   unlinkSync,
@@ -19,7 +20,8 @@ let cwd: string;
 const file = "coupon cases.test.ts";
 
 beforeEach(() => {
-  cwd = mkdtempSync(join(tmpdir(), "missedcase suite "));
+  // This fixture starts the runner directly, bypassing withCopy's canonical cwd.
+  cwd = mkdtempSync(join(realpathSync.native(tmpdir()), "missedcase suite "));
   writeFileSync(join(cwd, "package.json"), '{"type":"module"}');
   mkdirSync(join(cwd, "node_modules"));
 });
