@@ -1,6 +1,6 @@
 # GitHub Actions
 
-The [Verify workflow](../.github/workflows/verify.yml) runs tests across operating systems, installs the archive on Node 26 and exercises the [composite action](../action.yml). Its evidence job checks the portable path contract in [missedcase.json](../missedcase.json). The workflow badge reports workflow status. The job summary identifies the revision, run ID, observed results and artifact. A commit with no applicable operators has no mutation score.
+The [Verify workflow](../.github/workflows/verify.yml) runs tests across operating systems, installs the archive on Node 24 and 26 and exercises the [composite action](../action.yml). Its evidence job checks the portable path contract in [missedcase.json](../missedcase.json). The workflow badge reports workflow status. The job summary identifies the revision, run ID, observed results and artifact. A commit with no applicable operators has no mutation score.
 
 ## Add a check to a trusted repository
 
@@ -25,7 +25,7 @@ jobs:
           node-version: '26.15.1'
           package-manager-cache: false
       - run: npm ci --ignore-scripts
-      - uses: DevModee/missedcase@v0.2.0-beta.1
+      - uses: DevModee/missedcase@v1.0.0
         id: evidence
         with:
           base: ${{ github.event.pull_request.base.sha }}

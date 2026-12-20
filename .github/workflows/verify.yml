@@ -40,8 +40,10 @@ jobs:
           MISSEDCASE_VISUAL_TESTS: ${{ matrix.os == 'windows-latest' && matrix.node == '26.15.1' && '1' || '0' }}
         run: npm run verify
       - name: Exercise the packed CLI in an empty project
-        if: matrix.node == '26.15.1'
         run: npm run test:package
+      - name: Reproduce the synthetic benchmark without upstream code
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '26.15.1'
+        run: node benchmarks/run.mjs --self-test
 
   evidence:
     name: Regression evidence
