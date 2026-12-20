@@ -2,6 +2,22 @@ import { styleText } from "node:util";
 import { type Report, reportFile } from "./report.js";
 import { saveText } from "./safety.js";
 
+function gates(r: Report) {
+  if (!r.settings.fileThresholds) return [];
+  if (!r.mutation?.files)
+    return [
+      {
+        file: "file thresholds",
+        status: "incomplete",
+        detail: "No mutation results. Enable mutations and run a passing suite.",
+      },
+    ];
+  return r.mutation.files.map((f) => ({
+    file: f.file,
+    status: f.status,
+    detail: `${f.detected}/${f.detected + f.survived} detected · ${percent(f.score)} · minimum ${f.minScore}% · ${f.survived} survived${f.maxSurvivors === null ? "" : ` (limit ${f.maxSurvivors})`} · ${f.candidates} candidates`,
+  }));
+}
 function percent(x: number | null) {
   return x === null ? "no data" : `${Number(x.toFixed(1))}%`;
 }
@@ -96,6 +112,9 @@ export function terminal(r: Report, verbose = false, color = false) {
       lines.push(
         `Review saved regression ${c.id}. The contract or test for ${c.criterion} changed.`,
       );
+  if (r.settings.fileThresholds && r.mutation?.files?.length === 0)
+    lines.push("No file threshold matched the selected scope.");
+  for (const g of gates(r)) lines.push(`File ${g.status}  ${clean(g.file)}  ${g.detail}`);
   if (r.budget.partial)
     lines.push(
       `Partial     ${r.budget.pending.slice(0, 4).join(", ")}. Narrow the scope or raise the limits.`,
@@ -143,6 +162,10 @@ export function markdown(r: Report) {
     "",
   ];
   if (r.budget.partial) lines.push("**Partial scope.** Check the pending work in the report.", "");
+  if (r.settings.fileThresholds && r.mutation?.files?.length === 0)
+    lines.push("No file threshold matched the selected scope.", "");
+  for (const g of gates(r))
+    lines.push(`- **${g.status}** \`${html(g.file).replaceAll("`", "")}\` · ${g.detail}`);
   if (r.settings.scan)
     lines.push(
       `Discovered ${r.settings.scan.added} new assertions. ${r.settings.scan.notes.length} discovery notes in the report.`,
@@ -212,6 +235,12 @@ export function junit(r: Report) {
       id: p.id,
       status: p.verdict === "violation" ? "failure" : p.verdict === "passed" ? "pass" : "skipped",
       reason: p.reason,
+    });
+  for (const g of gates(r))
+    rows.push({
+      id: `threshold/${g.file}`,
+      reason: g.detail,
+      status: g.status === "failed" ? "failure" : g.status === "passed" ? "pass" : "skipped",
     });
   if (r.settings.minScore !== null) {
     const score = r.mutation?.summary.score;

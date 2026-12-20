@@ -3,6 +3,7 @@ import { z } from "zod";
 import { baselineSchema } from "./baseline.js";
 import { limitsSchema, profileSchema } from "./budget.js";
 import type { Config } from "./config.js";
+import { fileRules } from "./config.js";
 import { explorationSchema } from "./exploration.js";
 import type { Pair } from "./git.js";
 import { recallSchema } from "./memory.js";
@@ -28,6 +29,7 @@ export const settingsSchema = z.strictObject({
   strategy: z.enum(["history", "generic"]),
   seed: z.int().positive(),
   clock: z.string().nullable(),
+  fileThresholds: fileRules.optional(),
   minScore: z.number().min(0).max(100).nullable(),
   limits: limitsSchema,
 });
@@ -110,11 +112,14 @@ export function classify({
     original?.status === "flaky" ||
     properties.some((p) => p.verdict === "flaky");
   const failed =
+    mutation?.files?.some((f) => f.status === "failed") ||
     (settings.minScore !== null && stats?.score != null && stats.score < settings.minScore) ||
     cases.some((c) => c.verdict === "regression" || c.verdict === "persistent-failure") ||
     original?.status === "failed" ||
     properties.some((p) => p.verdict === "violation");
   const incomplete =
+    (settings.fileThresholds !== undefined &&
+      (!mutation?.files || mutation.files.some((f) => f.status === "incomplete"))) ||
     (settings.minScore !== null && stats?.score == null) ||
     !!stats?.invalid ||
     !!stats?.timeouts ||

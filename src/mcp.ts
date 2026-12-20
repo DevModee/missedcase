@@ -81,6 +81,7 @@ export function handler(root: string) {
         cases: r.cases.map((c) => ({ id: c.id, verdict: c.verdict })),
         properties: r.properties.map((p) => ({ id: p.id, verdict: p.verdict })),
         summary: r.mutation?.summary,
+        fileThresholds: r.mutation?.files?.filter((f) => f.status !== "passed").slice(0, 50),
         omitted: Math.max(0, rows.length - 50),
         findings: rows.slice(0, 50).map(({ candidate: c, status }) => ({
           file: c.file,
