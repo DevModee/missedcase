@@ -12,11 +12,12 @@ import { inspect, limits, measure, save, seed, withClone } from "./driver.mjs";
 const root=dirname(import.meta.dirname);
 const pin="97633063ffe1b03fd72ffa92da01502c7b7cf02f3c71e0374064050cde344f12";
 const mode=process.argv[2];
-assert.ok(process.argv.length===3 && ["--check-inputs","--self-test","--all"].includes(mode),
-  "Use node benchmarks/run.mjs --check-inputs, --self-test or --all.");
+assert.ok(process.argv.length===3 && ["--check-inputs","--self-test","--all","--repeat"].includes(mode),
+  "Use node benchmarks/run.mjs --check-inputs, --self-test, --all or --repeat.");
 assert.ok(process.versions.node==="26.15.1" && process.allowedNodeEnvironmentFlags.has("--allow-net"),
   "This protocol pins Node 26.15.1 with network permissions support.");
-const output=inside(root,".scratch/bench");
+const repeat=mode==="--repeat";
+const output=inside(root,repeat?".scratch/bench-repeat":".scratch/bench");
 mkdirSync(output,{recursive:true});
 const work=mkdtempSync(join(output,"batch-"));
 
@@ -129,7 +130,7 @@ async function main() {
   const evidence=inside(dest,"evidence");
   mkdirSync(evidence);
   const rows=new Array(targets.length);
-  const concurrency=4;
+  const concurrency=repeat?2:4;
   let next=0;
   async function consume() {
     while (next<targets.length) {
@@ -138,7 +139,7 @@ async function main() {
       console.log(`${i+1}/${targets.length} ${target.row.id}`);
       const workerData=[work,source(target.row),inside(evidence,target.row.id),target,i,trainingFor(target)];
       await new Promise((resolve,reject)=>{
-        const worker=new Worker(new URL("./row.mjs",import.meta.url),{workerData});
+        const worker=new Worker(new URL("./row.mjs",import.meta.url),{workerData,argv:[mode]});
         worker.once("message",row=>{ rows[i]=row; });
         worker.once("error",reject);
         worker.once("exit",code=>code===0 && rows[i] ? resolve() : reject(new Error("Incomplete benchmark row")));

@@ -119,10 +119,12 @@ function comparators(raw) {
   };
 }
 
-function missedcase(raw) {
+function missedcase(raw, dir) {
   const { environment, limits, seed, wallMs, rows, inputs } = raw;
-  assert.equal(raw.mode, "--all");
-  assert.equal(raw.concurrency, 4);
+  const repeat = dir === "bench-repeat";
+  assert.equal(raw.mode, repeat ? "--repeat" : "--all");
+  assert.equal(raw.concurrency, repeat ? 2 : 4);
+  assert.equal(limits.processTimeoutMs, repeat ? 20000 : 3000);
   assert.equal(seed, 42);
   assert.equal(limits.repetitions, 3);
   return {
@@ -156,7 +158,7 @@ function missedcase(raw) {
       });
       assert.equal(hash(source), head.moduleSha256);
       function observation(run, name) {
-        const file = path(`.scratch/bench/evidence/${id}/${name}.json`);
+        const file = path(`.scratch/${dir}/evidence/${id}/${name}.json`);
         const bytes = readFileSync(file);
         assert.equal(hash(bytes), run.reportSha256);
         const report = JSON.parse(bytes);
@@ -301,7 +303,7 @@ function missedcase(raw) {
 function projectRun(dir, project) {
   const raw = read(`.scratch/${dir}/results.json`);
   validate(raw);
-  const data = { schemaVersion: 1, selectionSha256: fingerprint, ...project(raw) };
+  const data = { schemaVersion: 1, selectionSha256: fingerprint, ...project(raw, dir) };
   validate(data);
   return data;
 }
@@ -412,6 +414,17 @@ function audit(compare, mc) {
 }
 
 switch (process.argv[2]) {
+  case "--repeat":
+    collect("repeat", "bench-repeat", missedcase);
+    break;
+  case "--repeat-local":
+    console.log(JSON.stringify(audit(read("benchmarks/results/comparators.json"),
+      projectRun("bench-repeat", missedcase)), null, 2));
+    break;
+  case "--repeat-totals":
+    console.log(JSON.stringify(audit(read("benchmarks/results/comparators.json"),
+      read("benchmarks/results/repeat.json")), null, 2));
+    break;
   case "--comparators":
     collect("comparators", "comparators", comparators);
     break;

@@ -11,7 +11,7 @@ import { assertPublicData, digest, hash, inside } from "../dist/safety.js";
 export const seed = 42;
 export const limits = {
   timeoutMs: 120000,
-  processTimeoutMs: 3000,
+  processTimeoutMs: process.argv[2] === "--repeat" ? 20000 : 3000,
   maxProcesses: 160,
   maxMutants: 12,
   maxIterations: 0,
