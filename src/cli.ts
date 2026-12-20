@@ -180,12 +180,18 @@ function doctor(root: string, file: string) {
       throw new Error("Run MissedCase at the repository root.");
     return `${git(root, ["--version"]).toString().trim()} · ${revision(root, "HEAD").slice(0, 12)}`;
   });
-  inspect("Configuration", () => {
-    const c = loadConfig(root, file);
-    return `${file} · ${c.cases.length} cases · ${c.properties.length} properties`;
-  });
-  if (checks.at(-1)?.ok) {
-    const c = loadConfig(root, file);
+  let c: ReturnType<typeof loadConfig> | undefined;
+  try {
+    c = loadConfig(root, file);
+    checks.push({
+      name: "Configuration",
+      ok: true,
+      detail: `${file} · ${c.cases.length} cases · ${c.properties.length} properties`,
+    });
+  } catch (error) {
+    checks.push({ name: "Configuration", ok: false, detail: publicMessage(error) });
+  }
+  if (c) {
     const base = c.base;
     if (base !== undefined)
       inspect("Base", () => {
@@ -197,11 +203,10 @@ function doctor(root: string, file: string) {
           );
         }
       });
-  }
-  if (checks.at(-1)?.ok) {
-    const c = loadConfig(root, file);
     if (c.suite?.runner === "vitest" || c.cases.some((c) => "runner" in c && c.runner === "vitest"))
       inspect("Vitest", () => {
+        if (!existsSync(inside(root, "node_modules/vitest/package.json")))
+          throw new Error("Install Vitest 5 locally before running this suite.");
         const v = readJson(root, "node_modules/vitest/package.json");
         if (
           !v ||

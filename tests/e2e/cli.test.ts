@@ -183,3 +183,26 @@ it("doctor checks that the configured base is available locally", () => {
   expect(base.detail).toContain("origin/does-not-exist");
   expect(base.detail).toContain("not available locally");
 });
+
+it("reports missing base and runner together without editing the checkout", () => {
+  const r = repo();
+  r.commit({
+    "missedcase.json": JSON.stringify({
+      version: 1,
+      base: "origin/missing",
+      suite: { runner: "vitest" },
+    }),
+  });
+  const report = JSON.parse(cli(r.root, ["doctor", "--json"], 2));
+  expect(report.checks).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ name: "Base", ok: false }),
+      expect.objectContaining({
+        name: "Vitest",
+        ok: false,
+        detail: expect.stringContaining("Install Vitest 5"),
+      }),
+    ]),
+  );
+  expect(r.git("status", "--porcelain")).toBe("");
+});
