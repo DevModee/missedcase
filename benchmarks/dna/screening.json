@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "study": "Boundary antecedent screening",
+  "toolRevision": "d622f86d538b597f537e9e5c1cfa32817e196f61",
+  "repositories": [
+    {
+      "repo": "date-fns/date-fns",
+      "head": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+      "inspected": []
+    },
+    {
+      "repo": "effect-ts/effect",
+      "head": "53597b351b6677a2a6e8f7b84cfebd960aaafe11",
+      "inspected": [
+        {
+          "commit": "1df933d1dee2e09a25f9c27214b31aa94fa9d020",
+          "parent": "6b8128e0bdc9d6778ca4dcea7effcfd50a500662",
+          "file": "packages/effect/src/HashRing.ts",
+          "inversions": [
+            {
+              "line": 423,
+              "operandType": "unknown",
+              "context": "ForStatement",
+              "callable": "getIndexForInput",
+              "from": "<=",
+              "to": "<"
+            }
+          ],
+          "exclusion": "unknown-operand-type"
+        }
+      ]
+    },
+    {
+      "repo": "toss/es-toolkit",
+      "head": "84ae12b596ffd2460eddc4f9691fa4cb44d886e2",
+      "inspected": [
+        {
+          "commit": "55cae8b0eb9817aab2ea93627779bffd2e8ffe45",
+          "parent": "df19ff14dea1501d7575d909b590a12b75ecdf69",
+          "file": "src/compat/array/dropWhile.ts",
+          "inversions": [],
+          "exclusion": "documentation-only"
+        },
+        {
+          "commit": "78e13adbce21b80fc8f494ad90ad41cdd013234f",
+          "parent": "3638f2d02c030c5242b7f04c26adb9bef774ea85",
+          "file": "src/compat/array/dropWhile.ts",
+          "inversions": [],
+          "exclusion": "documentation-only"
+        },
+        {
+          "commit": "5a81a6909c64a88b99add8d7e5a02cbdd9f99203",
+          "parent": "79338c98a1bc8660af9df0da0e7acdee556c7b6c",
+          "file": "src/function/retry.ts",
+          "inversions": [
+            {
+              "line": 130,
+              "operandType": "unknown",
+              "context": "ForStatement",
+              "callable": "retry",
+              "from": "<=",
+              "to": "<"
+            }
+          ],
+          "exclusion": "unknown-operand-type"
+        }
+      ]
+    },
+    {
+      "repo": "ethers-io/ethers.js",
+      "head": "67bf309d4351eff4f90c239d6a494f7c2607ba03",
+      "inspected": []
+    },
+    {
+      "repo": "faker-js/faker",
+      "head": "bd90f14c1a716d19de80b05aa70b02e50d36cc48",
+      "inspected": []
+    },
+    {
+      "repo": "sveltejs/kit",
+      "head": "f9d091c463882f9df7fe654dcfeb2f533df8d6f1",
+      "inspected": []
+    },
+    {
+      "repo": "neetcode-gh/leetcode",
+      "head": "ef9e530524bdaac99fe58c39669910fa8de96db6",
+      "inspected": []
+    },
+    {
+      "repo": "lodash/lodash",
+      "head": "2b5e6f7399a7b48005140b5d5c6bc6c0e62919a8",
+      "inspected": []
+    },
+    {
+      "repo": "pmndrs/maath",
+      "head": "4fdbb02a96ecf60915ede9b055e48dca462339f0",
+      "inspected": []
+    },
+    {
+      "repo": "stdlib-js/math-base-special-factorial",
+      "head": "e2d47081f4848da3b76117d8eaeb47c1552b63a0",
+      "inspected": []
+    },
+    {
+      "repo": "stdlib-js/math-base-special-gamma",
+      "head": "39199d41b8eaead80efd14a31e30d663ab1b7530",
+      "inspected": []
+    },
+    {
+      "repo": "josdejong/mathjs",
+      "head": "b4e83bebb5411630b2278fb9e4737f1999e693ae",
+      "inspected": []
+    },
+    {
+      "repo": "supabase/postgres-meta",
+      "head": "2928c7aeb6668cabeb29e28894fa070f48291c25",
+      "inspected": []
+    },
+    {
+      "repo": "glideapps/quicktype",
+      "head": "c39af7d303b025280e2668a1b2d29913093593c9",
+      "inspected": []
+    },
+    {
+      "repo": "radashi-org/radashi",
+      "head": "3abe94b3660ae28caf9b7bf859a541b2fecea373",
+      "inspected": []
+    },
+    {
+      "repo": "remeda/remeda",
+      "head": "800d4e823054b7ee999bc8b7c061f65b6be5805a",
+      "inspected": []
+    },
+    {
+      "repo": "Uniswap/sdk-core",
+      "head": "baff6d3c78b09aa0b2f96148bc223b42a57fd28a",
+      "inspected": []
+    },
+    {
+      "repo": "toss/slash",
+      "head": "7032ee7e8eef0d6ec3db333c0b6d1aeb7777909a",
+      "inspected": []
+    },
+    {
+      "repo": "denoland/std",
+      "head": "e2aa1cc84730b1c855a022620521f93b663d7207",
+      "inspected": [
+        {
+          "commit": "2ab48c9aa7f5ae54efd3bf9e61bfdc84ae93faa8",
+          "parent": "25c160ee9d361a42b03ae03481600be338ea8bbe",
+          "file": "node/_crypto/randomInt_test.ts",
+          "inversions": [
+            {
+              "line": 5,
+              "operandType": "number",
+              "context": "BinaryExpression",
+              "callable": "between",
+              "from": "<",
+              "to": "<="
+            }
+          ],
+          "exclusion": "unexported-test-helper"
+        }
+      ]
+    },
+    {
+      "repo": "dcastil/tailwind-merge",
+      "head": "74c854dd4183a8a112630ad9642ca62b72d43e7f",
+      "inspected": []
+    },
+    {
+      "repo": "ts-essentials/ts-essentials",
+      "head": "0040294e270b8bab7ea3e179edd6ee2cd6f7f14b",
+      "inspected": []
+    },
+    {
+      "repo": "sindresorhus/ts-extras",
+      "head": "022dd35fafe5b791b5d294bd17047cdc42002d5b",
+      "inspected": []
+    },
+    {
+      "repo": "turfjs/turf",
+      "head": "2a848d933366ce1fc3427d989fbbda4eacf53d19",
+      "inspected": [
+        {
+          "commit": "5df04545d249583107f7c7fb600fbb983cd1e112",
+          "parent": "854b62baa072f62e4543bf9fbe48f94dbd884c8f",
+          "file": "packages/turf-line-arc/index.ts",
+          "inversions": [
+            {
+              "line": 70,
+              "operandType": "unknown",
+              "context": "IfStatement",
+              "callable": "lineArc",
+              "from": ">=",
+              "to": ">"
+            }
+          ],
+          "exclusion": "unknown-operand-type"
+        }
+      ]
+    },
+    {
+      "repo": "TheAlgorithms/TypeScript",
+      "head": "19b4ced86c99815f142d4a46a028f55487b8038a",
+      "inspected": [
+        {
+          "commit": "650d553366ad943ea7b12ea715cd46575a002d4a",
+          "parent": "4f6cd6c264d047dcc1bf1045765f4d8968fee6d2",
+          "file": "maths/is_square_free.ts",
+          "inversions": [
+            {
+              "line": 17,
+              "operandType": "unknown",
+              "context": "ForStatement",
+              "callable": "isSquareFree",
+              "from": "<=",
+              "to": "<"
+            }
+          ],
+          "exclusion": "unknown-operand-type"
+        }
+      ]
+    },
+    {
+      "repo": "antfu/utils",
+      "head": "91f8cf73bebddae8f7ebcac82e47c9bcba9805e2",
+      "inspected": []
+    },
+    {
+      "repo": "Uniswap/v3-sdk",
+      "head": "4e16fe8e56c8c26541545f138c89133794c7ce72",
+      "inspected": []
+    },
+    {
+      "repo": "TanStack/virtual",
+      "head": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
+      "inspected": [
+        {
+          "commit": "e6504e7dd59d2e7a1e807b38dd4c9d49023528fa",
+          "parent": "b14377679047d8b20d4d89dedaa7efca9254bcdb",
+          "file": "packages/virtual-core/src/index.ts",
+          "inversions": [],
+          "exclusion": "multiple-edits"
+        },
+        {
+          "commit": "60719f61b589d6f9d886e4f7c093217f6d693faf",
+          "parent": "8bb2c245249470993ba99f50d8153afba1a55bdb",
+          "file": "packages/virtual-core/src/utils.ts",
+          "inversions": [
+            {
+              "line": 86,
+              "operandType": "unknown",
+              "context": "ArrowFunction",
+              "callable": "approxEqual",
+              "from": "<=",
+              "to": "<"
+            }
+          ],
+          "exclusion": "unknown-operand-type"
+        }
+      ]
+    },
+    {
+      "repo": "vitest-dev/vitest",
+      "head": "eb03e649296d7eb08716bb824542d7056e13d74d",
+      "inspected": []
+    },
+    {
+      "repo": "colinhacks/zod",
+      "head": "a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f",
+      "inspected": []
+    }
+  ],
+  "eligiblePairs": []
+}
