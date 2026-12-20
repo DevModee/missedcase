@@ -87,6 +87,64 @@ export const reportSchema = z.strictObject({
 });
 export type Report = z.infer<typeof reportSchema>;
 
+export function classify({
+  settings,
+  mutation,
+  cases,
+  properties,
+  baseline: original,
+  budget,
+  environment,
+}: Pick<
+  Report,
+  "settings" | "mutation" | "cases" | "properties" | "baseline" | "budget" | "environment"
+>): Pick<Report, "status" | "exitCode" | "reproducibility"> {
+  const stats = mutation?.summary;
+  const unstable =
+    !!stats?.flaky ||
+    cases.some((c) => c.verdict === "flaky") ||
+    original?.status === "flaky" ||
+    properties.some((p) => p.verdict === "flaky");
+  const failed =
+    (settings.minScore !== null && stats?.score != null && stats.score < settings.minScore) ||
+    cases.some((c) => c.verdict === "regression" || c.verdict === "persistent-failure") ||
+    original?.status === "failed" ||
+    properties.some((p) => p.verdict === "violation");
+  const incomplete =
+    (settings.minScore !== null && stats?.score == null) ||
+    !!stats?.invalid ||
+    !!stats?.timeouts ||
+    unstable ||
+    cases.some((c) => c.verdict === "inconclusive" || c.verdict === "difference") ||
+    original?.status === "inconclusive" ||
+    properties.some((p) => p.verdict === "inconclusive") ||
+    (!original && !cases.length && properties.every((p) => p.verdict === "skipped")) ||
+    budget.pending.length > 0;
+  return {
+    status: failed ? "failed" : incomplete ? "incomplete" : "completed",
+    exitCode: failed ? 1 : incomplete ? 2 : 0,
+    reproducibility: unstable
+      ? "unstable"
+      : incomplete
+        ? "incomplete"
+        : environment.git.worktree
+          ? "working-files-required"
+          : "captured",
+  };
+}
+
+function consistent(report: Report) {
+  const result = classify(report);
+  return (
+    report.status === result.status &&
+    report.exitCode === result.exitCode &&
+    report.reproducibility === result.reproducibility &&
+    report.budget.partial === report.budget.pending.length > 0 &&
+    (!report.mutation?.unexecuted || report.budget.partial) &&
+    digest(report.settings.limits) === digest(report.budget.limits)
+  );
+}
+
 export function environment(pair: Pair, config: Config): Report["environment"] {
   const vitestFile = "node_modules/vitest/package.json";
   let vitest: string | null = null;
@@ -125,7 +183,7 @@ export function identity(r: Omit<Report, "id">): string {
 export function persist(root: string, report: Report, config: Config) {
   const validated = reportSchema.parse(report);
   assertPublicData(validated);
-  if (identity(validated) !== report.id)
+  if (!consistent(validated) || identity(validated) !== report.id)
     throw new Error("Evidence identity changed. Run the check again.");
   if (config.agents?.consent) saveLocal(root, `agents/${report.id}.json`, config.agents);
   saveLocal(root, `runs/${report.id}/${reportFile}`, validated);
@@ -141,7 +199,12 @@ export function readReport(root: string, id?: string): Report {
       "No saved run found. Run missedcase check here first or restore the matching local artifacts.",
     );
   const result = reportSchema.safeParse(readJson(root, path, 32 * 1024 * 1024));
-  if (!result.success || identity(result.data) !== result.data.id || (id && id !== result.data.id))
+  if (
+    !result.success ||
+    !consistent(result.data) ||
+    identity(result.data) !== result.data.id ||
+    (id && id !== result.data.id)
+  )
     throw new Error(
       "Report data or fingerprint changed. Restore the original evidence or repeat the check.",
     );

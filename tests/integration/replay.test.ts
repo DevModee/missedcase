@@ -41,6 +41,17 @@ it("replays a pinned case without evaluating saved argv or consulting a provider
   persist(r.root, report, config);
   expect(readReport(r.root)).toEqual(report);
   const file = join(r.root, ".missedcase", "runs", report.id, reportFile);
+  for (const patch of [
+    { status: "failed", exitCode: 1 },
+    { exitCode: 2 },
+    { reproducibility: "unstable" },
+    { budget: { ...report.budget, pending: ["unfinished"] } },
+  ] satisfies Partial<typeof report>[]) {
+    const edited = { ...report, ...patch };
+    writeFileSync(file, JSON.stringify(edited));
+    expect(() => readReport(r.root, report.id)).toThrow(/fingerprint/);
+    expect(() => persist(r.root, edited, config)).toThrow(/identity/);
+  }
   const attempt = report.attempts[0];
   if (!attempt) throw new Error("Expected an assertion");
   attempt.argv = ["node", "-e", "require('fs').writeFileSync('should-not-exist','')"];

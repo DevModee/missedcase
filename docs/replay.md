@@ -22,6 +22,8 @@ A saved property counterexample runs directly against the recorded check in fres
 
 ## Understand a match
 
+Before displaying or replaying a report, MissedCase derives the status, exit code and reproducibility label from its observations and budget. It rejects inconsistent labels, limits and partial flags. This catches accidental edits. Anyone able to rewrite the entire report can also change the evidence and recompute the identifier.
+
 A replay matches when the recomputed ID and exit code agree. The ID covers environment, settings, review, baseline, cases, properties and mutation observations. It omits timings, the creation date and attempt logs. A digest cannot authenticate the person or process that produced a report. Only replay trusted evidence and code.
 
 After a completed comparison, inspect `.missedcase/runs/MC-ID/replay.json` for `matched` and the repeated report. A reproduced failure still returns 1. Divergence returns 2. An input mismatch can stop replay before a comparison is written. Restore the original inputs or run a new check and preserve both IDs.

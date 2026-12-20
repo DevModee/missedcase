@@ -5,7 +5,14 @@ import { explore } from "./exploration.js";
 import { type Pair, snapshots } from "./git.js";
 import { recall } from "./memory.js";
 import { mutations } from "./mutation/run.js";
-import { environment, identity, type Report, reportSchema, settingsSchema } from "./report.js";
+import {
+  classify,
+  environment,
+  identity,
+  type Report,
+  reportSchema,
+  settingsSchema,
+} from "./report.js";
 import { reviewPlan } from "./review.js";
 import { digest } from "./safety.js";
 import { Session } from "./session.js";
@@ -91,49 +98,23 @@ export async function check(
     settings.strategy,
     saved?.mutation,
   );
-  const stats = mutation?.summary;
-  const unstable =
-    !!stats?.flaky ||
-    cases.some((c) => c.verdict === "flaky") ||
-    original?.status === "flaky" ||
-    properties.some((p) => p.verdict === "flaky");
-  const failed =
-    (settings.minScore !== null && stats?.score != null && stats.score < settings.minScore) ||
-    cases.some((c) => c.verdict === "regression" || c.verdict === "persistent-failure") ||
-    original?.status === "failed" ||
-    properties.some((p) => p.verdict === "violation");
-  const incomplete =
-    (settings.minScore !== null && stats?.score == null) ||
-    !!stats?.invalid ||
-    !!stats?.timeouts ||
-    unstable ||
-    cases.some((c) => c.verdict === "inconclusive" || c.verdict === "difference") ||
-    original?.status === "inconclusive" ||
-    properties.some((p) => p.verdict === "inconclusive") ||
-    (!original && !cases.length && properties.every((p) => p.verdict === "skipped")) ||
-    budget.pending.size > 0;
+  const observations = {
+    environment: env,
+    settings,
+    baseline: original,
+    cases,
+    properties,
+    mutation,
+    budget: budget.summary(),
+  };
   const evidence: Omit<Report, "id"> = {
     schemaVersion: 1,
     createdAt: new Date().toISOString(),
-    environment: env,
-    settings,
+    ...observations,
     review,
     accountability: config.agents ? "local-only" : "unknown",
-    status: failed ? "failed" : incomplete ? "incomplete" : "completed",
-    exitCode: failed ? 1 : incomplete ? 2 : 0,
-    reproducibility: unstable
-      ? "unstable"
-      : incomplete
-        ? "incomplete"
-        : pair.worktree
-          ? "working-files-required"
-          : "captured",
-    budget: budget.summary(),
+    ...classify(observations),
     memory,
-    baseline: original,
-    mutation,
-    cases,
-    properties,
     attempts: s.attempts,
     limitations: [
       "A disposable working directory does not sandbox code. Only run trusted projects.",
