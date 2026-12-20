@@ -125,6 +125,15 @@ export function markdown(r: Report) {
     `| Extra detections / exclusions | ${s?.additional ?? 0} / ${s?.excluded ?? 0} |`,
     `| Invalid / timeouts / flaky | ${s?.invalid ?? 0} / ${s?.timeouts ?? 0} / ${s?.flaky ?? 0} |`,
     `| Unexecuted variants | ${r.mutation?.unexecuted ?? 0} |`,
+    ...(r.mutation
+      ? [
+          `| Mutation strategy | ${r.settings.strategy} |`,
+          `| Executed variants linked to a historical origin | ${r.mutation.results.filter((m) => m.origin !== null).length} of ${r.mutation.results.length} |`,
+        ]
+      : [
+          "| Mutation strategy | no data |",
+          "| Executed variants linked to a historical origin | no data |",
+        ]),
     "",
   ];
   if (r.budget.partial) lines.push("**Partial scope.** Check the pending work in the report.", "");
