@@ -17,7 +17,7 @@ assert.ok(process.argv.length===3 && ["--check-inputs","--self-test","--all","--
 assert.ok(process.versions.node==="26.15.1" && process.allowedNodeEnvironmentFlags.has("--allow-net"),
   "This protocol pins Node 26.15.1 with network permissions support.");
 const repeat=mode==="--repeat";
-const output=inside(root,repeat?".scratch/bench-repeat":".scratch/bench");
+const output=inside(root,repeat?(".scratch/bench-repeat"+(process.env.MISSEDCASE_FRESH_BATCH==="1"?"-"+version:"")):".scratch/bench");
 mkdirSync(output,{recursive:true});
 const work=mkdtempSync(join(output,"batch-"));
 
