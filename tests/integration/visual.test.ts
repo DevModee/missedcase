@@ -142,6 +142,8 @@ describe.runIf(process.env.MISSEDCASE_VISUAL_TESTS === "1")(
       const result = await runVisual(root, { ...config, latencyMs: 1200, timeoutMs: 100 }, dir);
       expect(result.status).toBe("inconclusive");
       expect(result.reason).toContain("time budget");
+      expect(result.browser).toBeNull();
+      expect(result.views).toEqual([]);
       expect(readdirSync(dir)).toEqual([]);
     });
 

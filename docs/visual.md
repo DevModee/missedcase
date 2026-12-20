@@ -50,7 +50,7 @@ Each run creates fresh offline Chromium contexts for **360 × 800** and **1280 �
 
 For the optional `form` step use a visible counter containing one to six decimal digits, an editable field and a button. Keep the fixture in memory and prevent native form navigation. Omit `form` to run only the layout checks.
 
-`latencyMs` defaults to 120 and accepts 10–2,000. `settleMs` defaults to 200 and accepts 20–2,000. It sets the pause before each counter reading. `timeoutMs` limits the two scenarios together after browser launch and fixture acquisition, defaulting to 30,000 and accepting 100–120,000. Browser launch has a separate 15-second limit. `maxReadyMs` accepts 1–10,000 and `maxShiftPx` accepts 0–2,000. Without explicit bounds, readiness and movement are observations only. Keep timing thresholds above expected host noise.
+`latencyMs` defaults to 120 and accepts 10–2,000. `settleMs` defaults to 200 and accepts 20–2,000. It sets the pause before each counter reading. `timeoutMs` limits the two scenarios together after browser launch and fixture acquisition, defaulting to 30,000 and accepting 100–120,000. If the two mandatory delays alone consume the whole budget, the result is inconclusive before launch. Browser launch has a separate 15-second limit. `maxReadyMs` accepts 1–10,000 and `maxShiftPx` accepts 0–2,000. Without explicit bounds, readiness and movement are observations only. Keep timing thresholds above expected host noise.
 
 ## Reviewing and repeating a result
 

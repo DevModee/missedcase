@@ -431,6 +431,13 @@ export async function runVisual(
     if (!path.startsWith(".missedcase/visual/")) return result;
     const dir = inside(root, path);
     if (readdirSync(dir).length > 0) return result;
+    // Both viewport navigations pay the configured delay sequentially. Avoid
+    // closing Chromium mid-navigation when the plan cannot possibly finish.
+    if (2 * (config.latencyMs ?? 120) >= (config.timeoutMs ?? 30000)) {
+      result.reason =
+        "The visual time budget cannot cover both simulated delays. Reduce latencyMs or increase timeoutMs.";
+      return result;
+    }
     result.reason =
       "Install Playwright and its Chromium headless shell in this project. See docs/visual.md.";
     const load = createRequire(join(root, "package.json"));
