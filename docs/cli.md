@@ -1,6 +1,6 @@
 # CLI reference
 
-Run from a trusted Git root with Node.js 24.12 or later. Examples use the local binary from the [installed tarball](../README.md). If your shell lacks `node_modules/.bin` on its path, replace `missedcase` with `node node_modules/missedcase/dist/cli.js`. Use `--version` or `--help` to inspect your installation.
+Except for matrix, run from a trusted Git root with Node.js 24.12 or later. Examples use the local binary from the [installed tarball](../README.md). If your shell lacks `node_modules/.bin` on its path, replace `missedcase` with `node node_modules/missedcase/dist/cli.js`. Use `--version` or `--help` to inspect your installation.
 
 ```sh
 missedcase init
@@ -29,6 +29,19 @@ Skip `init` if you already have a [configuration](configuration.md). Review the 
 | `hook` | Read a passive Stop event on stdin and return a JSON notification. No edits or automatic retries. |
 
 Use `--config FILE` for a project-relative JSON file with any command except `report` and `memory`. Use `--json` for structured output, `--verbose` for expanded terminal reports or history, and `--no-color` or `NO_COLOR` for plain output.
+
+## Incremental mutations
+
+Run `missedcase check --incremental` or `missedcase scan --incremental` after a trusted local check. Start with a small --max-mutants limit and raise it on the next invocation. The last local report supplies reusable observations. The baseline always reruns. The complete selected snapshot fingerprint, runtime, configuration, runner versions, seed, repetition count, candidate and baseline must match. Any change to a snapshotted file invalidates reuse. This conservative cache does not infer which files import each other.
+
+Only consistent detections and simple survivals without extra cases or search results qualify. Cached entries count toward the mutation selection limit but consume no adapter launches. See budget.reused for their IDs. Replay and regressions run fresh. A tight process budget may prevent a cold replay. Use a fresh run for release decisions, after changing installed dependencies, or when external state or time affects the suite. Never restore reports from untrusted jobs. A content digest is not authentication.
+
+## Independent checks
+
+- [matrix --config matrix.json](matrix.md) checks an explicit decision table without Git.
+- [regressions --base main](regressions.md) compares identical mutation sites across two committed revisions. Unmatched evidence is incomplete.
+
+Both experimental commands print JSON and return 0 for a complete pass, 1 for a confirmed finding and 2 for insufficient evidence without a finding.
 
 ## Select the comparison
 

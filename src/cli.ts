@@ -9,8 +9,10 @@ import { generate } from "./generate.js";
 import { git, revision } from "./git.js";
 import { history, learn } from "./history.js";
 import { onStop, readEvent } from "./hook.js";
+import { matrix } from "./matrix.js";
 import { serve } from "./mcp.js";
 import { cards, forget, remember } from "./memory.js";
+import { regressions } from "./regressions.js";
 import { replay } from "./replay.js";
 import { persist, type Report, readReport, version } from "./report.js";
 import { htmlReport, junit, markdown, terminal, writeCI } from "./reporters.js";
@@ -31,6 +33,8 @@ const help = `MissedCase ${version}   Verify what the tests would catch.
 Usage   missedcase <command> [options]
 
   init                     Create a new missedcase.json without overwriting
+  matrix --config FILE     Check independent combinations without Git
+  regressions --base REF   Find previously detected mutations that now survive
   scan                     Discover tests and check changed code without init
   generate MC-<id>         Print a verified node:test regression (--case ID)
   mcp                      Serve read-only report summaries over stdio
@@ -48,6 +52,7 @@ Usage   missedcase <command> [options]
   hook                     Accept a passive Stop event on standard input
 
 Check options
+  --incremental            Reuse eligible results from a trusted local report
   --base REF  --head REF   Resolve the merge base and candidate (default HEAD)
   --worktree               Include current uncommitted and untracked files
   --profile NAME           quick | standard | deep | local
@@ -90,6 +95,7 @@ const options = {
   "min-score": value,
   ci: flag,
   freeze: flag,
+  incremental: flag,
   scan: flag,
   format: value,
   case: value,
@@ -97,9 +103,11 @@ const options = {
   limit: value,
 };
 const checkFlags =
-  "profile base head worktree diff timeout max-mutants max-processes max-iterations repetitions seed strategy min-score ci";
+  "profile base head worktree diff timeout max-mutants max-processes max-iterations repetitions seed strategy min-score ci incremental";
 const allowed: Record<string, string> = {
   init: "config",
+  matrix: "config",
+  regressions: "config base",
   generate: "config case scan",
   mcp: "",
   doctor: "config",
@@ -301,6 +309,18 @@ async function cli(args: string[]) {
     case "mcp":
       await serve(root);
       return 0;
+    case "matrix": {
+      if (!v.config) throw new Error("Provide a decision table with --config matrix.json.");
+      const result = await matrix(root, file);
+      print(result);
+      return result.exitCode;
+    }
+    case "regressions": {
+      if (!v.base) throw new Error("Specify the comparison branch with --base main.");
+      const result = await regressions(root, loadConfig(root, file), v.base);
+      print(result);
+      return result.exitCode;
+    }
     case "init": {
       const config = init(root, file);
       if (v.json) print({ file, config });
@@ -321,6 +341,7 @@ async function cli(args: string[]) {
     case "scan":
     case "check": {
       const opts = checkOptions(v);
+      opts.incremental = v.incremental;
       const scan = cmd === "scan" ? scanPlan(root, file, opts, v.config !== undefined) : undefined;
       const config = scan?.config ?? loadConfig(root, file);
       if (scan) {

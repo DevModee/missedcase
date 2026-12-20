@@ -44,6 +44,7 @@ export function terminal(r: Report, verbose = false, color = false) {
     `MissedCase  ${status}  ${r.id}`,
     `${base?.revision.slice(0, 8) ?? "no base"} -> ${head.revision.slice(0, 8)}${worktree ? " + working files" : ""}  ·  ${r.settings.profile}  ·  ${r.budget.durationMs} ms`,
   ];
+  if (r.budget.reused) lines.push(`Cache       ${r.budget.reused.length} reused mutations`);
   if (r.settings.scan) {
     lines.push(
       `Scan        ${r.baseline?.runner} · ${r.settings.scan.added} new assertions`,
@@ -142,6 +143,7 @@ export function markdown(r: Report) {
     "",
     "| Observation | Result |",
     "| --- | --- |",
+    ...(r.budget.reused ? [`| Reused mutations | ${r.budget.reused.length} |`] : []),
     `| Baseline | ${r.baseline?.status ?? "not selected"} |`,
     `| Verified fixes | ${r.cases.filter((c) => c.verdict === "verified-fix").length} of ${r.cases.length} cases |`,
     `| Property violations | ${r.properties.filter((p) => p.verdict === "violation").length} of ${r.properties.length} properties |`,
