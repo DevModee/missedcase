@@ -1,0 +1,24 @@
+{
+  "$schema": "./schemas/missedcase-config.v1.schema.json",
+  "version": 1,
+  "include": ["src/safety.ts"],
+  "dependencies": "none",
+  "suite": {
+    "runner": "probe",
+    "tests": [
+      { "id": "source", "module": "src/safety.ts", "export": "projectFile", "args": ["src/main.ts"], "expected": true },
+      { "id": "parent", "module": "src/safety.ts", "export": "projectFile", "args": ["../outside.ts"], "expected": false }
+    ]
+  },
+  "cases": [
+    {
+      "id": "reserved",
+      "criterion": "Reject Windows device names on every platform.",
+      "module": "src/safety.ts",
+      "export": "projectFile",
+      "args": ["src/CON.ts"],
+      "expected": false,
+      "control": { "args": ["src/control.ts"], "expected": true }
+    }
+  ]
+}

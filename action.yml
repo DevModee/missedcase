@@ -1,0 +1,68 @@
+name: MissedCase
+description: Check local regression evidence and expose a read-only job summary.
+inputs:
+  config:
+    description: Reviewed JSON file in the repository root or a subdirectory
+    default: missedcase.json
+  base:
+    description: Local comparison ref or full commit ID for diff scope
+    default: ''
+  profile:
+    description: 'One of quick, standard, deep or local'
+    default: quick
+  min-score:
+    description: Optional required original mutation score from 0 to 100
+    default: ''
+  enforce:
+    description: Fail the step on functional failures or incomplete evidence
+    default: 'false'
+  artifact-name:
+    description: Unique artifact name within this workflow run
+    default: missedcase-evidence
+outputs:
+  run-id:
+    description: Stable MissedCase identifier
+    value: ${{ steps.check.outputs.run-id }}
+  exit-code:
+    description: 0 completed, 1 failure, 2 incomplete
+    value: ${{ steps.check.outputs.exit-code }}
+  artifact-url:
+    description: Download the evidence while the artifact is retained
+    value: ${{ steps.archive.outputs.artifact-url }}
+runs:
+  using: composite
+  steps:
+    - name: Run the reviewed local CLI
+      id: check
+      shell: bash
+      env:
+        MC_CONFIG: ${{ inputs.config }}
+        MC_BASE: ${{ inputs.base }}
+        MC_PROFILE: ${{ inputs.profile }}
+        MC_MIN_SCORE: ${{ inputs.min-score }}
+      run: node "$GITHUB_ACTION_PATH/scripts/action.mjs"
+    - name: Save this run's report and summaries
+      id: archive
+      if: steps.check.outputs.run-id != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: |
+          .missedcase/missedcase-report.json
+          .missedcase/summary.md
+          .missedcase/junit.xml
+        if-no-files-found: error
+        include-hidden-files: true
+        retention-days: 14
+    - name: Link the evidence to the job
+      if: steps.archive.outputs.artifact-url != ''
+      shell: bash
+      env:
+        MC_ARTIFACT: ${{ steps.archive.outputs.artifact-url }}
+      run: printf '\n[Download the evidence](%s)\n' "$MC_ARTIFACT" >> "$GITHUB_STEP_SUMMARY"
+    - name: Enforce the requested policy
+      if: inputs.enforce == 'true' && steps.check.outputs.exit-code != '0'
+      shell: bash
+      run: |
+        echo "MissedCase found a failure or incomplete evidence. See the job summary."
+        exit 1
