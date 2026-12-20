@@ -36,7 +36,12 @@ const responseSchema = z.discriminatedUnion("kind", [
 ]);
 const frame = z.strictObject({ data: responseSchema, peakKiB: z.int().nonnegative() });
 export type Response = z.infer<typeof responseSchema>;
-export type Call = { module: string; export: string; args: Json[] };
+export type Call = {
+  module: string;
+  export: string;
+  args: Json[];
+  observe?: import("./contracts.js").Direct["observe"];
+};
 
 const workerPath = fileURLToPath(
   new URL(import.meta.url.endsWith(".ts") ? "../dist/worker.js" : "./worker.js", import.meta.url),
@@ -198,7 +203,7 @@ export class Session {
 
   async suite(
     snap: Snapshot,
-    runner: "node" | "vitest",
+    runner: "node" | "vitest" | "jest",
     files: string[],
     phase: string,
     overlay: Overlay = new Map(),
@@ -232,6 +237,8 @@ export class Session {
             ...args.map((a) => {
               if (a.startsWith("--test-reporter="))
                 return "--test-reporter=<missedcase>/adapters/node-reporter.js";
+              if (a.startsWith("--reporters="))
+                return "--reporters=<missedcase>/adapters/jest-reporter.js";
               if (a.startsWith("--reporter="))
                 return "--reporter=<missedcase>/adapters/vitest-reporter.js";
               return a.replace(`${cwd}/`, "").replace(`${cwd}\\`, "").replaceAll("\\", "/");
@@ -245,6 +252,7 @@ export class Session {
           return proc;
         },
         assertion,
+        this.config.seed,
       );
       if (inspect && outcome.status === "passed") inspect(cwd, coverage);
       this.record(snap, overlay, phase, argv, code, start, outcome.status, outcome.reason, outcome);

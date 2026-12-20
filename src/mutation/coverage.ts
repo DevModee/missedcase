@@ -68,6 +68,7 @@ export async function ghost(
   if (
     !suite ||
     suite.runner === "vitest" ||
+    suite.runner === "jest" ||
     contract.expected === undefined ||
     contract.ignoreFields.length
   )

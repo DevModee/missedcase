@@ -56,11 +56,39 @@ function decode(stdout: string) {
   }
 }
 
-function command(cwd: string, runner: "node" | "vitest", files: string[]): string[] | undefined {
+function command(
+  cwd: string,
+  runner: "node" | "vitest" | "jest",
+  files: string[],
+  seed: number,
+): string[] | undefined {
   const ext = import.meta.url.endsWith(".ts") ? "ts" : "js";
   const reporter = new URL(`./${runner}-reporter.${ext}`, import.meta.url);
   if (runner === "node") {
     return ["--test", "--test-concurrency=1", `--test-reporter=${reporter.href}`, "--", ...files];
+  }
+  if (runner === "jest") {
+    const root = join(cwd, "node_modules", "jest");
+    const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+    if (manifest.name !== "jest" || !/^30\./.test(manifest.version)) return;
+    return [
+      join(root, "bin", "jest.js"),
+      `--reporters=${fileURLToPath(reporter)}`,
+      `--seed=${seed}`,
+      "--ci",
+      "--runInBand",
+      "--maxConcurrency=1",
+      "--no-watch",
+      "--no-watchAll",
+      "--no-cache",
+      "--no-coverage",
+      "--no-updateSnapshot",
+      "--no-passWithNoTests",
+      "--silent",
+      "--no-colors",
+      "--runTestsByPath",
+      ...files.map((file) => join(cwd, file)),
+    ];
   }
   const root = join(cwd, "node_modules", "vitest");
   const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -99,10 +127,11 @@ function command(cwd: string, runner: "node" | "vitest", files: string[]): strin
 /** Run explicit test files in a trusted, disposable snapshot. No project shell commands. */
 export async function runSuite(
   cwd: string,
-  runner: "node" | "vitest",
+  runner: "node" | "vitest" | "jest",
   files: string[],
   run: Run,
   assertion?: string,
+  seed = 42,
 ): Promise<SuiteOutcome> {
   try {
     if (
@@ -124,10 +153,12 @@ export async function runSuite(
   }
   let args: string[] | undefined;
   try {
-    args = command(realpathSync.native(cwd), runner, files);
+    args = command(realpathSync.native(cwd), runner, files, seed);
   } catch {
     args = undefined;
   }
+  if (!args && runner === "jest")
+    return problem("Install Jest 30 in the project before using the Jest adapter.");
   if (!args) return problem("Install Vitest 5 in the project before using the Vitest adapter.");
   const result = await run(args, {
     CI: "true",
