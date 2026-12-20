@@ -21,7 +21,10 @@ it.each([
   ["report", reportSchema],
   ["visual", visualResultSchema],
 ] as const)("publishes a valid, current JSON Schema for %s", (name, schema) => {
-  const file = JSON.parse(readFileSync(`schemas/missedcase-${name}.v1.schema.json`, "utf8"));
+  const revision = name === "visual" ? "v1" : "v1.1";
+  const file = JSON.parse(
+    readFileSync(`schemas/missedcase-${name}.${revision}.schema.json`, "utf8"),
+  );
   const generated = z.toJSONSchema(schema, {
     target: "draft-2020-12",
     io: name === "config" ? "input" : "output",
