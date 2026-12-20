@@ -64,6 +64,26 @@ it("keeps an import failure, wrong lockfile and failing control out of verified 
   );
 });
 
+it.each(["control", "assertion"])("keeps a mixed %s timeout inconclusive", async (phase) => {
+  const r = repo();
+  r.commit({ "coupon.ts": "export const valid = (h:number) => h<=18" });
+  const s = session(r.root);
+  const observe = s.observe.bind(s);
+  let count = 0;
+  s.observe = (...args) => {
+    if (args[2].endsWith(phase) && ++count === 2)
+      return Promise.resolve({ kind: "timeout", reason: "Worker timed out." });
+    return observe(...args);
+  };
+  const result = await verifyCase(s, expiry);
+  expect(result.verdict).toBe("inconclusive");
+  expect(result.reason).toContain("timed out");
+  expect(phase === "control" ? result.controls.after : result.after).toMatchObject([
+    { status: "passed" },
+    { status: "timeout" },
+  ]);
+});
+
 it("detects same-input instability in new processes", async () => {
   const r = repo();
   r.commit({ "coupon.ts": "export const valid = (h: number) => h < 18" });

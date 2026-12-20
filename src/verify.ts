@@ -116,6 +116,9 @@ export async function runAssertion(
 function first(results: Result[]): Observation {
   return results[0]?.status ?? "missing";
 }
+function incompleteAttempt(results: Result[]) {
+  return results.find((r) => r.status !== "passed" && r.status !== "failed");
+}
 export async function verifyCase(s: Session, c: Contract): Promise<CaseResult> {
   const { head, base, worktree } = s.pair;
   const reference = "reference" in c && !!c.reference;
@@ -172,6 +175,11 @@ export async function verifyCase(s: Session, c: Contract): Promise<CaseResult> {
         await runAssertion(s, snap, c, true, phase, new Map(), reference && side === "before"),
       );
     }
+    const interrupted = incompleteAttempt(results);
+    if (interrupted) {
+      out.reason = `Incomplete ${side} control. ${interrupted.reason}`;
+      return out;
+    }
     if (!stable(results)) {
       out.verdict = "flaky";
       out.reason = `Unstable ${side} control. Inspect the repeated runs.`;
@@ -196,6 +204,13 @@ export async function verifyCase(s: Session, c: Contract): Promise<CaseResult> {
     }
     if (out[side].length !== repeats) {
       out.reason = timeout.reason;
+      return out;
+    }
+  }
+  for (const [side] of sides) {
+    const interrupted = incompleteAttempt(out[side]);
+    if (interrupted) {
+      out.reason = `Incomplete ${side} assertion. ${interrupted.reason}`;
       return out;
     }
   }
