@@ -1,5 +1,9 @@
 # Configuration
 
+Use the [extended configuration schema](../schemas/missedcase-config.v1.1.schema.json) and [extended report schema](../schemas/missedcase-report.v1.1.schema.json) for new features. The original v1 files remain pinned for existing consumers. Both revisions use version 1. Set `"extendedOperators": true` to include nullish defaults, rounding and expanded historical ranking. Scan enables this by default outside reviewed plans.
+
+For a direct case set `"observe": "RangeError"` and use either `"returned"` or `"RangeError"` as both the primary and control expected outcomes. TypeError and SyntaxError work the same way. Only the exact selected constructor thrown by the call counts. Import failures and other exceptions are inconclusive. This tests the outcome category alone. Use a separate equality case for the return value. For numeric outputs `"observe": "numberKind"` accepts the strings finite, NaN, Infinity, -Infinity or -0. These modes exclude compare, ignored fields and finite-domain equivalence checks.
+
 Place `missedcase.json` at the Git root or use `--config` with a relative JSON path. The [version 1 schema](../schemas/missedcase-config.v1.schema.json) describes individual fields. The CLI also checks references, uniqueness and combinations of settings. Run `missedcase doctor` after editing. Unknown keys are rejected.
 
 ## A baseline and one extra assertion

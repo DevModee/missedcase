@@ -8,19 +8,23 @@ A coding agent fixes an off-by-one error and writes two passing tests. Both test
 
 Local CLI for JavaScript and TypeScript. No account, API key or model required. [1.x compatibility](docs/cli.md#compatibility-in-1x) · [CI runs](https://github.com/DevModee/missedcase/actions/workflows/verify.yml) · [Limits](docs/limitations.md) · [MIT](LICENSE)
 
+## New in 1.1
+
+Version 1.1 adds [automatic test discovery and PR checks](docs/scan.md), [Jest 30](docs/test-runners.md), [verified test generation](docs/generate.md), extended [Project DNA](docs/project-dna.md), interactive HTML, a read-only MCP server and a [VS Code extension](integrations/vscode). Discovery, historical ranking, generation and editor integrations are experimental.
+
 ## Try the demo
 
 Use Git and Node.js 24.12 or later. Install [MissedCase from npm](https://www.npmjs.com/package/missedcase) in an empty directory to try the demo.
 
 ```sh
-npm install --save-dev --ignore-scripts missedcase@1.0.0
+npm install --save-dev --ignore-scripts missedcase@1.1.0
 node node_modules/missedcase/examples/coupon.mjs
 ```
 
 To run the same example from source, use the release tag.
 
 ```sh
-git clone --branch v1.0.0 https://github.com/DevModee/missedcase.git
+git clone --branch v1.1.0 https://github.com/DevModee/missedcase.git
 cd missedcase
 npm ci --ignore-scripts
 npm run build
@@ -44,10 +48,10 @@ These are excerpts from the demo. The percentages describe **one synthetic edit*
 
 ## Use it in a project
 
-From the root of a trusted Git repository, install the CLI and commit the lockfile to preserve the integrity check on subsequent installs. For manual verification, download the [GitHub release](https://github.com/DevModee/missedcase/releases/tag/v1.0.0) and compare the tarball with `SHA256SUMS` before installing the local file.
+From the root of a trusted Git repository, install the CLI and commit the lockfile to preserve the integrity check on subsequent installs. For manual verification, download the [GitHub release](https://github.com/DevModee/missedcase/releases/tag/v1.1.0) and compare the tarball with `SHA256SUMS` before installing the local file.
 
 ```sh
-npm install --save-dev --ignore-scripts missedcase@1.0.0
+npm install --save-dev --ignore-scripts missedcase@1.1.0
 npx missedcase init
 npx missedcase doctor
 ```

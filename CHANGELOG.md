@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+- Discover new assertions with [scan](docs/scan.md) and opt in to discovery in the GitHub Action.
+- Support Jest 30 and explicit exception and numeric outcome contracts.
+- [Generate](docs/generate.md) a node:test regression from a verified direct case and check it against both revisions before printing it.
+- Add optional typed history patterns, expandable HTML reports, read-only MCP summaries and a separate VS Code extension.
+- Keep the original v1 schema files pinned. Use the v1.1 schemas for extended inputs and reports.
+
+Discovery, test generation, Project DNA and editor integrations are experimental. Use only trusted code.
+
 ## 1.0.0
 
 - Define the [1.x compatibility policy](docs/cli.md#compatibility-in-1x) for core CLI options, exit codes, configuration and JSON reports. The published v1 schemas are unchanged.
