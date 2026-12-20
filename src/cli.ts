@@ -186,6 +186,20 @@ function doctor(root: string, file: string) {
   });
   if (checks.at(-1)?.ok) {
     const c = loadConfig(root, file);
+    const base = c.base;
+    if (base !== undefined)
+      inspect("Base", () => {
+        try {
+          return `${base} · ${revision(root, base).slice(0, 12)}`;
+        } catch {
+          throw new Error(
+            `Configured base ${base} is not available locally. Fetch it or change "base" in ${file}.`,
+          );
+        }
+      });
+  }
+  if (checks.at(-1)?.ok) {
+    const c = loadConfig(root, file);
     if (c.suite?.runner === "vitest" || c.cases.some((c) => "runner" in c && c.runner === "vitest"))
       inspect("Vitest", () => {
         const v = readJson(root, "node_modules/vitest/package.json");

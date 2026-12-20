@@ -141,3 +141,45 @@ it("accepts passive Stop events once per snapshot and never stores session input
   expect(existsSync(join(r.root, ".missedcase/hook.lock"))).toBe(false);
   expect(r.git("status", "--porcelain")).toBe("M src/coupon.ts");
 });
+
+it("doctor checks that the configured base is available locally", () => {
+  const run = (root: string) => {
+    const result = spawnSync(process.execPath, [resolve("dist/cli.js"), "doctor", "--json"], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    return { code: result.status, body: JSON.parse(result.stdout) };
+  };
+
+  const none = repo();
+  none.commit({ "index.js": "export const n=0", "missedcase.json": JSON.stringify(config) });
+  const noBase = run(none.root);
+  expect(noBase.code).toBe(0);
+  expect(noBase.body.checks.some((c: { name: string }) => c.name === "Base")).toBe(false);
+
+  const existing = repo();
+  existing.commit({ "index.js": "export const n=0" });
+  existing.commit({
+    "index.js": "export const n=1",
+    "missedcase.json": JSON.stringify({ ...config, base: "HEAD~1" }),
+  });
+  const ok = run(existing.root);
+  expect(ok.code).toBe(0);
+  expect(ok.body.ok).toBe(true);
+  expect(ok.body.checks.find((c: { name: string }) => c.name === "Base")).toMatchObject({
+    ok: true,
+  });
+
+  const missing = repo();
+  missing.commit({
+    "index.js": "export const n=0",
+    "missedcase.json": JSON.stringify({ ...config, base: "origin/does-not-exist" }),
+  });
+  const bad = run(missing.root);
+  expect(bad.code).not.toBe(0);
+  expect(bad.body.ok).toBe(false);
+  const base = bad.body.checks.find((c: { name: string }) => c.name === "Base");
+  expect(base.ok).toBe(false);
+  expect(base.detail).toContain("origin/does-not-exist");
+  expect(base.detail).toContain("not available locally");
+});
