@@ -65,3 +65,10 @@ it("ignores types and tokens embedded in literals while retaining executable boo
   expect(list[0]?.operandType).toBe("string");
   expect(candidatesFor("a.ts", "const x = n+-y")).toEqual([]);
 });
+
+it("only recognizes generated markers in a source header", () => {
+  expect(
+    candidatesFor("source.js", "export const msg = 'Do not edit the profile'; const flag=true;"),
+  ).toHaveLength(1);
+  expect(candidatesFor("source.js", "/* do not edit */\nconst flag=true;")).toHaveLength(0);
+});

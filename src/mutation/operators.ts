@@ -119,7 +119,13 @@ function matchRange(line: number, ranges?: Range[]) {
 }
 
 export function candidatesFor(file: string, text: string, ranges?: Range[]): Candidate[] {
-  if (/(?:@generated\b|automatically generated|do not edit)/i.test(text.slice(0, 400))) return [];
+  const headers = ts.getLeadingCommentRanges(text, 0) ?? [];
+  if (
+    headers.some((h) =>
+      /(?:@generated\b|automatically generated|do not edit)/i.test(text.slice(h.pos, h.end)),
+    )
+  )
+    return [];
   const source = parse(file, text);
   const fileSha256 = hash(text);
   const list: Candidate[] = [];
