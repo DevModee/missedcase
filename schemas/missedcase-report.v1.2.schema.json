@@ -276,6 +276,12 @@
     "budget": {
       "type": "object",
       "properties": {
+        "reused": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "limits": {
           "$ref": "#/$defs/__schema5"
         },

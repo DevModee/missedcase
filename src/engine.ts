@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { baseline } from "./baseline.js";
 import { Budget, type Limits, limitsFor, type Profile } from "./budget.js";
 import type { Config } from "./config.js";
@@ -10,6 +11,7 @@ import {
   environment,
   identity,
   type Report,
+  readReport,
   reportSchema,
   settingsSchema,
 } from "./report.js";
@@ -19,6 +21,7 @@ import { Session } from "./session.js";
 import { verifyCase } from "./verify.js";
 
 export interface Options {
+  incremental?: boolean | undefined;
   scan?: { added: number; notes: string[] } | undefined;
   head?: string | undefined;
   base?: string | undefined;
@@ -92,6 +95,23 @@ export async function check(
   for (const c of order) cases.push(await verifyCase(s, c));
   const original = await baseline(s, !!settings.scan?.added);
   const properties = await explore(s, profile, saved?.properties);
+  const reused: string[] = [];
+  let cached: Report["mutation"] = null;
+  if (options.incremental && !saved && original?.status === "passed") {
+    try {
+      const prior = readReport(root);
+      const key = (e: Report["environment"]) => digest({ ...e, git: e.git.head.tree });
+      if (
+        key(prior.environment) === key(env) &&
+        prior.settings.seed === settings.seed &&
+        prior.settings.limits.repetitions === settings.limits.repetitions &&
+        isDeepStrictEqual(prior.baseline, original)
+      )
+        cached = prior.mutation;
+    } catch {
+      // Missing, outdated or invalid cache entries require a fresh run.
+    }
+  }
   const mutation = await mutations(
     s,
     profile,
@@ -100,6 +120,8 @@ export async function check(
     cases,
     settings.strategy,
     saved?.mutation,
+    cached,
+    reused,
   );
   const observations = {
     environment: env,
@@ -108,7 +130,7 @@ export async function check(
     cases,
     properties,
     mutation,
-    budget: budget.summary(),
+    budget: { ...budget.summary(), ...(options.incremental ? { reused } : {}) },
   };
   const evidence: Omit<Report, "id"> = {
     schemaVersion: 1,

@@ -273,6 +273,8 @@ export async function mutations(
   cases: CaseResult[],
   strategy: Config["strategy"],
   previous?: MutationReport | null,
+  cached?: MutationReport | null,
+  reused: string[] = [],
 ): Promise<MutationReport | null> {
   if (
     !s.config.suite ||
@@ -302,8 +304,28 @@ export async function mutations(
         (priority.get(a.candidate.id) ?? Infinity) - (priority.get(b.candidate.id) ?? Infinity),
     );
   }
+  const hits = new Map(cached?.results.map((r) => [r.candidate.id, r]));
   for (const { candidate, origin } of selected) {
     if (results.length >= s.budget.limits.maxMutants) break;
+    const hit = hits.get(candidate.id);
+    if (
+      hit &&
+      s.budget.remainingMs > 0 &&
+      digest(candidate) === digest(hit.candidate) &&
+      hit.outcomes.length === s.budget.limits.repetitions &&
+      consistent(hit.outcomes) &&
+      ((hit.status === "detected" &&
+        hit.outcomes.every((o) => o.status === "failed" && o.failed > 0)) ||
+        (hit.status === "survived" &&
+          !s.config.cases.length &&
+          !hit.search &&
+          !hit.detectedBy &&
+          hit.outcomes.every((o) => o.status === "passed")))
+    ) {
+      results.push({ ...hit, candidate, origin });
+      reused.push(candidate.id);
+      continue;
+    }
     if (!s.budget.canRun(candidate.id, s.budget.limits.repetitions)) break;
     s.budget.mutants++;
     results.push(await execute(s, baseline, cases, candidate, origin));

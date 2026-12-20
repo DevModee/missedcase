@@ -59,6 +59,7 @@ const reviewEvidence = z.strictObject({
   frozen: z.boolean(),
 });
 const consumption = z.strictObject({
+  reused: z.array(z.string()).optional(),
   limits: limitsSchema,
   processes: count,
   iterations: count,
