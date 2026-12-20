@@ -1,6 +1,6 @@
 {
   "name": "missedcase",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Verify which tests catch a regression across Git revisions and replay the evidence locally.",
   "license": "MIT",
   "repository": {
@@ -29,6 +29,9 @@
     "skills/missedcase",
     "examples/coupon.mjs",
     "docs/cli.md",
+    "docs/generate.md",
+    "docs/scan.md",
+    "docs/test-runners.md",
     "docs/configuration.md",
     "docs/limitations.md",
     "SECURITY.md",
@@ -56,6 +59,7 @@
     "@biomejs/biome": "2.6.11",
     "@types/node": "24.19.5",
     "ajv": "8.20.0",
+    "jest": "30.5.2",
     "playwright": "1.66.1",
     "vitest": "5.1.2"
   }
