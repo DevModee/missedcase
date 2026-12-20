@@ -50,3 +50,13 @@ The table assumes no configured `base`. A configured base changes the reference 
 `check` returns **0** for completed checks, **1** for a repeated failure or missed threshold and **2** for incomplete evidence or invalid input. Failure takes precedence when work also remains pending. Inspect `budget.pending` in either case. A verified fix or a surviving mutation alone does not fail a check.
 
 A matched `replay` returns the reproduced code, including 1 for a reproduced failure. Divergence returns 2. Reading a valid `report` returns 0 regardless of its saved verdict. The passive `hook` returns 0 even if verification needs attention.
+
+## Compatibility in 1.x
+
+Automations can rely on the documented flags for `init`, `doctor`, `check`, `report` and `replay`, the exit codes above, and the version 1 configuration and report schemas shipped in `schemas/`. Breaking changes to these interfaces require a new major release. The schema version and CLI version advance independently. Passing JSON Schema validation alone cannot check every cross-field rule or local dependency.
+
+Use `check --json`, `report --format json` or `replay MC-ID --json` for a full report. Check for `schemaVersion` before reading observations. An invocation that fails before producing evidence can return an error object with `error` and `exitCode` instead. A completed check with exit code 2 can still provide a report with partial evidence. Treat identifiers as opaque. Avoid parsing prose, terminal colors, HTML or Markdown.
+
+Reading a report and reproducing it are separate operations. Keep the original CLI archive, Node version, platform, dependencies, configuration, revisions and local evidence for replay. A patch release can change classifications, timing or mutation selection. Run IDs need not match across tool versions.
+
+Project DNA ranking and learning, regression cards, agent hooks and visual checks remain experimental. Their storage layouts and behavior can change within 1.x. The CLI is the supported entry point. Files under `dist/` are internal modules.

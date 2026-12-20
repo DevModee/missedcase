@@ -1,4 +1,6 @@
-# Limits of the beta
+# Limits of MissedCase
+
+See the [1.x compatibility policy](cli.md#compatibility-in-1x) for the supported interfaces and experimental features.
 
 **Run only trusted code.** Temporary copies isolate ordinary edits. Tests, dependencies, setup code and browser pages can still perform actions with the host's permissions. Export workers use Node permissions to restrict accidental access. Treat untrusted contributions as requiring a separate disposable environment with no credentials, restricted network access and no writable access to the original checkout.
 
