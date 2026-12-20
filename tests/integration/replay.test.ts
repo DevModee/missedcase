@@ -106,3 +106,65 @@ it("rechecks only concrete generated failures on replay and keeps opt-in roles p
   expect(JSON.stringify(result)).not.toContain("local-verifier");
   expect((await replay(r.root, config, result.id)).budget.iterations).toBe(0);
 });
+
+it("retains per-property iteration budgets when replay skips an earlier generator", async () => {
+  const r = project();
+  const generator = {
+    module: "valid.ts",
+    export: "valid",
+    generators: [{ kind: "integer", min: 17, max: 18 }],
+  };
+  const cfg = configSchema.parse({
+    version: 1,
+    limits: { maxIterations: 20, repetitions: 2 },
+    properties: [
+      {
+        ...generator,
+        id: "P1",
+        criterion: "Strict",
+        checks: [{ kind: "comparison", arg: 0, op: "<", bound: 18 }],
+      },
+      {
+        ...generator,
+        id: "P2",
+        criterion: "Inclusive",
+        checks: [{ kind: "comparison", arg: 0, op: "<=", bound: 18 }],
+      },
+    ],
+  });
+  const original = await check(r.root, cfg);
+  expect(original.properties.map((p) => p.verdict)).toEqual(["violation", "passed"]);
+  persist(r.root, original, cfg);
+  const again = await replay(r.root, cfg, original.id);
+  expect(again.budget.iterations).toBe(original.properties[1]?.result?.iterations);
+  expect(again.id).toBe(original.id);
+});
+it("uses the same field normalization at comparison, repeat and replay time", async () => {
+  const r = repo();
+  r.commit({ "valid.js": "exports.check = value => ({value,pid:process.pid});" });
+  const input = {
+    id: "N",
+    criterion: "Keep the input",
+    module: "valid.js",
+    export: "check",
+    args: [1],
+    expected: { value: 1 },
+    control: { args: [2], expected: { value: 2 } },
+    ignoreFields: ["pid"],
+  };
+  const compare = await check(
+    r.root,
+    configSchema.parse({
+      version: 1,
+      cases: [{ ...input, intent: "compare", expected: undefined }],
+    }),
+  );
+  expect(compare.exitCode).toBe(2);
+  r.commit({ "readme.md": "metadata" });
+  const cfg = configSchema.parse({ version: 1, limits: { repetitions: 2 }, cases: [input] });
+  const report = await check(r.root, cfg);
+  expect(report.cases[0]?.verdict).toBe("passed-both");
+  expect(report.cases[0]?.after[0]?.actual).toEqual({ value: 1 });
+  persist(r.root, report, cfg);
+  expect((await replay(r.root, cfg, report.id)).id).toBe(report.id);
+});

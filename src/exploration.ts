@@ -78,6 +78,10 @@ export async function explore(s: Session, profile: Profile, frozen: Exploration[
       (e) => e.id === property.id && e.contractSha256 === out.contractSha256,
     )?.result;
     if (saved?.counterexample && saved.failedCheck !== null) {
+      // Replaying the example skips generation, but later properties must retain their original quotas.
+      s.budget.replayReservations.iterations += saved.iterations;
+      s.budget.replayReservations.processes++;
+      if (saved.shrinkInterrupted) s.budget.defer(`shrinking ${property.id}`);
       out.result = saved;
       await verifyFailure(s, property, out, saved);
       continue;

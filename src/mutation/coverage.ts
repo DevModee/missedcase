@@ -79,7 +79,11 @@ export async function ghost(
           .map((t) => t.id)
       : files;
   for (const test of tests.slice(0, 3)) {
-    if (s.budget.limits.maxProcesses - s.budget.processes < 2) return null;
+    if (
+      s.budget.limits.maxProcesses - s.budget.processes - s.budget.replayReservations.processes <
+      2
+    )
+      return null;
     let both = true;
     for (const variant of [new Map(), overlay]) {
       let hit = false;

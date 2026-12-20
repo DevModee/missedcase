@@ -55,6 +55,7 @@ export class Budget {
   readonly pending = new Set<string>();
   processes = 0;
   iterations = 0;
+  replayReservations = { iterations: 0, processes: 0 };
   mutants = 0;
   peakChildKiB = 0;
 
@@ -66,14 +67,17 @@ export class Budget {
     return Math.max(0, this.limits.timeoutMs - this.durationMs);
   }
   get remainingIterations() {
-    return Math.max(0, this.limits.maxIterations - this.iterations);
+    return Math.max(
+      0,
+      this.limits.maxIterations - this.iterations - this.replayReservations.iterations,
+    );
   }
   defer(task: string) {
     this.pending.add(task);
   }
   canRun(task: string, needed = 1): boolean {
     if (this.remainingMs <= 0) this.defer(`time limit before ${task}`);
-    else if (this.processes + needed > this.limits.maxProcesses)
+    else if (this.processes + this.replayReservations.processes + needed > this.limits.maxProcesses)
       this.defer(`process limit before ${task}`);
     else return true;
     return false;
