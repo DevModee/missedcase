@@ -1,38 +1,75 @@
-# Blindcheck
+# MissedCase
 
-Can the tests in a pull request catch the bug the patch claims to fix?
+[![Verify](https://github.com/DevModee/missedcase/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DevModee/missedcase/actions/workflows/verify.yml?query=branch%3Amain)
 
-Blindcheck is a proposed local verification workflow for coding agents. It pairs an acceptance criterion with a test, runs that test against two revisions and keeps the evidence needed to repeat the comparison.
+**Would your tests catch the bug if someone put it back?**
 
-**Estado actual** · Diseño técnico en discusión. Este repositorio contiene documentación. La CLI, la skill, la integración continua y los resultados de evaluación están pendientes. Todavía no hay un paquete oficial para instalar.
+A coding agent fixes an off-by-one error and writes two passing tests. Both tests also pass on the broken version. MissedCase runs the same assertion against two Git revisions, reintroduces selected mistakes in disposable copies and shows exactly which tests notice.
 
-## Una prueba que vale la pena guardar
+Local CLI for JavaScript and TypeScript. No account, API key or model required. **Alpha** · [CI runs](https://github.com/DevModee/missedcase/actions/workflows/verify.yml) · [Limits](docs/limitations.md) · [MIT](LICENSE)
 
-Supongamos que un cupón se puede usar hasta las 18:00 inclusive. El cambio reemplaza una comparación estricta por una inclusiva. Los tests actuales solo prueban las 17:59 y las 18:01. Pasan tanto antes como después.
+## Try it in a minute
 
-Blindcheck debería pedirle a un revisor que lea el requisito y elija casos antes de ver la solución. Para el caso de las 18:00, con reloj y zona horaria fijos, el resultado esperado sería el siguiente.
+Use Git and Node.js 24.12 or later. Start with a trusted checkout. The alpha is distributed through GitHub. Avoid fetching an unverified package from npm by name.
 
-| Ejecución propuesta | Resultado que justificaría guardar el test |
+```sh
+git clone https://github.com/DevModee/missedcase.git
+cd missedcase
+npm ci --ignore-scripts
+npm run build
+npm run demo
+```
+
+The [demo](examples/coupon.mjs) creates a temporary repository. A coupon is valid through hour 18. The test suite checks 17 and 19. A generated property finds the missing input and repeats it in fresh processes. The demo then fixes the comparison, adds that exact input as a case and replays the result.
+
+```text
+Suite       passed  2/2 passed  ·  3 runs
+hours  violation  Postcondition 1 failed. The same check failed again on the saved input.
+  Input [18]  ·  seed 42  ·  path 45
+
+C1  verified-fix  Accept through hour 18, inclusive.
+  [18]  false -> true  expected true
+Mutations   0/1 detected (0%)  ·  1 survived  ·  0 excluded
+Added tests detect 1 more  ·  100% on the same variants
+```
+
+These are excerpts from the demo. The percentages describe **one synthetic edit**. The original tests still pass when `<=` becomes `<`. The added assertion catches it. The temporary repository and its evidence are removed on exit.
+
+## Use it in a project
+
+Download [the release archive](https://github.com/DevModee/missedcase/releases/download/v0.1.0-alpha.1/missedcase-0.1.0-alpha.1.tgz) or build it with `npm pack` after the steps above. From the target Git root, adjust the local path to that archive.
+
+```sh
+npm install --save-dev --ignore-scripts ../missedcase-0.1.0-alpha.1.tgz
+node node_modules/missedcase/dist/cli.js init
+node node_modules/missedcase/dist/cli.js doctor
+```
+
+Review `missedcase.json`, select the tests to treat as the original suite and add a separate [case and control](docs/configuration.md). Check the last commit or supply `--base`. Use `--worktree` to include uncommitted changes.
+
+```sh
+node node_modules/missedcase/dist/cli.js check --diff --profile quick
+node node_modules/missedcase/dist/cli.js report --format markdown
+```
+
+Run the printed `replay` command with the same local binary and the saved run ID. Keep `.missedcase/` private. **Only run trusted code.** Test runners and dependencies can use your account's permissions. Read the [security policy](SECURITY.md).
+
+## What the evidence means
+
+| Question | Where to start |
 | --- | --- |
-| Versión previa | Falla la aserción porque el cupón se rechaza |
-| Versión corregida | El mismo test acepta el cupón |
-| Versión corregida con el error reintroducido | La aserción vuelve a fallar |
-| Repetición local | Se observa la misma diferencia sin consultar al modelo |
+| Did the intended assertion fail before and pass after? | [Direct exports, node:test and Vitest](docs/test-runners.md) |
+| Which mistakes escaped the suite? | [Diff-scoped mutations and coverage](docs/mutation-testing.md) |
+| Which input breaks the rule? | [Properties, contracts and shrinking](docs/properties.md) |
+| Can another developer repeat it? | [Replay](docs/replay.md) and [CI artifacts](docs/ci.md) |
+| Can past fixes guide the next check? | [Project DNA and memory](docs/project-dna.md), experimental |
+| How can an agent design cases before seeing the patch? | [Agent Skill and passive hook](docs/agent-skills.md) |
+| How can I exercise a synthetic browser fixture? | [Optional Playwright checks](docs/visual.md) |
 
-Es un ejemplo hipotético. Si falla la instalación o falta un módulo, el resultado es inconcluso. Si el requisito omite si el límite es inclusivo, corresponde pedir una definición.
+An import failure, a missing test or a failing control cannot confirm a repair. A consistent result over three runs can still be flaky. A run with no executable mutations has no score.
 
-## Qué queremos comprobar
+StrykerJS offers broader mutation tooling. TestDelta evaluates tests across revisions. MissedCase connects a specific requirement, control, observed values and a repeatable local check. See the [comparison](docs/comparison.md), [benchmark](docs/benchmarks.md) and [research notes](docs/research.md) for scope and evidence.
 
-La hipótesis es que los fallos históricos del propio proyecto permiten encontrar regresiones que se escapan a los operadores de mutación genéricos con el mismo tiempo de ejecución. El primer experimento comparará ambas estrategias sobre correcciones posteriores a los antecedentes utilizados.
+[Getting started](docs/getting-started.md) · [CLI](docs/cli.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-## Documentación
-
-1. [Las 20 mejoras y sus criterios de aceptación](docs/mejoras.md)
-2. [Arquitectura, aislamiento y evidencia](docs/arquitectura.md)
-3. [Experimento público, distribución y publicación](docs/validacion.md)
-
-## Cómo participar
-
-El aporte más útil en esta etapa es un ejemplo público y pequeño con el requisito original, el commit de corrección, el comando de prueba y una explicación de qué resultado distingue las versiones. Usá datos sintéticos. Evitá credenciales, registros privados y reportes de producción.
-
-Inspiración inicial en el [Short de FaztCode sobre tests adversariales](https://www.youtube.com/shorts/sycK_zcfoLc). La propuesta combina revisión independiente, pruebas por propiedades y mutaciones locales sobre lógica funcional.
+The most useful contribution is a small, public regression with a clear rule and a test that passes on the wrong version. Include a control that works on both revisions.
