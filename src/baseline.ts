@@ -48,6 +48,7 @@ export async function observeSuite(
       passed: 0,
       skipped: 0,
       failedTests: [],
+      discovery: null,
     };
   const failedTests = suite.tests
     .filter((c, i) => {
@@ -61,6 +62,7 @@ export async function observeSuite(
       ? "A probe output differed from its expectation. Check the failing input."
       : "All explicit probe outputs matched.",
     total: suite.tests.length,
+    discovery: digest(suite.tests.map((c) => c.id)),
     passed: suite.tests.length - failedTests.length,
     failed: failedTests.length,
     failedTests,
@@ -72,7 +74,7 @@ export function consistent(results: SuiteOutcome[]) {
   return (
     new Set(
       results.map((r) =>
-        digest([r.status, r.passed, r.skipped, r.total, [...r.failedTests].sort()]),
+        digest([r.status, r.passed, r.skipped, r.total, r.discovery, [...r.failedTests].sort()]),
       ),
     ).size < 2
   );

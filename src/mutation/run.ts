@@ -120,7 +120,8 @@ async function execute(
     }
     if (
       result.total !== baseline.outcomes[0]?.total ||
-      result.skipped !== baseline.outcomes[0].skipped
+      result.skipped !== baseline.outcomes[0].skipped ||
+      result.discovery !== baseline.outcomes[0].discovery
     ) {
       out.reason = "The variant changed test discovery. Inspect skips and registration conditions.";
       return out;

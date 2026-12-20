@@ -144,3 +144,21 @@ it("does not count module load failures as kills", async () => {
   });
   expect(result.exitCode).toBe(2);
 });
+
+it("does not credit a different dynamically registered test as a kill", async () => {
+  const r = repo();
+  r.commit({
+    "coupon.ts": "export const valid=(x:number)=>x<=18;",
+    "switch.test.ts": `import {test} from 'node:test';
+ import assert from 'node:assert/strict';
+ import {valid} from './coupon.ts';
+ test(valid(18)?"one":"another",()=>assert.equal(valid(18),true));`,
+  });
+  const report = await check(
+    r.root,
+    configSchema.parse({ version: 1, suite: { runner: "node" }, limits: { repetitions: 2 } }),
+  );
+  expect(report.mutation?.summary).toMatchObject({ denominator: 0, detected: 0, invalid: 1 });
+  expect(report.mutation?.results[0]?.reason).toContain("discovery");
+  expect(report.exitCode).toBe(2);
+});
