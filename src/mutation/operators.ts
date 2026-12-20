@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import ts from "typescript";
 import { z } from "zod";
 import type { Config } from "../config.js";
@@ -114,6 +116,67 @@ function primitive(node: ts.Expression): Operand {
   return "unknown";
 }
 
+// Resolve lexical bindings in this snapshot only. Never follow a project's imports,
+// load compiler plugins or consult a different checkout's ambient declarations.
+let standardLibrary: ts.SourceFile | undefined;
+function boundaryTypes(source: ts.SourceFile) {
+  standardLibrary ??= ts.createSourceFile(
+    "__standard.d.ts",
+    readFileSync(createRequire(import.meta.url).resolve("typescript/lib/lib.es5.d.ts"), "utf8"),
+    ts.ScriptTarget.ESNext,
+    true,
+  );
+  const library = standardLibrary;
+  const files = new Map([
+    [library.fileName, library],
+    [source.fileName, source],
+  ]);
+  const program = ts.createProgram(
+    [...files.keys()],
+    {
+      noLib: true,
+      noResolve: true,
+      types: [],
+      strict: true,
+      target: ts.ScriptTarget.ESNext,
+    },
+    {
+      getSourceFile: (name) => files.get(name),
+      getDefaultLibFileName: () => library.fileName,
+      getCurrentDirectory: () => "",
+      getCanonicalFileName: (name) => name,
+      getNewLine: () => "\n",
+      useCaseSensitiveFileNames: () => true,
+      fileExists: (name) => files.has(name),
+      readFile: (name) => files.get(name)?.text,
+      writeFile() {},
+    },
+  );
+  const checker = program.getTypeChecker();
+  return (node: ts.Expression): Operand => {
+    if (ts.isCallExpression(node)) {
+      const callee = node.expression;
+      if (
+        !ts.isPropertyAccessExpression(callee) ||
+        !ts.isIdentifier(callee.expression) ||
+        callee.expression.text !== "Math" ||
+        !["sqrt", "abs"].includes(callee.name.text) ||
+        node.arguments.length !== 1 ||
+        !node.arguments[0] ||
+        !(checker.getTypeAtLocation(node.arguments[0]).flags & ts.TypeFlags.NumberLike) ||
+        checker.getSymbolAtLocation(callee.expression)?.valueDeclaration?.getSourceFile() !==
+          library
+      )
+        return "unknown";
+    } else if (!ts.isIdentifier(node)) return primitive(node);
+    const flags = checker.getTypeAtLocation(node).flags;
+    if (flags & ts.TypeFlags.NumberLike) return "number";
+    if (flags & ts.TypeFlags.BigIntLike) return "bigint";
+    if (flags & ts.TypeFlags.StringLike) return "string";
+    return "unknown";
+  };
+}
+
 function matchRange(line: number, ranges?: Range[]) {
   return ranges === undefined || ranges.some((r) => r.start <= line && line <= r.end);
 }
@@ -129,6 +192,7 @@ export function candidatesFor(file: string, text: string, ranges?: Range[]): Can
   const source = parse(file, text);
   const fileSha256 = hash(text);
   const list: Candidate[] = [];
+  let resolveBoundary: ReturnType<typeof boundaryTypes> | undefined;
   function emit(token: ts.Node, expression: ts.Expression, operandType: Operand) {
     const start = token.getStart(source);
     const end = token.getEnd();
@@ -171,8 +235,20 @@ export function candidatesFor(file: string, text: string, ranges?: Range[]): Can
     )
       return;
     if (ts.isBinaryExpression(n)) {
-      const a = primitive(n.left),
-        b = primitive(n.right);
+      let resolve = primitive;
+      if (
+        /\.[cm]?tsx?$/i.test(file) &&
+        ["<", ">", "<=", ">="].includes(n.operatorToken.getText(source)) &&
+        matchRange(
+          source.getLineAndCharacterOfPosition(n.operatorToken.getStart(source)).line + 1,
+          ranges,
+        )
+      ) {
+        resolveBoundary ??= boundaryTypes(source);
+        resolve = resolveBoundary;
+      }
+      const a = resolve(n.left),
+        b = resolve(n.right);
       emit(n.operatorToken, n, a === b ? a : "unknown");
     } else if (n.kind === ts.SyntaxKind.TrueKeyword || n.kind === ts.SyntaxKind.FalseKeyword)
       emit(n, n as ts.Expression, "unknown");

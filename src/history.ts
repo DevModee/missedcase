@@ -96,7 +96,7 @@ export async function learn(root: string, config: Config, ref: string, caseId: s
   const candidate = matches[0];
   if (!candidate || matches.length !== 1)
     throw new Error(
-      "No unique typed boundary inversion matches the parent. Choose an isolated correction with an explicit parameter type.",
+      "No unique typed boundary inversion matches the parent. Choose an isolated comparison fix with matching primitive operand types.",
     );
   const budget = new Budget(limitsFor(config.profile, config.limits));
   const session = new Session(pair, config, budget);

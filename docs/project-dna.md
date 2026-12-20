@@ -13,7 +13,9 @@ Use the second command only when HEAD is the historical fix for `C1`. Otherwise 
 
 Learning requires a single-parent commit, an existing module and a direct verification case with `boundary` set to `inclusive` or `exclusive`. For example, the [coupon case](configuration.md) can confirm a change from `h < 18` to `h <= 18` in `export const accept = (h: number) => h <= 18`.
 
-The engine requires one compatible inversion that restores the parent module's token sequence. It recognizes matching primitive operands from explicit parameter types or literals. The control must pass, the case must fail on the parent and pass on the fix, and the inverse must repeatedly recover the earlier failing output. The resulting `.missedcase/dna/DNA-*.json` links the contract, revisions, source fingerprints, attempts, operator and inverse observations.
+The engine requires one compatible inversion that restores the parent module's token sequence. The control must pass, the case must fail on the parent and pass on the fix, and the inverse must repeatedly recover the earlier failing output. The resulting `.missedcase/dna/DNA-*.json` links the contract, revisions, source fingerprints, attempts, operator and inverse observations.
+
+Both operands must have the same recognized primitive type (number, string or bigint). For TypeScript comparisons the compiler checks literals, local bindings and a narrow set of numeric calls to the global `Math.sqrt` and `Math.abs`. It sees one source file and the bundled ES5 declarations. It does not follow imports, load plugins or read the project's TypeScript configuration. Unknown operands cannot qualify a comparison for historical ranking. Types are a selection aid. The runtime checks still decide whether the repair qualifies.
 
 ## Compare strategies on a later change
 
@@ -25,6 +27,8 @@ missedcase check --diff --strategy history --max-mutants 3
 Keep the revisions, configuration, dependencies and limits fixed. Save both run IDs. Compare selected variants, added detections, elapsed time and unfinished work. A small cap can produce a partial run.
 
 The historical fix must already be reachable from the target's base. A committed candidate cannot train on itself. Matching requires a boundary case for the current module and callable, the same operator swap, primitive operand type and surrounding expression context. The report's `origin` links the selected variant to its evidence. This strategy reorders existing candidates. Without eligible evidence it preserves generic ordering. Its value on unfamiliar code remains experimental.
+
+The [chronological pilot](../benchmarks/dna/protocol.md) shows how a verified loop bound affected the order of mutations in a later refactor. The original suite detected both matching edits. The extra case found no additional survivor.
 
 ## Manage regression cards
 

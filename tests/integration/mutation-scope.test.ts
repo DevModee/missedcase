@@ -72,3 +72,27 @@ it("only recognizes generated markers in a source header", () => {
   ).toHaveLength(1);
   expect(candidatesFor("source.js", "/* do not edit */\nconst flag=true;")).toHaveLength(0);
 });
+
+it("resolves numeric loop bounds and rejects shadowed or unresolved operands", () => {
+  const types = (body: string) =>
+    candidatesFor("src/limits.ts", body)
+      .filter((c) => c.operator === "boundary")
+      .map((c) => c.operandType);
+  expect(
+    types(`export function f(n:number) {
+    const size: number = n;
+    for(let i = 1; i <= size; i++) {}
+    for(let j:number = 1; j <= Math.sqrt(n); j++) {}
+    return Math.abs(n - 2) <= 1;
+  }`),
+  ).toEqual(["number", "number", "number"]);
+  expect(
+    types(`export const f = (Math: {sqrt(n:number):number}, n:number) => Math.sqrt(n) <= 1;`),
+  ).toEqual(["unknown"]);
+  expect(types(`import { n } from "./outside"; export const f = () => n < 10;`)).toEqual([
+    "unknown",
+  ]);
+  expect(types(`export function f(n:number) { { const n = "2"; return n < 10; } }`)).toEqual([
+    "unknown",
+  ]);
+});
