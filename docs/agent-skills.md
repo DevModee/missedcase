@@ -23,6 +23,12 @@ The [skills CLI](https://github.com/vercel-labs/skills) also accepts a GitHub re
 
 ## What was verified
 
+On 2026-12-20, the public repository installation was verified on Windows with Node 26.15.1 and skills 1.11.0. A fresh Git project received the Codex copy, the installer listed it and the file digest matched the checkout. To repeat the project-local installation after reviewing the source, run the command below.
+
+```sh
+npx skills@1.11.0 add DevModee/missedcase --project --skill missedcase --agent codex --copy --no-telemetry
+```
+
 On 2026-12-19, the skill passed the reference validator (`skills-ref` 0.1.1) and the local skill authoring validator. On Windows with Node 26.7.0, `skills` 1.11.0 discovered the local repository copy. For **each of nine installer targets**, a fresh Git project received a project-scoped copy, the installer listed it as tracked and the SHA-256 of the copied file matched the source. The last column gives the observed parent directory of `missedcase/SKILL.md`.
 
 | Client documentation | Installer target | Observed directory |
