@@ -49,9 +49,9 @@ For `check`, select at least one of `suite`, `cases` or `properties`. IDs across
 - **Review.** Add `{"source":"SPEC.md","interface":"accept(hour: number): boolean","isolation":"contract-only","seen":["spec","interface"]}` as `review` for a reviewer with only those materials. Put `C1: Accept through hour 18.` on its own line in the specification. Match every case and property ID and criterion exactly. Run `missedcase review --freeze` before checking. Use `shared` when code, history, tests or the patch were visible, or `unknown` if unsure.
 - **Visual.** A [visual plan](https://github.com/DevModee/missedcase/blob/main/docs/visual.md) runs separately via `missedcase visual`.
 
-## Per-file mutation thresholds (unreleased)
+## Per-file mutation thresholds
 
-Add rules to the existing configuration. Use the [v1.2 config](../schemas/missedcase-config.v1.2.schema.json) and [report](../schemas/missedcase-report.v1.2.schema.json) schemas for this source build. The published npm 1.1.0 CLI does not read this option.
+Add rules to the existing configuration. Use the [v1.2 config](../schemas/missedcase-config.v1.2.schema.json) and [report](../schemas/missedcase-report.v1.2.schema.json) schemas with MissedCase 1.2 or later.
 
 ```json
 {

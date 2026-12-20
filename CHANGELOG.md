@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Check explicit decision tables in fresh workers before the first commit with the experimental matrix command.
+- Compare previously detected mutations against HEAD with the experimental regressions command.
+- Reuse stable mutation results from a trusted local report with --incremental.
+- Apply per-file score and survivor limits and prioritize protected files within the mutation budget. Use the v1.2 schema files for these extensions.
+
 ## 1.1.0
 
 - Discover new assertions with [scan](docs/scan.md) and opt in to discovery in the GitHub Action.
