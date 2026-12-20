@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile, execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { once } from "node:events";
 import {
   existsSync,
@@ -178,7 +178,7 @@ try {
   await once(server, "listening");
   env.ANTHROPIC_BASE_URL = "http://127.0.0.1:" + server.address().port;
   // The local endpoint ignores this synthetic placeholder. No account credentials are needed.
-  env.ANTHROPIC_API_KEY = "loopback-fixture-only";
+  env.ANTHROPIC_API_KEY = randomUUID();
   console.log(execFileSync(client, ["--version"], options).trim(), process.version);
   const invoke = async (turn) => {
     const { stdout } = await promisify(execFile)(
