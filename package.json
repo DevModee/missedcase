@@ -27,6 +27,7 @@
     "dist",
     "schemas",
     "skills/missedcase",
+    "examples/coupon.mjs",
     "docs/cli.md",
     "docs/configuration.md",
     "docs/limitations.md",
@@ -42,6 +43,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
+    "demo": "node examples/coupon.mjs",
+    "test:package": "node scripts/test-package.mjs",
     "verify": "npm run lint && npm run typecheck && npm run build && npm test"
   },
   "dependencies": {
