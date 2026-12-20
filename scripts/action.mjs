@@ -10,7 +10,9 @@ const { GITHUB_OUTPUT, GITHUB_STEP_SUMMARY, MC_CONFIG, MC_PROFILE, MC_BASE, MC_M
 if (!GITHUB_OUTPUT || !GITHUB_STEP_SUMMARY) throw new Error("Run this script as a GitHub Actions step.");
 if (!lstatSync(cli,{throwIfNoEntry:false})?.isFile())throw new Error("Build MissedCase or install its reviewed tarball locally before this step.");
 
-const args=[cli,"check","--ci","--json","--config",MC_CONFIG||"missedcase.json","--profile",MC_PROFILE||"quick"];
+const scan=process.env.MC_SCAN==="true";
+const args=[cli,scan?"scan":"check","--ci","--json","--profile",MC_PROFILE||"quick"];
+if(!scan||(MC_CONFIG&&MC_CONFIG!=="missedcase.json"))args.push("--config",MC_CONFIG||"missedcase.json");
 if(MC_BASE)args.push("--diff","--base",MC_BASE);
 if(MC_MIN_SCORE)args.push("--min-score",MC_MIN_SCORE);
 const child=spawnSync(process.execPath,args,{cwd:root,encoding:"utf8",windowsHide:true,maxBuffer:32*1024*1024});

@@ -1,6 +1,9 @@
 name: MissedCase
 description: Check local regression evidence and expose a read-only job summary.
 inputs:
+  scan:
+    description: Discover new named tests on trusted changes with the installed scan-capable CLI
+    default: 'false'
   config:
     description: Reviewed JSON file in the repository root or a subdirectory
     default: missedcase.json
@@ -37,6 +40,7 @@ runs:
       shell: bash
       env:
         MC_CONFIG: ${{ inputs.config }}
+        MC_SCAN: ${{ inputs.scan }}
         MC_BASE: ${{ inputs.base }}
         MC_PROFILE: ${{ inputs.profile }}
         MC_MIN_SCORE: ${{ inputs.min-score }}
