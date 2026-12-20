@@ -2,12 +2,14 @@
 
 On 2026-12-20, Claude Code 2.1.332 delivered two [Stop events](https://code.claude.com/docs/en/hooks#stop) in two noninteractive sessions. The first produced one MissedCase regression report. The second left that report byte-for-byte unchanged. The test used Windows, Node 26.15.1, the [0.1.0-alpha.1 archive](https://github.com/DevModee/missedcase/releases/tag/v0.1.0-alpha.1) and the [project-local command](agent-skills.md#optional-completion-hook).
 
+The [0.2.0-beta.1 archive](https://github.com/DevModee/missedcase/releases/tag/v0.2.0-beta.1) passed the same two-session check with the same client and runtime. The beta recorded `MC-AF1CCE482B75B0647118`. This ID identifies the observed run in the temporary fixture, which the script removes on exit.
+
 ## Repeat the check
 
 Use a trusted checkout with dependencies installed via `npm ci --ignore-scripts`, Git for Windows with Bash, Windows tar and a trusted local Claude Code executable. Download the release archive to the repository root. Run in PowerShell in a disposable environment with external network access disabled and loopback available.
 
 ```powershell
-node scripts/test-hook-client.mjs .\missedcase-0.1.0-alpha.1.tgz (Get-Command claude.exe).Source (Get-Command git.exe).Source
+node scripts/test-hook-client.mjs .\missedcase-0.2.0-beta.1.tgz (Get-Command claude.exe).Source (Get-Command git.exe).Source
 ```
 
 The [script](../scripts/test-hook-client.mjs) verifies the archive's SHA-256, extracts it under a fresh Git fixture in `.scratch/hook-lab/` and uses the checkout's installed dependencies. It sets a temporary home and client configuration directory, passes a limited environment and removes the fixture on exit. It never installs hooks in the caller's project.

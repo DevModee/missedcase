@@ -19,11 +19,15 @@ import { promisify } from "node:util";
 const [archive, client, git] = process.argv.slice(2).map((p) => resolve(p));
 assert(
   process.platform === "win32" && archive && client && git,
-  "On Windows, supply the alpha archive, claude.exe and git.exe paths.",
+  "On Windows, supply the release archive, claude.exe and git.exe paths.",
 );
-assert.equal(
-  createHash("sha256").update(readFileSync(archive)).digest("hex"),
+const trusted = new Set([
   "2a2fb8268ce2a6b67481971f073e2f70c5acce3574c9f460f2d54fbba466f68c",
+  "d1a7d09dc5285f9f10058f2afe246e6199f1e964bfe84ab710c22b404419ef19",
+]);
+assert(
+  trusted.has(createHash("sha256").update(readFileSync(archive)).digest("hex")),
+  "Download the pinned release archive and verify SHA256SUMS.",
 );
 const scratch = join(import.meta.dirname, "../.scratch/hook-lab");
 mkdirSync(scratch, { recursive: true });
