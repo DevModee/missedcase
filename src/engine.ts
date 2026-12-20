@@ -19,6 +19,7 @@ import { Session } from "./session.js";
 import { verifyCase } from "./verify.js";
 
 export interface Options {
+  scan?: { added: number; notes: string[] } | undefined;
   head?: string | undefined;
   base?: string | undefined;
   worktree?: boolean | undefined;
@@ -39,6 +40,7 @@ export async function check(
 ): Promise<Report> {
   const profile = options.profile ?? config.profile;
   const settings = settingsSchema.parse({
+    ...(options.scan ? { scan: options.scan } : {}),
     profile,
     diff: options.diff ?? false,
     strategy: options.strategy ?? config.strategy,
@@ -87,7 +89,7 @@ export async function check(
     : [...config.cases].sort((a, b) => Number(preferred.has(b.id)) - Number(preferred.has(a.id)));
   const cases = [];
   for (const c of order) cases.push(await verifyCase(s, c));
-  const original = await baseline(s);
+  const original = await baseline(s, !!settings.scan?.added);
   const properties = await explore(s, profile, saved?.properties);
   const mutation = await mutations(
     s,

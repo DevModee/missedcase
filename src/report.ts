@@ -20,6 +20,9 @@ const commit = z.string().regex(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/);
 const count = z.int().nonnegative();
 export const runId = z.string().regex(/^MC-[A-F0-9]{20}$/);
 export const settingsSchema = z.strictObject({
+  scan: z
+    .strictObject({ added: z.int().min(0).max(100), notes: z.array(z.string()).max(101) })
+    .optional(),
   diff: z.boolean(),
   profile: profileSchema,
   strategy: z.enum(["history", "generic"]),
@@ -41,6 +44,7 @@ const environmentSchema = z.strictObject({
   platform: z.string(),
   arch: z.string(),
   vitest: z.string().nullable(),
+  jest: z.string().nullable().optional(),
   git: z.strictObject({ worktree: z.boolean(), base: treeSchema.nullable(), head: treeSchema }),
   configSha256: sha,
 });
@@ -146,16 +150,20 @@ function consistent(report: Report) {
 }
 
 export function environment(pair: Pair, config: Config): Report["environment"] {
-  const vitestFile = "node_modules/vitest/package.json";
-  let vitest: string | null = null;
-  if (
-    (config.suite?.runner === "vitest" ||
-      config.cases.some((c) => "runner" in c && c.runner === "vitest")) &&
-    existsSync(inside(pair.root, vitestFile))
-  ) {
-    const data = readJson(pair.root, vitestFile);
-    vitest = z.object({ version: z.string().max(64) }).safeParse(data).data?.version ?? null;
+  function runnerVersion(name: "vitest" | "jest") {
+    if (
+      config.suite?.runner !== name &&
+      !config.cases.some((c) => "runner" in c && c.runner === name)
+    )
+      return;
+    const file = `node_modules/${name}/package.json`;
+    if (!existsSync(inside(pair.root, file))) return null;
+    return (
+      z.object({ version: z.string().max(64) }).safeParse(readJson(pair.root, file)).data
+        ?.version ?? null
+    );
   }
+  const jest = runnerVersion("jest");
   function details(s: Pair["head"]) {
     return { revision: s.revision, tree: s.tree, locks: s.locks, omitted: s.omitted };
   }
@@ -164,7 +172,8 @@ export function environment(pair: Pair, config: Config): Report["environment"] {
     node: process.version,
     platform: process.platform,
     arch: process.arch,
-    vitest,
+    vitest: runnerVersion("vitest") ?? null,
+    ...(jest !== undefined ? { jest } : {}),
     git: {
       worktree: pair.worktree,
       base: pair.base ? details(pair.base) : null,

@@ -7,7 +7,7 @@ import { digest, hash } from "./safety.js";
 import type { Session } from "./session.js";
 
 export const baselineSchema = z.strictObject({
-  runner: z.enum(["node", "vitest", "probe"]),
+  runner: z.enum(["node", "vitest", "jest", "probe"]),
   files: z.array(z.string()),
   testSha256: z.string(),
   outcomes: z.array(suiteOutcomeSchema),
@@ -80,10 +80,14 @@ export function consistent(results: SuiteOutcome[]) {
   );
 }
 
-export async function baseline(s: Session): Promise<Baseline | null> {
+export async function baseline(s: Session, unchangedOnly = false): Promise<Baseline | null> {
   const suite = s.config.suite;
   if (!suite) return null;
-  const files = suiteFiles(s, suite);
+  const files = suiteFiles(s, suite).filter(
+    (file) =>
+      !unchangedOnly ||
+      s.pair.head.files.get(file)?.equals(s.pair.base?.files.get(file) ?? Buffer.alloc(0)),
+  );
   const testSha256 =
     suite.runner === "probe"
       ? digest(suite.tests)
