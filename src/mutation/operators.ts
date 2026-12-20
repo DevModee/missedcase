@@ -18,6 +18,10 @@ const replacements = new Map([
   ["!=", "=="],
   ["&&", "||"],
   ["||", "&&"],
+  ["??", "||"],
+  ["floor", "ceil"],
+  ["ceil", "floor"],
+  ["round", "floor"],
   ["+", "-"],
   ["-", "+"],
   ["*", "/"],
@@ -25,7 +29,15 @@ const replacements = new Map([
   ["true", "false"],
   ["false", "true"],
 ]);
-const kind = z.enum(["boundary", "equality", "logical", "arithmetic", "boolean"]);
+const kind = z.enum([
+  "boundary",
+  "equality",
+  "logical",
+  "arithmetic",
+  "boolean",
+  "fallback",
+  "rounding",
+]);
 export const candidateSchema = z.strictObject({
   id: z.string(),
   file: z.string(),
@@ -39,7 +51,7 @@ export const candidateSchema = z.strictObject({
   column: z.int().positive(),
   endColumn: z.int().positive(),
   context: z.string(),
-  operandType: z.enum(["number", "bigint", "string", "unknown"]),
+  operandType: z.enum(["number", "bigint", "string", "boolean", "unknown"]),
   callable: z.string().nullable(),
 });
 export type Candidate = z.infer<typeof candidateSchema>;
@@ -48,6 +60,8 @@ function family(token: string): Candidate["operator"] {
   if (["<=", ">=", "<", ">"].includes(token)) return "boundary";
   if (["===", "!==", "==", "!="].includes(token)) return "equality";
   if (token === "&&" || token === "||") return "logical";
+  if (token === "??") return "fallback";
+  if (["floor", "ceil", "round"].includes(token)) return "rounding";
   if (token === "true" || token === "false") return "boolean";
   return "arithmetic";
 }
@@ -119,7 +133,7 @@ function primitive(node: ts.Expression): Operand {
 // Resolve lexical bindings in this snapshot only. Never follow a project's imports,
 // load compiler plugins or consult a different checkout's ambient declarations.
 let standardLibrary: ts.SourceFile | undefined;
-function boundaryTypes(source: ts.SourceFile) {
+function operandTypes(source: ts.SourceFile) {
   standardLibrary ??= ts.createSourceFile(
     "__standard.d.ts",
     readFileSync(createRequire(import.meta.url).resolve("typescript/lib/lib.es5.d.ts"), "utf8"),
@@ -153,14 +167,14 @@ function boundaryTypes(source: ts.SourceFile) {
     },
   );
   const checker = program.getTypeChecker();
-  return (node: ts.Expression): Operand => {
+  return (node: ts.Expression, nullable = false): Operand => {
     if (ts.isCallExpression(node)) {
       const callee = node.expression;
       if (
         !ts.isPropertyAccessExpression(callee) ||
         !ts.isIdentifier(callee.expression) ||
         callee.expression.text !== "Math" ||
-        !["sqrt", "abs"].includes(callee.name.text) ||
+        !["sqrt", "abs", "floor", "ceil", "round"].includes(callee.name.text) ||
         node.arguments.length !== 1 ||
         !node.arguments[0] ||
         !(checker.getTypeAtLocation(node.arguments[0]).flags & ts.TypeFlags.NumberLike) ||
@@ -168,8 +182,18 @@ function boundaryTypes(source: ts.SourceFile) {
           library
       )
         return "unknown";
-    } else if (!ts.isIdentifier(node)) return primitive(node);
-    const flags = checker.getTypeAtLocation(node).flags;
+    } else if (
+      !ts.isIdentifier(node) &&
+      !ts.isBinaryExpression(node) &&
+      !ts.isElementAccessExpression(node) &&
+      !ts.isPropertyAccessExpression(node) &&
+      node.kind !== ts.SyntaxKind.TrueKeyword &&
+      node.kind !== ts.SyntaxKind.FalseKeyword
+    )
+      return primitive(node);
+    const type = checker.getTypeAtLocation(node);
+    const flags = (nullable ? checker.getNonNullableType(type) : type).flags;
+    if (flags & ts.TypeFlags.BooleanLike) return "boolean";
     if (flags & ts.TypeFlags.NumberLike) return "number";
     if (flags & ts.TypeFlags.BigIntLike) return "bigint";
     if (flags & ts.TypeFlags.StringLike) return "string";
@@ -192,7 +216,13 @@ export function candidatesFor(file: string, text: string, ranges?: Range[]): Can
   const source = parse(file, text);
   const fileSha256 = hash(text);
   const list: Candidate[] = [];
-  let resolveBoundary: ReturnType<typeof boundaryTypes> | undefined;
+  let resolveType: ReturnType<typeof operandTypes> | undefined;
+  function typedToken(token: ts.Node) {
+    return (
+      /\.[cm]?tsx?$/i.test(file) &&
+      matchRange(source.getLineAndCharacterOfPosition(token.getStart(source)).line + 1, ranges)
+    );
+  }
   function emit(token: ts.Node, expression: ts.Expression, operandType: Operand) {
     const start = token.getStart(source);
     const end = token.getEnd();
@@ -235,21 +265,25 @@ export function candidatesFor(file: string, text: string, ranges?: Range[]): Can
     )
       return;
     if (ts.isBinaryExpression(n)) {
-      let resolve = primitive;
-      if (
-        /\.[cm]?tsx?$/i.test(file) &&
-        ["<", ">", "<=", ">="].includes(n.operatorToken.getText(source)) &&
-        matchRange(
-          source.getLineAndCharacterOfPosition(n.operatorToken.getStart(source)).line + 1,
-          ranges,
-        )
-      ) {
-        resolveBoundary ??= boundaryTypes(source);
-        resolve = resolveBoundary;
+      const op = n.operatorToken.getText(source);
+      if (replacements.has(op) && typedToken(n.operatorToken)) {
+        resolveType ??= operandTypes(source);
+        const a = resolveType(n.left, op === "??"),
+          b = resolveType(n.right);
+        emit(n.operatorToken, n, a === b ? a : "unknown");
+      } else {
+        const a = primitive(n.left),
+          b = primitive(n.right);
+        emit(n.operatorToken, n, a === b ? a : "unknown");
       }
-      const a = resolve(n.left),
-        b = resolve(n.right);
-      emit(n.operatorToken, n, a === b ? a : "unknown");
+    } else if (
+      ts.isCallExpression(n) &&
+      ts.isPropertyAccessExpression(n.expression) &&
+      ["floor", "ceil", "round"].includes(n.expression.name.text) &&
+      typedToken(n.expression.name)
+    ) {
+      resolveType ??= operandTypes(source);
+      if (resolveType(n) === "number") emit(n.expression.name, n, "number");
     } else if (n.kind === ts.SyntaxKind.TrueKeyword || n.kind === ts.SyntaxKind.FalseKeyword)
       emit(n, n as ts.Expression, "unknown");
     ts.forEachChild(n, visit);
@@ -300,7 +334,13 @@ export function scan(
     scanned++;
     try {
       if (onlyDiff && before && tokens(file, source) === tokens(file, before)) continue;
-      list.push(...candidatesFor(file, source, onlyDiff ? ranges : undefined));
+      for (const candidate of candidatesFor(file, source, onlyDiff ? ranges : undefined)) {
+        if (!config.extendedOperators) {
+          if (["fallback", "rounding"].includes(candidate.operator)) continue;
+          if (candidate.operandType === "boolean") candidate.operandType = "unknown";
+        }
+        list.push(candidate);
+      }
     } catch {
       skipped.push(file);
     }

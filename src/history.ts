@@ -26,7 +26,13 @@ export const originSchema = z.strictObject({
   fix: sha,
   criterion: z.string(),
   module: z.string(),
-  category: z.literal("comparison-boundary"),
+  category: z.enum([
+    "comparison-boundary",
+    "nullish-default",
+    "boolean-logic",
+    "numeric-arithmetic",
+    "numeric-rounding",
+  ]),
   reason: z.string(),
 });
 export type Origin = z.infer<typeof originSchema>;
@@ -53,32 +59,48 @@ function key(p: Pattern): string {
     .slice(0, 20)
     .toUpperCase()}`;
 }
+function category(c: Candidate): Origin["category"] | null {
+  if (c.operandType === "unknown") return null;
+  switch (c.operator) {
+    case "boundary":
+      return c.operandType === "boolean" ? null : "comparison-boundary";
+    case "logical":
+      return c.operandType === "boolean" ? "boolean-logic" : null;
+    case "fallback":
+      return "nullish-default";
+    case "arithmetic":
+      return c.operandType === "number" ? "numeric-arithmetic" : null;
+    case "rounding":
+      return c.operandType === "number" ? "numeric-rounding" : null;
+    default:
+      return null;
+  }
+}
 function eligible(c: Candidate, t: Direct) {
+  if (
+    "observe" in t ||
+    t.module !== c.file ||
+    c.callable !== t.export ||
+    t.intent !== "verify" ||
+    t.reference ||
+    !category(c)
+  )
+    return false;
+  if (!t.boundary) return c.operator !== "boundary";
   const expected = t.boundary === "inclusive" ? ["<=", ">="] : ["<", ">"];
-  return (
-    !!t.boundary &&
-    t.module === c.file &&
-    c.operator === "boundary" &&
-    expected.includes(c.from) &&
-    c.operandType !== "unknown" &&
-    c.callable === t.export &&
-    t.intent === "verify" &&
-    !t.reference
-  );
+  return c.operator === "boundary" && expected.includes(c.from);
 }
 
 export async function learn(root: string, config: Config, ref: string, caseId: string) {
   const contract = config.cases.find((c) => c.id === caseId);
   if (
     !contract ||
+    "observe" in contract ||
     !("args" in contract) ||
-    !contract.boundary ||
     contract.intent !== "verify" ||
     contract.reference
   )
-    throw new Error(
-      "Choose a direct verification case with a declared inclusive or exclusive boundary.",
-    );
+    throw new Error("Choose a direct verification case with an expected output and control.");
   const fix = revision(root, ref);
   const parent = parents(root, fix);
   if (parent.length !== 1)
@@ -96,7 +118,7 @@ export async function learn(root: string, config: Config, ref: string, caseId: s
   const candidate = matches[0];
   if (!candidate || matches.length !== 1)
     throw new Error(
-      "No unique typed boundary inversion matches the parent. Choose an isolated comparison fix with matching primitive operand types.",
+      "No unique typed inversion matches the parent. Choose an isolated supported fix and declare boundary only for comparisons.",
     );
   const budget = new Budget(limitsFor(config.profile, config.limits));
   const session = new Session(pair, config, budget);
@@ -189,10 +211,14 @@ export function rank(session: Session, candidates: Candidate[], strategy: Config
   });
   for (const item of fallback) {
     const c = item.candidate;
+    const family = category(c);
+    if (!session.config.extendedOperators && family !== "comparison-boundary") continue;
+    if (!family) continue;
     const applicable = session.config.cases.find((t) => "args" in t && eligible(c, t));
     if (!applicable) continue;
     const match = pool.find(
       (p) =>
+        p.mutation.operator === c.operator &&
         p.mutation.from === c.from &&
         p.mutation.to === c.to &&
         p.mutation.context === c.context &&
@@ -205,8 +231,8 @@ export function rank(session: Session, candidates: Candidate[], strategy: Config
         fix: match.fix,
         criterion: match.contract.id,
         module: match.contract.module,
-        category: "comparison-boundary",
-        reason: `Same ${c.operandType} boundary, ${c.context} expression and approved ${applicable.id} contract. Reuse the confirmed inverse operator.`,
+        category: family,
+        reason: `Same ${c.operandType} ${c.operator}, ${c.context} expression and approved ${applicable.id} contract. Reuse the confirmed inverse operator.`,
       };
   }
   return fallback.sort((a, b) => Number(!!b.origin) - Number(!!a.origin));
