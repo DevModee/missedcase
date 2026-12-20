@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0
+
+- Define the [1.x compatibility policy](docs/cli.md#compatibility-in-1x) for core CLI options, exit codes, configuration and JSON reports. The published v1 schemas are unchanged.
+- Reject saved verdicts that contradict the observations or budget. Keep the original tool version for replay.
+- Keep passive hook failures nonblocking with global options before the command.
+- Test installation from the packed archive on Node 24 and 26 across Linux, macOS and Windows. Run the synthetic benchmark on Linux.
+
+Historical ranking, local regression cards, agent hooks and browser checks remain experimental. The public five-repository measurements used prerelease builds.
+
 ## 0.2.0-beta.1
 
 - Report missing Git bases and Vitest installations together in `doctor` ([#3](https://github.com/DevModee/missedcase/pull/3)).

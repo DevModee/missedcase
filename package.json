@@ -1,6 +1,6 @@
 {
   "name": "missedcase",
-  "version": "0.2.0-beta.1",
+  "version": "1.0.0",
   "description": "Verify which tests catch a regression across Git revisions and replay the evidence locally.",
   "license": "MIT",
   "repository": {
