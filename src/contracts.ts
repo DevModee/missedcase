@@ -38,6 +38,18 @@ export const directSchema = z
         message: "Give both criterion and expected, or choose intent compare.",
       });
     }
+    if (
+      row.ignoreFields.length &&
+      row.control.expected &&
+      typeof row.control.expected === "object" &&
+      !Array.isArray(row.control.expected) &&
+      !fieldsRemain(row.control.expected, row.ignoreFields)
+    )
+      ctx.addIssue({
+        code: "custom",
+        path: ["ignoreFields"],
+        message: "Keep an observable field in the control.",
+      });
     if (row.intent === "compare" && row.expected !== undefined)
       ctx.addIssue({ code: "custom", message: "Choose intent verify for an expected output." });
     if (

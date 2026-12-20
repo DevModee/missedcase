@@ -4,6 +4,7 @@ import {
   type Contract,
   decide,
   type Json,
+  normalized,
   type Observation,
   statusSchema,
   verdictSchema,
@@ -97,9 +98,8 @@ export async function runAssertion(
   if (reply.kind === "timeout" || reply.kind === "error")
     return { status: reply.kind, reason: reply.reason, failure: null };
   if (reply.kind !== "observe" || reply.values[0] === undefined) return missing;
-  const actual: Json = reply.values[0];
-  const pass =
-    call.expected === undefined || agrees(actual, call.expected, control ? [] : c.ignoreFields);
+  const actual: Json = normalized(reply.values[0], c.ignoreFields);
+  const pass = call.expected === undefined || agrees(actual, call.expected, c.ignoreFields);
   return {
     status: pass ? "passed" : "failed",
     actual,
@@ -155,6 +155,11 @@ export async function verifyCase(s: Session, c: Contract): Promise<CaseResult> {
   ) {
     out.reason =
       "Lockfiles differ. Use independent dependency-free exports or align the installed dependency graph.";
+    return out;
+  }
+  if (!available && !named && c.intent === "compare") {
+    out.reason =
+      "No reference is available. Choose a base containing the module or supply a reference export.";
     return out;
   }
   if (!available) out.mode = "synthetic";
