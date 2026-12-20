@@ -25,7 +25,7 @@ jobs:
           node-version: '26.15.1'
           package-manager-cache: false
       - run: npm ci --ignore-scripts
-      - uses: DevModee/missedcase@v0.1.0-alpha.1
+      - uses: DevModee/missedcase@v0.2.0-beta.1
         id: evidence
         with:
           base: ${{ github.event.pull_request.base.sha }}

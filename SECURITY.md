@@ -1,6 +1,6 @@
 # Security policy
 
-MissedCase is an alpha for **trusted repositories**. Only the latest prerelease receives fixes. Report a suspected security issue through [private vulnerability reporting](https://github.com/DevModee/missedcase/security/advisories/new). Include the version, platform and a minimal synthetic example. Avoid public issues for sensitive reports. Never send credentials, real customer inputs or raw reports.
+MissedCase is a beta for **trusted repositories**. Only the latest prerelease receives fixes. Report a suspected security issue through [private vulnerability reporting](https://github.com/DevModee/missedcase/security/advisories/new). Include the version, platform and a minimal synthetic example. Avoid public issues for sensitive reports. Never send credentials, real customer inputs or raw reports.
 
 ## Execution boundary
 

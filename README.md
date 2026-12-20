@@ -6,14 +6,14 @@
 
 A coding agent fixes an off-by-one error and writes two passing tests. Both tests also pass on the broken version. MissedCase runs the same assertion against two Git revisions, reintroduces selected mistakes in disposable copies and shows exactly which tests notice.
 
-Local CLI for JavaScript and TypeScript. No account, API key or model required. **Alpha** · [CI runs](https://github.com/DevModee/missedcase/actions/workflows/verify.yml) · [Limits](docs/limitations.md) · [MIT](LICENSE)
+Local CLI for JavaScript and TypeScript. No account, API key or model required. **Beta** · [CI runs](https://github.com/DevModee/missedcase/actions/workflows/verify.yml) · [Limits](docs/limitations.md) · [MIT](LICENSE)
 
-## Try it in a minute
+## Try the demo
 
-Use Git and Node.js 24.12 or later. Start with a trusted checkout. The alpha is distributed through GitHub. Avoid fetching an unverified package from npm by name.
+Use Git and Node.js 24.12 or later. The beta is distributed through GitHub. Avoid fetching an unverified package from npm by name.
 
 ```sh
-git clone https://github.com/DevModee/missedcase.git
+git clone --branch v0.2.0-beta.1 https://github.com/DevModee/missedcase.git
 cd missedcase
 npm ci --ignore-scripts
 npm run build
@@ -37,10 +37,10 @@ These are excerpts from the demo. The percentages describe **one synthetic edit*
 
 ## Use it in a project
 
-Download [the release archive](https://github.com/DevModee/missedcase/releases/download/v0.1.0-alpha.1/missedcase-0.1.0-alpha.1.tgz) or build it with `npm pack` after the steps above. From the target Git root, adjust the local path to that archive.
+From the root of a trusted Git repository, install the [pinned GitHub release](https://github.com/DevModee/missedcase/releases/tag/v0.2.0-beta.1). Commit the lockfile to keep the archive integrity check on subsequent installs. For manual verification, compare the downloaded archive with the release's `SHA256SUMS` before installing the local file.
 
 ```sh
-npm install --save-dev --ignore-scripts ../missedcase-0.1.0-alpha.1.tgz
+npm install --save-dev --ignore-scripts https://github.com/DevModee/missedcase/releases/download/v0.2.0-beta.1/missedcase-0.2.0-beta.1.tgz
 node node_modules/missedcase/dist/cli.js init
 node node_modules/missedcase/dist/cli.js doctor
 ```
