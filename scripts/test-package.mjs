@@ -19,7 +19,7 @@ try {
   for (const { path } of plan.files) {
     assert.match(path, /^(?:dist\/(?:[a-z-]+\/)*[a-z-]+\.js|schemas\/[\w.-]+\.json|skills\/missedcase\/SKILL\.md|docs\/[a-z-]+\.md|examples\/coupon\.mjs|package\.json|LICENSE|README\.md|SECURITY\.md|CHANGELOG\.md)$/);
   }
-  for (const path of ["dist/cli.js", "dist/worker.js", "skills/missedcase/SKILL.md", "schemas/missedcase-report.v1.schema.json"]) {
+  for (const path of ["dist/cli.js", "dist/worker.js", "skills/missedcase/SKILL.md", "schemas/missedcase-report.v1.schema.json", ...["quality", "pr-review", "stateful", "metamorphic", "mock-audit", "refactors"].flatMap(name => [`dist/${name}.js`, `docs/${name}.md`])]) {
     assert.ok(plan.files.some(f => f.path === path), `Missing ${path}`);
   }
   const [pack] = JSON.parse(npm(root, "pack", "--pack-destination", dir, "--ignore-scripts", "--json"));

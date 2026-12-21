@@ -1,6 +1,6 @@
 {
   "name": "missedcase",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Verify which tests catch a regression across Git revisions and replay the evidence locally.",
   "license": "MIT",
   "repository": {
@@ -32,6 +32,11 @@
     "docs/matrix.md",
     "docs/regressions.md",
     "docs/refactors.md",
+    "docs/metamorphic.md",
+    "docs/stateful.md",
+    "docs/mock-audit.md",
+    "docs/quality.md",
+    "docs/pr-review.md",
     "docs/generate.md",
     "docs/scan.md",
     "docs/test-runners.md",
