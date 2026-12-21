@@ -12,6 +12,7 @@ import { onStop, readEvent } from "./hook.js";
 import { matrix } from "./matrix.js";
 import { serve } from "./mcp.js";
 import { cards, forget, remember } from "./memory.js";
+import { refactors } from "./refactors.js";
 import { regressions } from "./regressions.js";
 import { replay } from "./replay.js";
 import { persist, type Report, readReport, version } from "./report.js";
@@ -35,6 +36,7 @@ Usage   missedcase <command> [options]
   init                     Create a new missedcase.json without overwriting
   matrix --config FILE     Check independent combinations without Git
   regressions --base REF   Find previously detected mutations that now survive
+  refactors [--base REF]   Review assertion failures after isolated rewrites
   scan                     Discover tests and check changed code without init
   generate MC-<id>         Print a verified node:test regression (--case ID)
   mcp                      Serve read-only report summaries over stdio
@@ -108,6 +110,7 @@ const allowed: Record<string, string> = {
   init: "config",
   matrix: "config",
   regressions: "config base",
+  refactors: "config base head worktree diff profile timeout max-mutants max-processes repetitions",
   generate: "config case scan",
   mcp: "",
   doctor: "config",
@@ -313,6 +316,40 @@ async function cli(args: string[]) {
       if (!v.config) throw new Error("Provide a decision table with --config matrix.json.");
       const result = await matrix(root, file);
       print(result);
+      return result.exitCode;
+    }
+    case "refactors": {
+      const result = await refactors(root, loadConfig(root, file), {
+        ...checkOptions(v),
+        diff: v.diff ?? false,
+      });
+      assertPublicData(result);
+      if (v.json) print(result);
+      else {
+        console.log(
+          `Refactors  ${result.rows.length} checked · ${result.findings} to review · ${result.incomplete ? "incomplete" : "complete"}`,
+        );
+        if (result.baseline !== "passed") console.log(result.baselineReason);
+        for (const row of result.rows) {
+          console.log(
+            `  ${row.file}${row.line ? `:${row.line}` : ""}  ${row.kind}  ${row.status}  (${row.samples} samples)`,
+          );
+          if (row.testFile) console.log(`    Inspect ${row.testFile}`);
+          if (row.difference)
+            console.log(
+              `    ${row.difference.name} sample ${row.sample} changed. Use --json for the input and both outputs.`,
+            );
+          if (v.verbose || row.status !== "stable") console.log(`    ${row.reason}`);
+        }
+        if (result.skipped.length)
+          console.log(
+            `Skipped: ${result.skipped.join(", ")}. Check source eligibility and distinct passing examples.`,
+          );
+        if (!result.rows.length)
+          console.log("No refactor evaluated. Check the suite, examples and selected revisions.");
+        if (result.budget.partial) console.log(result.budget.pending.join(", "));
+        console.log(result.limitation);
+      }
       return result.exitCode;
     }
     case "regressions": {
