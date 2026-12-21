@@ -4,7 +4,7 @@ import { Budget, limitsFor } from "./budget.js";
 import type { Config } from "./config.js";
 import type { Direct, Json } from "./contracts.js";
 import type { Options } from "./engine.js";
-import { snapshots } from "./git.js";
+import { type Pair, snapshots } from "./git.js";
 import type { Overlay } from "./isolation.js";
 import { diff, sourceFile } from "./mutation/diff.js";
 import { type Edit, edits } from "./refactor-edits.js";
@@ -139,10 +139,8 @@ async function compare(
   };
 }
 
-export async function refactors(root: string, config: Config, options: Options = {}) {
-  if (!config.suite || config.suite.runner === "probe")
-    throw new Error("Configure a node, vitest or jest suite to check refactor sensitivity.");
-  const direct = config.cases.filter(
+export function refactorCases(config: Config) {
+  return config.cases.filter(
     (c): c is Direct =>
       "args" in c &&
       c.intent === "verify" &&
@@ -151,6 +149,16 @@ export async function refactors(root: string, config: Config, options: Options =
       !c.ignoreFields.length &&
       sourceFile(c.module, config),
   );
+}
+export async function refactors(
+  root: string,
+  config: Config,
+  options: Options = {},
+  frozen?: Pair,
+) {
+  if (!config.suite || config.suite.runner === "probe")
+    throw new Error("Configure a node, vitest or jest suite to check refactor sensitivity.");
+  const direct = refactorCases(config);
   if (!direct.length)
     throw new Error(
       "Select a source module with a direct verification case and control. See docs/refactors.md.",
@@ -161,11 +169,13 @@ export async function refactors(root: string, config: Config, options: Options =
   });
   if (!limits.maxMutants)
     throw new Error("Enable at least one edit and choose a non-local profile.");
-  const pair = snapshots(root, {
-    base: options.base,
-    head: options.head,
-    worktree: options.worktree ?? false,
-  });
+  const pair =
+    frozen ??
+    snapshots(root, {
+      base: options.base,
+      head: options.head,
+      worktree: options.worktree ?? false,
+    });
   const revisionMode = options.base !== undefined && !options.diff;
   const prior = revisionMode ? pair.base : pair.head;
   if (!prior) throw new Error("Fetch the specified base and its history.");
