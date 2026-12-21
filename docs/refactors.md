@@ -4,7 +4,7 @@ A test can fail after an internal call disappears even when callers still see th
 
 ## Try a real change
 
-Use a disposable Git repository with Node 24.12 or later. Build the MissedCase source checkout with `npm ci --ignore-scripts` and `npm run build`. Run its `dist/cli.js` with Node from your fixture directory. The published 1.2.0 package predates this command.
+Use a disposable Git repository with Node 24.12 or later and [install MissedCase](../README.md). Run the local CLI from your fixture directory.
 
 Save the following as `ship.mjs`.
 

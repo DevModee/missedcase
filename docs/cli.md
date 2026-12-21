@@ -1,6 +1,6 @@
 # CLI reference
 
-Except for matrix, run from a trusted Git root with Node.js 24.12 or later. Examples use the local binary from the [installed tarball](../README.md). If your shell lacks `node_modules/.bin` on its path, replace `missedcase` with `node node_modules/missedcase/dist/cli.js`. Use `--version` or `--help` to inspect your installation.
+Use Node.js 24.12 or later. Run from a trusted Git root unless using a standalone plan with `matrix`, `stateful` or `metamorphic`. Examples use the local binary from the [installed tarball](../README.md). If your shell lacks `node_modules/.bin` on its path, replace `missedcase` with `node node_modules/missedcase/dist/cli.js`. Use `--version` or `--help` to inspect your installation.
 
 ```sh
 missedcase init
@@ -13,7 +13,13 @@ Skip `init` if you already have a [configuration](configuration.md). Review the 
 
 | Command | Effect |
 | --- | --- |
-| `refactors [--diff] [--base REF]` | [Review tests sensitive to refactors](refactors.md) using generated edits or isolated module changes. Experimental source build only. |
+| `stateful --config FILE` | [Exercise sequences](stateful.md) and reduce a reproducible failure. Experimental. |
+| `metamorphic --config FILE` | [Test output relationships](metamorphic.md) on transformed inputs. Experimental. |
+| `mock-audit [--diff]` | [Inspect mocked outputs](mock-audit.md) without running tests. Experimental. |
+| `quality [--diff]` | [Group evidence by file](quality.md) using one snapshot. Experimental. |
+| `pr-review --base REF` | [Preview inline comments](pr-review.md) on reproducible changed-line findings. Experimental. |
+| `post-review MC-ID --repo OWNER/REPO --pr NUMBER` | [Send an inspected draft](pr-review.md#optional-submission) to the selected GitHub PR. Experimental. |
+| `refactors [--diff] [--base REF]` | [Review tests sensitive to refactors](refactors.md) using generated edits or isolated module changes. Experimental. |
 | `init` | Create a configuration for Vitest, Jest or Node. Existing files are preserved. |
 | `scan` | [Discover new assertions](scan.md) and check trusted changes without init. Add `--scan` to replay or generate for these runs. |
 | `generate MC-ID --case C1` | [Verify and print a node:test file](generate.md) for an explicit export fix. |
@@ -29,7 +35,7 @@ Skip `init` if you already have a [configuration](configuration.md). Review the 
 | `visual` | Run the separate Playwright check and save its report under `.missedcase/visual/`. |
 | `hook` | Read a passive Stop event on stdin and return a JSON notification. No edits or automatic retries. |
 
-Use `--config FILE` for a project-relative JSON file with any command except `report` and `memory`. Use `--json` for structured output, `--verbose` for expanded terminal reports or history, and `--no-color` or `NO_COLOR` for plain output.
+Use `--config FILE` for a project-relative JSON file with any command except `report`, `post-review`, `mcp` and `memory`. Use `--json` for structured output, `--verbose` for expanded terminal reports or history, and `--no-color` or `NO_COLOR` for plain output.
 
 ## Incremental mutations
 

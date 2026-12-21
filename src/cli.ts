@@ -12,6 +12,10 @@ import { onStop, readEvent } from "./hook.js";
 import { matrix } from "./matrix.js";
 import { serve } from "./mcp.js";
 import { cards, forget, remember } from "./memory.js";
+import { metamorphic } from "./metamorphic.js";
+import { mockAudit } from "./mock-audit.js";
+import { postReview, prReview } from "./pr-review.js";
+import { quality, qualityText } from "./quality.js";
 import { refactors } from "./refactors.js";
 import { regressions } from "./regressions.js";
 import { replay } from "./replay.js";
@@ -27,6 +31,7 @@ import {
   saveLocal,
 } from "./safety.js";
 import { scanPlan } from "./scan.js";
+import { stateful } from "./stateful.js";
 import { runVisual } from "./visual.js";
 
 const help = `MissedCase ${version}   Verify what the tests would catch.
@@ -35,6 +40,13 @@ Usage   missedcase <command> [options]
 
   init                     Create a new missedcase.json without overwriting
   matrix --config FILE     Check independent combinations without Git
+  stateful --config FILE   Check sequences against a transition model
+  metamorphic --config FILE  Compare outputs after transforming inputs
+  mock-audit [--diff]      Find assertions on mocked calls
+  quality [--diff]         Map survivors, refactor sensitivity and checks
+  pr-review --base REF     Reproduce changed-line findings and preview comments
+  post-review MC-<id> --repo OWNER/REPO --pr NUMBER
+                           Send a verified local draft to GitHub
   regressions --base REF   Find previously detected mutations that now survive
   refactors [--base REF]   Review assertion failures after isolated rewrites
   scan                     Discover tests and check changed code without init
@@ -102,6 +114,8 @@ const options = {
   format: value,
   case: value,
   learn: value,
+  repo: value,
+  pr: value,
   limit: value,
 };
 const checkFlags =
@@ -109,6 +123,14 @@ const checkFlags =
 const allowed: Record<string, string> = {
   init: "config",
   matrix: "config",
+  stateful: "config",
+  metamorphic: "config",
+  "mock-audit": "config base head worktree diff",
+  quality:
+    "config base head worktree diff profile timeout max-mutants max-processes max-iterations repetitions seed strategy",
+  "pr-review":
+    "config base head profile timeout max-mutants max-processes max-iterations repetitions seed strategy",
+  "post-review": "repo pr",
   regressions: "config base",
   refactors: "config base head worktree diff profile timeout max-mutants max-processes repetitions",
   generate: "config case scan",
@@ -301,9 +323,9 @@ async function cli(args: string[]) {
     if (!["json", "no-color", "verbose", ...(allowed[cmd] ?? "").split(" ")].includes(key))
       throw new Error(`--${key} is not valid for ${cmd}. Run missedcase --help.`);
   if (
-    (["replay", "generate"].includes(cmd) && rest.length !== 1) ||
+    (["replay", "generate", "post-review"].includes(cmd) && rest.length !== 1) ||
     (cmd === "report" && rest.length > 1) ||
-    (!["replay", "generate", "report", "memory"].includes(cmd) && rest.length)
+    (!["replay", "generate", "report", "memory", "post-review"].includes(cmd) && rest.length)
   )
     throw new Error(`Unexpected arguments for ${cmd}. Run missedcase --help for usage.`);
   const file = v.config ?? configFile;
@@ -312,6 +334,38 @@ async function cli(args: string[]) {
     case "mcp":
       await serve(root);
       return 0;
+    case "stateful":
+    case "metamorphic": {
+      if (!v.config) throw new Error(`Provide a plan with ${cmd} --config ${cmd}.json.`);
+      const result = await (cmd === "stateful" ? stateful : metamorphic)(root, file);
+      print(result);
+      return result.exitCode;
+    }
+    case "mock-audit": {
+      const config =
+        v.config || existsSync(inside(root, file))
+          ? loadConfig(root, file)
+          : configSchema.parse({ version: 1 });
+      const result = await mockAudit(root, config, checkOptions(v));
+      print(result);
+      return result.exitCode;
+    }
+    case "quality": {
+      const result = await quality(root, loadConfig(root, file), checkOptions(v));
+      assertPublicData(result);
+      if (v.json) print(result);
+      else console.log(qualityText(result));
+      return result.exitCode;
+    }
+    case "pr-review": {
+      const result = await prReview(root, loadConfig(root, file), checkOptions(v));
+      print(result);
+      return result.exitCode;
+    }
+    case "post-review": {
+      print(await postReview(root, rest[0] ?? "", v.repo ?? "", v.pr ?? ""));
+      return 0;
+    }
     case "matrix": {
       if (!v.config) throw new Error("Provide a decision table with --config matrix.json.");
       const result = await matrix(root, file);
