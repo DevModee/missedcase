@@ -8,11 +8,15 @@ A coding agent fixes an off-by-one error and writes two passing tests. Both test
 
 Local CLI for JavaScript and TypeScript. No account, API key or model required. [1.x compatibility](docs/cli.md#compatibility-in-1x) · [CI runs](https://github.com/DevModee/missedcase/actions/workflows/verify.yml) · [Limits](docs/limitations.md) · [MIT](LICENSE)
 
-## In development
+## New in 1.3
 
-[Refactor sensitivity](docs/refactors.md) checks whether an assertion repeatedly fails after an isolated rewrite while the selected public outputs remain unchanged. The source build includes a worked example with a shipping price spy. Review the contract before changing the test.
+What happens if a client submits the same order twice? Does a cart total change when you reverse the items? Try the [retry example](docs/stateful.md) and the [cart example](docs/metamorphic.md). Both run on a self-contained module before the first commit.
 
-## New in 1.2
+In an existing repository, [map test quality by file](docs/quality.md), [find assertions on mocked calls](docs/mock-audit.md) or [check refactor sensitivity](docs/refactors.md). The [PR preview](docs/pr-review.md) repeats the run and selects changed lines where the suite missed an observable difference. Posting a comment requires a separate command.
+
+These commands are experimental. The examples include the faulty implementations, fixes and limits of each check.
+
+## Decision tables and thresholds
 
 Write a [decision table](docs/matrix.md) before implementing a rule. For example, check every combination of membership and express shipping just below, at and above the free shipping threshold. The experimental matrix command needs only the table and a trusted, self-contained module. It runs without Git.
 
@@ -31,14 +35,14 @@ Version 1.1 adds [automatic test discovery and PR checks](docs/scan.md), [Jest 3
 Use Git and Node.js 24.12 or later. Install [MissedCase from npm](https://www.npmjs.com/package/missedcase) in an empty directory to try the demo.
 
 ```sh
-npm install --save-dev --ignore-scripts missedcase@1.2.0
+npm install --save-dev --ignore-scripts missedcase@1.3.0
 node node_modules/missedcase/examples/coupon.mjs
 ```
 
 To run the same example from source, use the release tag.
 
 ```sh
-git clone --branch v1.2.0 https://github.com/DevModee/missedcase.git
+git clone --branch v1.3.0 https://github.com/DevModee/missedcase.git
 cd missedcase
 npm ci --ignore-scripts
 npm run build
@@ -62,10 +66,10 @@ These are excerpts from the demo. The percentages describe **one synthetic edit*
 
 ## Use it in a project
 
-From the root of a trusted Git repository, install the CLI and commit the lockfile to preserve the integrity check on subsequent installs. For manual verification, download the [GitHub release](https://github.com/DevModee/missedcase/releases/tag/v1.2.0) and compare the tarball with `SHA256SUMS` before installing the local file.
+From the root of a trusted Git repository, install the CLI and commit the lockfile to preserve the integrity check on subsequent installs. For manual verification, download the [GitHub release](https://github.com/DevModee/missedcase/releases/tag/v1.3.0) and compare the tarball with `SHA256SUMS` before installing the local file.
 
 ```sh
-npm install --save-dev --ignore-scripts missedcase@1.2.0
+npm install --save-dev --ignore-scripts missedcase@1.3.0
 npx missedcase init
 npx missedcase doctor
 ```

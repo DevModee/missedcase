@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+These additions are experimental. Existing checks and report schemas remain compatible.
+
+- Reproduce failures across sequences of calls with [stateful](docs/stateful.md) and check relationships between outputs with [metamorphic](docs/metamorphic.md).
+- Inspect [mocked assertions](docs/mock-audit.md) and [refactor sensitivity](docs/refactors.md).
+- Group evidence by file with [quality](docs/quality.md).
+- [Preview PR comments](docs/pr-review.md) after repeating a diff check. Sending a review requires a separate explicit command.
+
 ## 1.2.0
 
 - Check explicit decision tables in fresh workers before the first commit with the experimental matrix command.
