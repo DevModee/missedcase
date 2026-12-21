@@ -13,6 +13,7 @@ Skip `init` if you already have a [configuration](configuration.md). Review the 
 
 | Command | Effect |
 | --- | --- |
+| `refactors [--diff] [--base REF]` | [Review tests sensitive to refactors](refactors.md) using generated edits or isolated module changes. Experimental source build only. |
 | `init` | Create a configuration for Vitest, Jest or Node. Existing files are preserved. |
 | `scan` | [Discover new assertions](scan.md) and check trusted changes without init. Add `--scan` to replay or generate for these runs. |
 | `generate MC-ID --case C1` | [Verify and print a node:test file](generate.md) for an explicit export fix. |

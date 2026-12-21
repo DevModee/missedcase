@@ -8,6 +8,10 @@ A coding agent fixes an off-by-one error and writes two passing tests. Both test
 
 Local CLI for JavaScript and TypeScript. No account, API key or model required. [1.x compatibility](docs/cli.md#compatibility-in-1x) · [CI runs](https://github.com/DevModee/missedcase/actions/workflows/verify.yml) · [Limits](docs/limitations.md) · [MIT](LICENSE)
 
+## In development
+
+[Refactor sensitivity](docs/refactors.md) checks whether an assertion repeatedly fails after an isolated rewrite while the selected public outputs remain unchanged. The source build includes a worked example with a shipping price spy. Review the contract before changing the test.
+
 ## New in 1.2
 
 Write a [decision table](docs/matrix.md) before implementing a rule. For example, check every combination of membership and express shipping just below, at and above the free shipping threshold. The experimental matrix command needs only the table and a trusted, self-contained module. It runs without Git.

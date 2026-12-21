@@ -31,6 +31,7 @@
     "docs/cli.md",
     "docs/matrix.md",
     "docs/regressions.md",
+    "docs/refactors.md",
     "docs/generate.md",
     "docs/scan.md",
     "docs/test-runners.md",
