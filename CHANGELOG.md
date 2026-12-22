@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- Prioritize surviving boundary mutations (`<=`/`<`, `>=`/`>`) before other operators in [PR review previews](docs/pr-review.md) when multiple survivors share a line or more than ten changed lines qualify.
+- Label boundary comments with `Boundary check:` and report the count of additional omitted changed lines in the review summary.
+
 ## 1.3.0
 
 These additions are experimental. Existing checks and report schemas remain compatible.
