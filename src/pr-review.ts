@@ -19,8 +19,7 @@ function draft(r: Report) {
     throw new Error(
       "Review needs a passing suite and committed diff. Check the base and mutation budget.",
     );
-  const comments = [];
-  const seen = new Set<string>();
+  const eligible = [];
   for (const result of m.results) {
     const { candidate: c, witness } = result;
     if (
@@ -46,21 +45,40 @@ function draft(r: Report) {
       )
     )
       continue;
+    eligible.push(c);
+  }
+  eligible.sort((a, b) => {
+    const aBoundary = a.operator === "boundary" ? 0 : 1;
+    const bBoundary = b.operator === "boundary" ? 0 : 1;
+    if (aBoundary !== bBoundary) return aBoundary - bBoundary;
+    if (a.file !== b.file) return a.file < b.file ? -1 : 1;
+    if (a.line !== b.line) return a.line - b.line;
+    if (a.column !== b.column) return a.column - b.column;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
+  const comments = [];
+  const seen = new Set<string>();
+  let totalDistinct = 0;
+  for (const c of eligible) {
     const key = JSON.stringify([c.file, c.line]);
     if (seen.has(key)) continue;
     seen.add(key);
+    totalDistinct++;
+    if (comments.length >= 10) continue;
+    const prefix = c.operator === "boundary" ? "Boundary check: changing" : "Changing";
     comments.push({
       path: c.file,
       line: c.line,
       side: "RIGHT" as const,
-      body: `Changing \`${c.from}\` to \`${c.to}\` at column ${c.column} changed a sampled output. The original suite still passed on repeat. Check the intended result before adding an assertion. Synthetic variant \`${c.id}\`.`,
+      body: `${prefix} \`${c.from}\` to \`${c.to}\` at column ${c.column} changed a sampled output. The original suite still passed on repeat. Check the intended result before adding an assertion. Synthetic variant \`${c.id}\`.`,
     });
-    if (comments.length === 10) break;
   }
+  const omitted = totalDistinct - comments.length;
+  const omittedNote = omitted > 0 ? ` ${omitted} additional changed line(s) omitted.` : "";
   return {
     commit_id: git.head.revision,
     event: "COMMENT" as const,
-    body: `MissedCase reproduced these test gaps on the proposed revision. Local evidence \`${r.id}\`. ${r.budget.partial ? "The run was partial. " : ""}Only distinct changed lines with witnessed output differences are shown (up to 10).`,
+    body: `MissedCase reproduced these test gaps on the proposed revision. Local evidence \`${r.id}\`. ${r.budget.partial ? "The run was partial. " : ""}Only distinct changed lines with witnessed output differences are shown (up to 10, boundary checks prioritized).${omittedNote}`,
     comments,
   };
 }

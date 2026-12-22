@@ -6,7 +6,7 @@ Use a trusted local checkout, fetch the base and topic branches and run the prev
 missedcase pr-review --base origin/main --head topic
 ```
 
-The command runs the configured suite and diff mutations, then repeats the selection on the same committed snapshots. The evidence identifier and exit code must match. A comment requires a surviving variant, repeated passing suite results, a witnessed output difference and a line in an added range relative to the merge base. There is at most one comment per line and ten per review. An empty list means no qualifying findings. A changed output alone cannot determine the intended behavior.
+The command runs the configured suite and diff mutations, then repeats the selection on the same committed snapshots. The evidence identifier and exit code must match. A comment requires a surviving variant, repeated passing suite results, a witnessed output difference and a line in an added range relative to the merge base. Boundary mutations (`<=`, `<`, `>=`, `>`) are prioritized before other operators when multiple survivors share a line or more than ten changed lines qualify. There is at most one comment per line and ten per review. An empty list means no qualifying findings. A changed output alone cannot determine the intended behavior.
 
 Review the JSON preview and inspect `missedcase report MC-ID --format json` locally. Replace `MC-ID` with the full returned identifier. The preview updates the latest report and stores a draft under `.missedcase/runs/MC-ID/`. It never sends data. The normal check exit code is preserved, so look at the report and budget even when a preview is available. Limits apply independently to both runs. Missing mutation analysis or a divergent replay stops the preview with exit 2.
 

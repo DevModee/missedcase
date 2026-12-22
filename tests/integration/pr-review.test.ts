@@ -51,6 +51,7 @@ it("repeats the diff and only posts a witnessed line when both tips still match"
     comments: [{ path: "fee.mjs", line: 2, side: "RIGHT" }],
   });
   expect(draft.review.comments[0].body).not.toContain("orders of 100");
+  expect(draft.review.comments[0].body).toMatch(/^Boundary check: changing `>=` to `>`/);
   const calls: string[] = [];
   let head = r.base,
     base = r.base;
@@ -91,4 +92,38 @@ it("leaves unwitnessed survivors out of comments and refuses an empty submission
     }),
   ).rejects.toThrow(/No eligible/);
   await expect(prReview(r.root, config, {})).rejects.toThrow(/--base/);
+});
+
+it("prioritizes boundary checks over earlier non-boundary survivors on the same line", async () => {
+  const r = repo();
+  const cfg = {
+    version: 1,
+    dependencies: "none",
+    suite: { runner: "node" },
+    limits: { repetitions: 2 },
+    cases: [
+      {
+        id: "tier",
+        criterion: "Apply bonus when base plus offset reaches 100",
+        module: "tier.mjs",
+        export: "qualifies",
+        args: [99],
+        expected: true,
+        control: { args: [50], expected: false },
+      },
+    ],
+  };
+  const base = r.commit({
+    "missedcase.json": JSON.stringify(cfg),
+    "tier.mjs": "export const qualifies=(n)=>n+0>100;\n",
+    "tier.test.mjs": `import {qualifies} from "./tier.mjs";
+  import test from "node:test";
+  import assert from "node:assert/strict";
+  test("clearly above",()=>assert.equal(qualifies(150),true));`,
+  });
+  r.commit({ "tier.mjs": "export const qualifies=(n)=>n+1>=100;\n" });
+  const preview = await prReview(r.root, configSchema.parse(cfg), { base });
+  expect(preview.review.comments).toHaveLength(1);
+  expect(preview.review.comments[0]).toMatchObject({ path: "tier.mjs", line: 1, side: "RIGHT" });
+  expect(preview.review.comments[0]?.body).toMatch(/^Boundary check: changing `>=` to `>`/);
 });
